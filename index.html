@@ -275,6 +275,37 @@ main:not([data-lm="foto"]) #feed{display:none}
 #profile:not(.other) #pfBackBtn{display:none}
 #profile.other #pfEditBtn,#profile.other .pf-acts,#profile.other .pf-svlist{display:none}
 #profile.other .pf-saves{cursor:default}
+/* Mensajes */
+main:not([data-view="msgs"]) #msgs{display:none}main:not([data-view="chat"]) #chat{display:none}main[data-view="chat"] .tabs{display:none}
+.pf-top{gap:10px}.pf-menu-btn{position:relative}
+.ms-dot{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e53935;color:#fff;font-size:.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.ms-dot[hidden],.ms-tdot[hidden]{display:none}.pf-menu-btn .ms-dot{position:absolute;top:-4px;right:-6px}
+.tabs button{position:relative}.ms-tdot{position:absolute;top:3px;left:calc(50% + 7px);width:11px;height:11px;border-radius:50%;background:#e53935;border:2px solid var(--bg)}
+#msgs .ms-list{margin:0 -16px}#msgs .empty{padding:40px 24px;line-height:1.5}
+.ms-row{display:flex;gap:12px;align-items:center;width:100%;min-height:0;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left;font:inherit}
+.ms-av{width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--surface);border:1px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.ms-av img{width:100%;height:100%;object-fit:cover}.ms-av .ic{width:24px;height:24px}
+.ms-tx{flex:1;min-width:0}.ms-tx b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-tx span{display:block;color:var(--muted);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ms-row.new .ms-tx span{color:var(--ink);font-weight:600}
+.ms-rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;color:var(--muted);font-size:.75rem}
+.ms-th{width:46px;height:46px;flex:none;border-radius:8px;object-fit:cover;background:var(--surface)}
+#chat{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);z-index:30;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.ch-top{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
+.ch-top .ms-av{width:42px;height:42px}.ch-nm{min-width:0}.ch-nm b{display:block;font-size:1.05rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-nm small{color:var(--muted);font-size:.85rem}
+.ch-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:10px 14px 14px}
+.ch-post{display:flex;gap:10px;align-items:center;max-width:88%;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ch-post.me{align-self:flex-end}.ch-post.them{align-self:flex-start}.ch-post.draft{align-self:stretch;max-width:none}
+.ch-post img,.ch-post .ms-th{width:54px;height:54px;flex:none;border-radius:10px;object-fit:cover;background:var(--bg)}
+.ch-post span{min-width:0}.ch-post b{display:block;font-size:.95rem;overflow-wrap:anywhere}.ch-post small{display:block;color:var(--muted);font-size:.8rem}
+.ch-day{align-self:center;margin:8px 0 2px;color:var(--muted);font-size:.78rem}
+.ch-b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:.98rem;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.ch-b.me{align-self:flex-end;background:#3557c9;color:#fff;border-bottom-right-radius:6px}
+.ch-b.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.ch-b time{display:block;margin-top:3px;font-size:.7rem;opacity:.75;text-align:right}.ch-b.wait time{opacity:.45}
+.ch-empty{margin:auto;padding:20px;color:var(--muted);text-align:center}
+.ch-in{flex:none;display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ch-in textarea{flex:1;min-height:46px;max-height:132px;margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;line-height:1.3;resize:none}
+.ch-send{width:46px;height:46px;min-height:0;flex:none;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:#3557c9;color:#fff}.ch-send:disabled{opacity:.45}
 img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
 .who{font-weight:700}.by .who{color:#fff}.bio-list .bio-meta .who,.feed .by .who{color:inherit}
 .lg-brand{display:flex;justify-content:center;margin:6px 0 14px}.lg-brand .iso{width:64px;height:54px}.lg-brand .word{width:124px;height:31px}
@@ -326,7 +357,7 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
       <div class="pf-head"><button type="button" class="pf-menu-btn pf-edit-btn" id="pfBackBtn" aria-label="Volver" title="Volver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><button type="button" class="pf-menu-btn pf-edit-btn" id="pfEditBtn" aria-label="Editar perfil" title="Editar perfil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
       <div class="pf-id"><h2 id="pfName"></h2><p class="pf-user" id="pfUser"></p><button type="button" class="pf-saves" id="pfSaves"></button></div>
       <div class="pf-avw"><div class="pf-note" id="pfBio" hidden></div><div class="pf-av" id="pfAv"></div></div>
-        <div class="pf-acts"><div class="pf-top"><button type="button" class="pf-menu-btn" id="pfMenuBtn" aria-label="Configuración" title="Configuración"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="pf-acts"><div class="pf-top"><button type="button" class="pf-menu-btn" id="pfMsgBtn" aria-label="Mensajes" title="Mensajes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4V5a1 1 0 0 1 1-1z"/></svg><span class="ms-dot" id="pfMsgN" hidden></span></button><button type="button" class="pf-menu-btn" id="pfMenuBtn" aria-label="Configuración" title="Configuración"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div></div>
       </div>
       <svg class="pf-wave" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V13C45 3 95 2 150 10S255 23 310 14 370 3 400 8V24Z"/></svg>
@@ -346,6 +377,15 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
   <section id="pfPosts" aria-labelledby="ppTitle">
     <div class="pp-top"><button type="button" class="pp-back" id="ppBack" aria-label="Volver al perfil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 class="pub-title" id="ppTitle">Mis fotos</h2></div>
     <div class="feed pp-list" id="ppList"></div>
+  </section>
+  <section id="msgs" aria-labelledby="msTitle">
+    <div class="pp-top"><button type="button" class="pp-back" id="msBack" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 class="pub-title" id="msTitle">Mensajes</h2></div>
+    <div class="ms-list" id="msList"></div>
+  </section>
+  <section id="chat" aria-label="Chat">
+    <div class="ch-top"><button type="button" class="pp-back" id="chBack" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><span class="ms-av" id="chAv"></span><span class="ch-nm"><b id="chName"></b><small id="chUser"></small></span></div>
+    <div class="ch-body" id="chBody"></div>
+    <form class="ch-in" id="chForm"><textarea id="chIn" rows="1" maxlength="1000" placeholder="Escribe un mensaje…" aria-label="Mensaje"></textarea><button type="submit" class="ch-send" id="chSend" aria-label="Enviar" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></form>
   </section>
 </main>
 <div class="lb" id="lb"><img id="lbimg" alt=""></div>
@@ -543,9 +583,9 @@ function fetchUser(uid){if(userCache[uid])return Promise.resolve(userCache[uid])
   userTried[uid]=1;
   return userP[uid]=F.getDoc(F.doc(db,'users',uid)).then(function(s){var d=s.exists()?s.data():{};return userCache[uid]={name:d.name||'',user:d.user||'',avatar:d.avatar||'',bio:d.bio||''}}).catch(function(){delete userP[uid];return null})}
 function whoTag(uid){var u=userCache[uid];return '<b class="who" data-uid="'+esc(uid)+'">'+(u?'@'+esc(u.user||'usuario'):'@…')+'</b>'}
-function fillAuthors(){if(!F)return;var seen={};Array.prototype.forEach.call(document.querySelectorAll('.who[data-uid]'),function(el){var uid=el.getAttribute('data-uid');
+function fillAuthors(){if(!F)return;var seen={};Array.prototype.forEach.call(document.querySelectorAll('.who[data-uid],.whon[data-uid]'),function(el){var uid=el.getAttribute('data-uid');
   if(userCache[uid]){el.textContent='@'+(userCache[uid].user||'usuario');return}if(seen[uid]||!uid)return;seen[uid]=1;
-  fetchUser(uid).then(function(u){if(!u)return;Array.prototype.forEach.call(document.querySelectorAll('.who[data-uid="'+uid+'"]'),function(x){x.textContent='@'+(u.user||'usuario')})})})}
+  fetchUser(uid).then(function(u){if(!u)return;Array.prototype.forEach.call(document.querySelectorAll('.who[data-uid="'+uid+'"],.whon[data-uid="'+uid+'"]'),function(x){x.textContent='@'+(u.user||'usuario')})})})}
 // Foto completa: se descarga solo cuando la publicación está por verse
 function loadMedia(id){if(mediaDone[id])return Promise.resolve(mediaDone[id]);if(mediaP[id])return mediaP[id];var ref=F.doc(db,'media',id);
   return mediaP[id]=F.getDocFromCache(ref).then(function(s){if(!s.exists())throw 0;return s}).catch(function(){return F.getDoc(ref)}).then(function(s){
@@ -576,6 +616,7 @@ async function deletePost(q){toast('Eliminando…');
     if(document.querySelector('main').getAttribute('data-view')==='pfposts')ppRender();toast(q.bio?'Especie eliminada':'Foto eliminada')}catch(e){fsErr(e)}}
 function postAct(act,id){var q=getPost(id);bioMenuClose();if(!q)return;
   if(act==='fav')toggleSave(q);
+  else if(act==='msg')chatOpen(q.uid,q.id);
   else if(act==='del')askSheet(q.bio?'¿Eliminar esta especie?':'¿Eliminar esta foto?','Eliminar',function(){deletePost(q)})}
 // Sube una publicación: primero la foto completa y el audio (en partes), al final la publicación
 async function savePost(m,img,au){var ref=F.doc(F.collection(db,'posts')),id=ref.id,parts=[];
@@ -606,6 +647,7 @@ function moreMenu(p){var sv=mySaves.has(p.id),own=!!me&&p.uid===me.uid;return (s
   '<button type="button" class="bmore" aria-label="Más opciones" aria-haspopup="menu" title="Más opciones">'+IC.dots+'</button>'+
   '<div class="bmenu" role="menu" hidden>'+
     '<button type="button" role="menuitem" data-act="fav" data-id="'+esc(p.id)+'">'+IC.mark+(sv?'Quitar de mi perfil':'Guardar en mi perfil')+'</button>'+
+    (!own&&me&&p.uid?'<button type="button" role="menuitem" data-act="msg" data-id="'+esc(p.id)+'">'+IC_CHAT+'<span>Enviar mensaje a <span class="whon" data-uid="'+esc(p.uid)+'">'+(userCache[p.uid]?'@'+esc(userCache[p.uid].user||'usuario'):'…')+'</span></span></button>':'')+
     (own||isAdmin?'<button type="button" role="menuitem" class="dg" data-act="del" data-id="'+esc(p.id)+'">'+IC.trash+'Eliminar'+(own?'':' (administrador)')+'</button>':'')+
   '</div>'}
 function toggleMenu(mb){var m=mb.nextElementSibling,was=!m.hidden;bioMenuClose();m.hidden=was}
@@ -685,7 +727,7 @@ lb.onclick=function(){lb.classList.remove('on')};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('on');if(typeof asClose==='function')asClose();if(typeof edClose==='function'&&!document.getElementById('pfEditor').hidden)edClose();if(typeof pubMenuSet==='function')pubMenuSet(false);if(typeof bioMenuClose==='function')bioMenuClose();locClose();if(typeof closeDD==='function')closeDD()}});
 
 function setView(v){if(typeof auStop==='function')auStop();document.querySelector('main').setAttribute('data-view',v);
-  var vv=v==='pfposts'?(typeof ppSrc!=='undefined'&&ppSrc?'list':'profile'):v==='profile'&&typeof pfU!=='undefined'&&pfU?'list':v;document.querySelectorAll('#tabs button').forEach(function(b){var on=b.getAttribute('data-v')===vv;b.setAttribute('aria-selected',on);b.classList.toggle('on',on)})}
+  var vv=v==='pfposts'?(typeof ppSrc!=='undefined'&&ppSrc?'list':'profile'):v==='profile'&&typeof pfU!=='undefined'&&pfU?'list':v==='msgs'||v==='chat'?'profile':v;document.querySelectorAll('#tabs button').forEach(function(b){var on=b.getAttribute('data-v')===vv;b.setAttribute('aria-selected',on);b.classList.toggle('on',on)})}
 document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=b.getAttribute('data-v'),pm=document.getElementById('pubMenu');if(v==='pub'){navMenu(document.getElementById('pubMenu').hidden?'pub':null);return}navMenu(null);if(pfU){pfU=null;ppSrc=null;uvReq++}
   if(v==='list'){var was=document.querySelector('main').getAttribute('data-view')==='list';bioMenuClose();setView('list');window.scrollTo(0,0);if(was){var lc=lm==='foto'?feed:document.getElementById('bioList2');try{lc.scrollTo({top:0,behavior:'smooth'})}catch(x){lc.scrollTop=0}}return}if(v==='profile')renderProfile();setView(v)});
 var placesEl=document.getElementById('places');
@@ -994,6 +1036,83 @@ function ppOpen(id,src){ppSrc=src||null;if(!src)pfU=null;ppY=window.scrollY;bioM
   var im=ppList.querySelector('[data-id="'+id+'"]'),art=im&&im.closest('article');
   if(art)art.scrollIntoView({block:'start'});else window.scrollTo(0,0)}
 function ppClose(){bioMenuClose();if(ppSrc){pfU=ppSrc.uid;ppSrc=null;setView('profile');renderProfile();window.scrollTo(0,ppY);return}setView('profile');renderProfile();window.scrollTo(0,ppY)}
+/* Mensajes privados: chats/{a_b} (a<b) y chats/{a_b}/msgs */
+var IC_CHAT='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4V5a1 1 0 0 1 1-1z"/></svg>';
+var chatsA=new Map(),chatsB=new Map(),chatU=null,chatPid=null,chatMsgs=null,chatUnsub=null,chatPrev='list',chatY=0,msPrev='profile',msY=0,msgPost={};
+document.querySelector('#tabs [data-v="profile"]').insertAdjacentHTML('beforeend','<span class="ms-tdot" id="tabMsgDot" hidden></span>');
+function cidOf(x,y){return x<y?x+'_'+y:y+'_'+x}
+function chatNorm(d){var x=d.data({serverTimestamps:'estimate'})||{};return {id:d.id,other:x.a===me.uid?x.b:x.a,last:x.last||'',lastBy:x.lastBy||'',at:tms(x.at),pid:x.pid||'',n:(x.n&&+x.n[me.uid])||0}}
+function chatAll(){var o={},L=[];chatsA.forEach(function(v,k){o[k]=v});chatsB.forEach(function(v,k){o[k]=v});for(var k in o)L.push(o[k]);return L}
+function chatGet(cid){return chatsA.get(cid)||chatsB.get(cid)||null}
+function curView(){return document.querySelector('main').getAttribute('data-view')}
+function msBadge(){var n=0;chatAll().forEach(function(c){n+=c.n});var d=document.getElementById('pfMsgN'),t=document.getElementById('tabMsgDot'),b=document.getElementById('pfMsgBtn');
+  if(d){d.textContent=n>99?'99+':n;d.hidden=!n}if(t)t.hidden=!n;if(b)b.setAttribute('aria-label',n?'Mensajes ('+n+' sin leer)':'Mensajes')}
+function onChats(){msBadge();var v=curView();if(v==='msgs')msRender();if(v==='chat')markRead()}
+function msRefresh(){var v=curView();if(v==='msgs')msRender();else if(v==='chat')chRender()}
+function hhmm(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function dayKey(t){var d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}
+function dayLabel(t){var n=new Date(),d=new Date(t);if(dayKey(t)===dayKey(+n))return 'Hoy';if(dayKey(t)===dayKey(+n-864e5))return 'Ayer';
+  return d.getDate()+'/'+(d.getMonth()+1)+(d.getFullYear()!==n.getFullYear()?'/'+d.getFullYear():'')}
+function shortWhen(t){var l=dayLabel(t);return l==='Hoy'?hhmm(t):l}
+// Datos de la publicación de la que se habla (se busca si no está cargada)
+function postInfo(pid){var p=getPost(pid);if(p)return p;
+  if(!(pid in msgPost)){msgPost[pid]=false;F.getDoc(F.doc(db,'posts',pid)).then(function(s){msgPost[pid]=s.exists()?norm(s):null;msRefresh()}).catch(function(){msgPost[pid]=null;msRefresh()})}
+  return msgPost[pid]||null}
+function postTitle(p){return p.bio?p.name:(p.caption||(p.place||'').split(' · ').pop()||'Foto')}
+function chPost(pid,cl,lbl){var p=postInfo(pid),gone=msgPost[pid]===null;
+  return '<div class="ch-post '+cl+'">'+(p&&p.th?'<img src="'+p.th+'" alt="">':'<span class="ms-th"></span>')+'<span><small>'+lbl+'</small><b>'+esc(p?postTitle(p):gone?'Publicación eliminada':'…')+'</b>'+(p&&p.place?'<small>'+esc(p.place)+'</small>':'')+'</span></div>'}
+// Bandeja de mensajes
+function msOpen(){var v=curView();if(v!=='msgs'){msPrev=v;msY=window.scrollY}bioMenuClose();setView('msgs');window.scrollTo(0,0);msRender()}
+function msRender(){var L=chatAll().sort(function(a,b){return b.at-a.at}),el=document.getElementById('msList');
+  el.innerHTML=L.length?L.map(function(c){var u=userCache[c.other],nm=u?(u.name||'@'+(u.user||'usuario')):'…',p=c.pid?postInfo(c.pid):null;
+      if(!u&&!userTried[c.other])fetchUser(c.other).then(msRefresh);
+      return '<button type="button" class="ms-row'+(c.n?' new':'')+'" data-chat="'+esc(c.other)+'"><span class="ms-av">'+(u&&u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER)+'</span>'+
+        '<span class="ms-tx"><b>'+esc(nm)+'</b><span>'+(c.lastBy===me.uid?'Tú: ':'')+esc(c.last)+'</span></span><span class="ms-rt">'+shortWhen(c.at)+(c.n?'<span class="ms-dot">'+c.n+'</span>':'')+'</span>'+
+        (p&&p.th?'<img class="ms-th" src="'+p.th+'" alt="">':'')+'</button>'}).join(''):
+    '<p class="empty">Aún no tienes mensajes.<br>Para escribirle a alguien, toca los 3 puntitos de su publicación y elige «Enviar mensaje».</p>'}
+document.getElementById('pfMsgBtn').addEventListener('click',msOpen);
+document.getElementById('msList').addEventListener('click',function(e){var r=e.target.closest('[data-chat]');if(r)chatOpen(r.getAttribute('data-chat'),null)});
+document.getElementById('msBack').addEventListener('click',function(){var v=msPrev&&msPrev!=='msgs'&&msPrev!=='chat'?msPrev:'profile';setView(v);if(v==='profile')renderProfile();if(v==='pfposts')ppRender();window.scrollTo(0,msY)});
+// Chat con una persona
+var chIn=document.getElementById('chIn'),chSendB=document.getElementById('chSend'),chBody=document.getElementById('chBody');
+function vvFit(){var v=window.visualViewport,r=document.documentElement;if(!v)return;r.style.setProperty('--vvh',v.height+'px');r.style.setProperty('--vvt',v.offsetTop+'px')}
+if(window.visualViewport){visualViewport.addEventListener('resize',function(){vvFit();if(curView()==='chat')chBody.scrollTop=chBody.scrollHeight});visualViewport.addEventListener('scroll',vvFit)}
+function chatOpen(uid,pid){if(!uid||!me||!F||uid===me.uid)return;bioMenuClose();
+  var v=curView();if(v!=='chat'){chatPrev=v;chatY=window.scrollY}
+  if(chatUnsub){chatUnsub();chatUnsub=null}
+  chatU=uid;chatPid=pid||null;chatMsgs=null;chIn.value='';chSize();var cid=cidOf(me.uid,uid);
+  chatUnsub=F.onSnapshot(F.query(F.collection(db,'chats',cid,'msgs'),F.orderBy('at','desc'),F.limit(200)),function(s){if(chatU!==uid)return;
+    chatMsgs=s.docs.map(function(d){var x=d.data({serverTimestamps:'estimate'})||{};return {by:x.by,text:x.text||'',at:tms(x.at),pid:x.pid||'',wait:!!(d.metadata&&d.metadata.hasPendingWrites)}}).sort(function(a,b){return a.at-b.at});
+    chRender();markRead()},function(e){if(chatU!==uid)return;chatMsgs=[];chRender();fsErr(e)});
+  fetchUser(uid).then(function(){if(chatU===uid)chHead()});
+  vvFit();setView('chat');chHead();chRender()}
+function chHead(){var u=userCache[chatU]||{};document.getElementById('chAv').innerHTML=u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER;
+  document.getElementById('chName').textContent=u.name||(u.user?'@'+u.user:'…');document.getElementById('chUser').textContent=u.user&&u.name?'@'+u.user:''}
+function chRender(){if(!chatU)return;var M=chatMsgs,h='',day='';
+  if(M===null){chBody.innerHTML='<p class="ch-empty">Cargando…</p>';return}
+  M.forEach(function(m){var k=dayKey(m.at),cl=m.by===me.uid?'me':'them';if(k!==day){day=k;h+='<span class="ch-day">'+dayLabel(m.at)+'</span>'}
+    if(m.pid)h+=chPost(m.pid,cl,'Sobre la publicación');
+    h+='<div class="ch-b '+cl+(m.wait?' wait':'')+'">'+esc(m.text)+'<time>'+hhmm(m.at)+'</time></div>'});
+  if(chatPid)h+=chPost(chatPid,'draft','Mensaje sobre la publicación');
+  else if(!M.length)h+='<p class="ch-empty">Escríbele tu primer mensaje.</p>';
+  chBody.innerHTML=h;chBody.scrollTop=chBody.scrollHeight}
+function markRead(){if(!chatU||!me||curView()!=='chat')return;var cid=cidOf(me.uid,chatU),c=chatGet(cid);if(!c||!c.n)return;
+  var o={};o['n.'+me.uid]=0;F.updateDoc(F.doc(db,'chats',cid),o).catch(function(){})}
+function chSize(){chIn.style.height='';chIn.style.height=Math.min(chIn.scrollHeight+2,132)+'px';chSendB.disabled=!chIn.value.trim()}
+chIn.addEventListener('input',chSize);
+chIn.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();chSend()}});
+document.getElementById('chForm').addEventListener('submit',function(e){e.preventDefault();chSend()});
+async function chSend(){var t=chIn.value.trim();if(!t||!chatU||!me)return;t=t.slice(0,1000);
+  var o=chatU,cid=cidOf(me.uid,o),pid=chatPid,bt=F.writeBatch(db),m={by:me.uid,text:t,at:F.serverTimestamp()},n={};
+  if(pid)m.pid=pid;n[o]=F.increment(1);n[me.uid]=0;
+  var cd={a:me.uid<o?me.uid:o,b:me.uid<o?o:me.uid,last:t.slice(0,200),lastBy:me.uid,at:F.serverTimestamp(),n:n};if(pid)cd.pid=pid;
+  bt.set(F.doc(F.collection(db,'chats',cid,'msgs')),m);bt.set(F.doc(db,'chats',cid),cd,{merge:true});
+  chIn.value='';chatPid=null;chSize();chIn.focus();
+  try{await bt.commit()}catch(e){if(chatU===o){chIn.value=t;chatPid=pid;chSize();chRender()}fsErr(e)}}
+function chClose(){if(chatUnsub){chatUnsub();chatUnsub=null}chatU=null;chatPid=null;chatMsgs=null;chIn.blur();
+  var v=chatPrev&&chatPrev!=='chat'?chatPrev:'list';setView(v);
+  if(v==='msgs')msRender();else if(v==='profile')renderProfile();else if(v==='pfposts')ppRender();window.scrollTo(0,chatY)}
+document.getElementById('chBack').addEventListener('click',chClose);
 /* Perfil de otra persona: se abre al tocar su @usuario. Usa la misma pantalla que "Perfil". */
 var ppSrc=null,pfU=null,uvTab='mine',uvF='foto',uvPosts=null,uvSaved=null,uvSaves=null,uvMap=new Map(),uvCover='',uvPrev='list',uvY=0,uvReq=0;
 var IC_PEOPLE='<svg class="ic pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 13.9c2.9.2 5 2.2 5 5.6"/></svg>';
@@ -1224,6 +1343,7 @@ function closeOverlays(){cfgStack=[];cfg.hidden=true;pfEd.hidden=true;ef.hidden=
 function onUser(u){subs.forEach(function(f){try{f()}catch(x){}});subs=[];me=u;appIn=false;isAdmin=false;auStop();
   feedMap=new Map();mineMap=new Map();extraMap=new Map();mySaves=new Map();savesOnMine=[];saveCount={};feedReady=false;posts=[];bio=[];
   pfU=null;uvPosts=null;uvSaved=null;uvSaves=null;uvMap=new Map();uvReq++;ppSrc=null;
+  if(chatUnsub){chatUnsub();chatUnsub=null}chatU=null;chatPid=null;chatMsgs=null;chatsA=new Map();chatsB=new Map();msgPost={};msBadge();
   profile={name:'',user:'',bio:'',avatar:'',cover:'',phone:'',birth:'',region:''};
   if(!u){closeOverlays();lgPw.value='';lgSet('in');render();renderBio();return}
   if(lgMode!=='up'||!signingUp)lgSet('boot');
@@ -1243,6 +1363,10 @@ function enterApp(){appIn=true;signingUp=null;var uid=me.uid,q=F.query,c=F.colle
     s.docs.forEach(function(d){var x=d.data({serverTimestamps:'estimate'});mySaves.set(x.pid,tms(x.at))});fetchSaved();render();renderBio()},fsErr));
   subs.push(F.onSnapshot(q(c(db,'saves'),F.where('owner','==',uid)),function(s){saveCount={};
     savesOnMine=s.docs.map(function(d){var x=d.data({serverTimestamps:'estimate'});saveCount[x.pid]=(saveCount[x.pid]||0)+1;return {pid:x.pid,uid:x.uid,at:tms(x.at)}});renderProfile();svRender()},fsErr));
+  // Mis chats (soy "a" o "b"). Si las reglas aún no los permiten, no molesta con avisos.
+  var chErr=function(e){try{console.warn('chunvis chats',e)}catch(x){}};
+  subs.push(F.onSnapshot(q(c(db,'chats'),F.where('a','==',uid)),function(s){chatsA=new Map();s.docs.forEach(function(d){chatsA.set(d.id,chatNorm(d))});onChats()},chErr));
+  subs.push(F.onSnapshot(q(c(db,'chats'),F.where('b','==',uid)),function(s){chatsB=new Map();s.docs.forEach(function(d){chatsB.set(d.id,chatNorm(d))});onChats()},chErr));
   login.hidden=true;document.documentElement.classList.remove('logged-out');lgPw.value='';
   lmSet('foto');setView('list');navH();render();renderBio();renderProfile()}
 // Publicaciones guardadas que no están entre las más recientes
