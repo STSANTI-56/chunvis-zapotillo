@@ -616,7 +616,7 @@ function pubState(){document.getElementById('publish').disabled=!(pending.length
 function locClose(){Array.prototype.forEach.call(locBox.querySelectorAll('.ff.open'),function(f){f.classList.remove('open');f.querySelector('.dlist').hidden=true})}
 var posts=[],pending=[],pendTh=[],db=null,mediaRow=composer.querySelector('.media-row');
 
-var APP_VER='2026-12-07-3',verT=0,verShown=false;
+var APP_VER='2026-12-08-1',verT=0,verShown=false;
 function verCheck(){var n=Date.now();if(verShown||n-verT<120000||!window.fetch)return;verT=n;
   fetch(location.pathname+'?v='+n,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/APP_VER='([^']+)'/.exec(t||'');if(m&&m[1]!==APP_VER)verShow()}).catch(function(){})}
 function verShow(){if(verShown)return;verShown=true;var b=document.createElement('div');b.className='upd';b.id='upd';b.setAttribute('role','status');
@@ -805,7 +805,7 @@ feed.addEventListener('load',function(e){var im=e.target;if(!im.classList||!im.c
 lb.onclick=function(){lb.classList.remove('on')};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('on');if(typeof asClose==='function')asClose();if(typeof edClose==='function'&&!document.getElementById('pfEditor').hidden)edClose();if(typeof pubMenuSet==='function')pubMenuSet(false);if(typeof bioMenuClose==='function')bioMenuClose();locClose();if(typeof closeDD==='function')closeDD()}});
 
-function setView(v){if(typeof auStop==='function')auStop();if(v!=='chat'&&typeof skHush==='function')skHush(true);document.querySelector('main').setAttribute('data-view',v);
+function setView(v){if(typeof navLater==='function')navLater();if(typeof auStop==='function')auStop();if(v!=='chat'&&typeof skHush==='function')skHush(true);document.querySelector('main').setAttribute('data-view',v);
   var vv=v==='pfposts'?(typeof ppSrc!=='undefined'&&ppSrc?'list':'profile'):v==='profile'&&typeof pfU!=='undefined'&&pfU?'list':v==='msgs'||v==='chat'?'profile':v;document.querySelectorAll('#tabs button').forEach(function(b){var on=b.getAttribute('data-v')===vv;b.setAttribute('aria-selected',on);b.classList.toggle('on',on)})}
 document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=b.getAttribute('data-v'),pm=document.getElementById('pubMenu');if(v==='pub'){navMenu(document.getElementById('pubMenu').hidden?'pub':null);return}navMenu(null);if(pfU){pfU=null;ppSrc=null;uvReq++}
   if(v==='list'){var was=document.querySelector('main').getAttribute('data-view')==='list';bioMenuClose();setView('list');window.scrollTo(0,0);if(was){var lc=lm==='foto'?feed:document.getElementById('bioList2');try{lc.scrollTo({top:0,behavior:'smooth'})}catch(x){lc.scrollTop=0}}return}if(v==='profile')renderProfile();setView(v)});
@@ -1151,7 +1151,8 @@ function msRender(){var L=chatAll().sort(function(a,b){return b.at-a.at}),el=doc
     '<p class="empty">Aún no tienes mensajes.<br>Para escribirle a alguien, toca los 3 puntitos de su publicación y elige «Enviar mensaje».</p>'}
 document.getElementById('pfMsgBtn').addEventListener('click',msOpen);
 document.getElementById('msList').addEventListener('click',function(e){var r=e.target.closest('[data-chat]');if(r)chatOpen(r.getAttribute('data-chat'),null)});
-document.getElementById('msBack').addEventListener('click',function(){var v=msPrev&&msPrev!=='msgs'&&msPrev!=='chat'?msPrev:'profile';setView(v);if(v==='profile')renderProfile();if(v==='pfposts')ppRender();window.scrollTo(0,msY)});
+function msClose(){var v=msPrev&&msPrev!=='msgs'&&msPrev!=='chat'?msPrev:'profile';setView(v);if(v==='profile')renderProfile();if(v==='pfposts')ppRender();window.scrollTo(0,msY)}
+document.getElementById('msBack').addEventListener('click',msClose);
 // Chat con una persona
 var chIn=document.getElementById('chIn'),chSendB=document.getElementById('chSend'),chBody=document.getElementById('chBody');
 function vvFit(){var v=window.visualViewport,r=document.documentElement;if(!v)return;r.style.setProperty('--vvh',v.height+'px');r.style.setProperty('--vvt',v.offsetTop+'px')}
@@ -1212,7 +1213,7 @@ var skPanel=document.getElementById('skPanel'),skGrid=document.getElementById('s
   skPv=document.getElementById('skPv'),skAuEl=new Audio();
 function skNorm(d){var x=d.data({serverTimestamps:'estimate'})||{};return {id:d.id,uid:x.uid||'',kind:x.kind==='video'?'video':'foto',th:x.th||'',img:x.img||'',vtype:x.vtype||'video/webm',dur:+x.dur||0,aud:!!x.aud,n:+x.n||0,t:tms(x.createdAt)}}
 function fmtS(t){t=Math.max(0,Math.floor(t+.0001));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
-function skPanelSet(on){skPanel.hidden=!on;document.getElementById('chSkB').classList.toggle('on',!!on);if(on){chIn.blur();skRender()}chBody.scrollTop=chBody.scrollHeight}
+function skPanelSet(on){navLater();skPanel.hidden=!on;document.getElementById('chSkB').classList.toggle('on',!!on);if(on){chIn.blur();skRender()}chBody.scrollTop=chBody.scrollHeight}
 document.getElementById('chSkB').addEventListener('click',function(){skPanelSet(skPanel.hidden)});
 chIn.addEventListener('focus',function(){if(!skPanel.hidden)skPanelSet(false)});
 function skRender(){document.getElementById('skTip').textContent=mySk.length?'Mantén presionado para borrar':'';
@@ -1284,7 +1285,7 @@ async function skEdOpen(f){if(!window.MediaRecorder||!HTMLCanvasElement.prototyp
   document.getElementById('skFrames').innerHTML='';skAuShow();skEd.hidden=false;skPv.muted=true;skPv.src=V.url;skSndSet('video');skLayout();
   var d=await vidDur(skPv);if(tok!==skTok)return;if(!d){toast('No se pudo abrir ese video.');skEdClose();return}
   V.dur=d;V.L=Math.min(10,d);skLayout();skPv.currentTime=0;skPv.play().catch(function(){});requestAnimationFrame(skPvLoop);skFrames(V.url,d,tok)}
-function skEdClose(keep){skTok++;try{skPv.pause()}catch(x){}skPv.removeAttribute('src');try{skPv.load()}catch(x){}skAuEl.pause();
+function skEdClose(keep){navLater();skTok++;try{skPv.pause()}catch(x){}skPv.removeAttribute('src');try{skPv.load()}catch(x){}skAuEl.pause();
   if(V.url)URL.revokeObjectURL(V.url);if(V.aUrl)URL.revokeObjectURL(V.aUrl);V={};if(!keep)skEd.hidden=true}
 document.getElementById('skEdBack').addEventListener('click',function(){skEdClose()});
 async function skFrames(url,dur,tok){var fr=document.getElementById('skFrames'),v=document.createElement('video'),c=document.createElement('canvas'),g=c.getContext('2d');
@@ -1376,6 +1377,55 @@ document.getElementById('skSave').addEventListener('click',async function(){if(!
     parts.forEach(function(p,i){b.set(F.doc(db,'stickers',ref.id,'parts',String(i)),{b:F.Bytes.fromUint8Array(p)})});
     await b.commit();skUrl[ref.id]=URL.createObjectURL(r.blob);bz.hidden=true;skEdClose();toast('Sticker creado');skPanelSet(true)}
   catch(e){bz.hidden=true;if(e&&e.message==='big')toast('El sticker quedó muy pesado. Elige menos segundos.');else if(e&&e.code)fsErr(e);else toast('No se pudo crear el sticker. Prueba con otro video.')}});
+/* Botón o gesto "Atrás" del celular: cierra lo último que abriste dentro de chunvis */
+var navN=(history.state&&history.state.cv)||0,navBusy=false,navBT=0;
+function navLater(){setTimeout(navSync,0)}
+// Lo que está abierto, de abajo hacia arriba
+function navWant(){if(!me||!login.hidden)return [];
+  function lev(v,d,own){if(d>6||!v||v==='list')return [];
+    if(v==='profile')return pfU&&!own?lev(uvPrev,d+1,true).concat('user'):['tab'];
+    if(v==='pfposts')return (ppSrc?lev('profile',d+1,false):['tab']).concat('posts');
+    if(v==='msgs')return lev(msPrev,d+1,own).concat('msgs');
+    if(v==='chat')return lev(chatPrev,d+1,own).concat('chat');
+    return ['tab']}
+  var v=curView(),L=lev(v,0,false);
+  if(v==='chat'&&!skPanel.hidden)L.push('skpanel');
+  if(!skEd.hidden)L.push('ed');
+  if(!skSheet.hidden)L.push('sksheet');
+  if(!pfEd.hidden)L.push('pfed');
+  if(!cfg.hidden)for(var i=0;i<Math.max(1,cfgStack.length);i++)L.push('cfg');
+  if(!ef.hidden)L.push('ef');
+  if(document.querySelector('.ff.open'))L.push('dd');
+  if(document.querySelector('.bmenu:not([hidden]),#pubMenu:not([hidden]),#listMenu:not([hidden])'))L.push('menu');
+  if(!lgSheet.hidden)L.push('ask');
+  return L}
+// Cierra solo lo de más arriba
+function appBack(){var L=navWant(),t=L[L.length-1];if(!t)return;
+  if(t==='ask')return asClose();
+  if(t==='menu'){bioMenuClose();navMenu(null);return}
+  if(t==='dd'){locClose();if(typeof closeDD==='function')closeDD();return}
+  if(t==='ef')return efClose();
+  if(t==='cfg')return cfgBack();
+  if(t==='pfed')return edClose();
+  if(t==='sksheet'){skSheet.hidden=true;return}
+  if(t==='ed')return skEdClose();
+  if(t==='skpanel')return skPanelSet(false);
+  if(t==='chat')return chClose();
+  if(t==='msgs')return msClose();
+  if(t==='posts')return ppClose();
+  if(t==='user')return uvBack();
+  if(t==='tab')document.querySelector('#tabs [data-v="list"]').click()}
+// Iguala los pasos del historial con lo que está abierto
+function navSync(){if(navBusy)return;var n=navWant().length;
+  if(n<navN){var d=n-navN;navN=n;navBusy=true;clearTimeout(navBT);navBT=setTimeout(function(){navBusy=false;navSync()},900);history.go(d);return}
+  while(navN<n){navN++;try{history.pushState({cv:navN},'')}catch(x){}}}
+window.addEventListener('popstate',function(e){var t=(e.state&&e.state.cv)||0;
+  if(navBusy){navBusy=false;clearTimeout(navBT);navN=t;navSync();return}
+  if(t>=navN){navN=t;navSync();return}
+  for(var g=0;navN>t&&g<12;g++){var b=navWant().length;appBack();navN--;if(navWant().length>=b)break}
+  navN=t;navSync()});
+['click','change','contextmenu','keyup','focusin'].forEach(function(ev){window.addEventListener(ev,navLater,true)});
+navLater();
 /* Perfil de otra persona: se abre al tocar su @usuario. Usa la misma pantalla que "Perfil". */
 var ppSrc=null,pfU=null,uvTab='mine',uvF='foto',uvPosts=null,uvSaved=null,uvSaves=null,uvMap=new Map(),uvCover='',uvPrev='list',uvY=0,uvReq=0;
 var IC_PEOPLE='<svg class="ic pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 13.9c2.9.2 5 2.2 5 5.6"/></svg>';
@@ -1603,7 +1653,7 @@ lgForm.addEventListener('submit',async function(e){e.preventDefault();lgCheck();
     if(m==='up'&&auth.currentUser)lgSet('setup',msg);else{busy(lgGo,false);lgBusyNow=false;lgGo.textContent=LG_B[lgMode]||'';lgMsg(msg);lgCheck()}}});
 function closeOverlays(){cfgStack=[];cfg.hidden=true;pfEd.hidden=true;ef.hidden=true;asClose();bioMenuClose();navMenu(null)}
 // Cada vez que cambia la sesión (entrar, salir, crear cuenta)
-function onUser(u){subs.forEach(function(f){try{f()}catch(x){}});subs=[];me=u;appIn=false;isAdmin=false;auStop();
+function onUser(u){if(typeof navLater==='function')navLater();subs.forEach(function(f){try{f()}catch(x){}});subs=[];me=u;appIn=false;isAdmin=false;auStop();
   feedMap=new Map();mineMap=new Map();extraMap=new Map();mySaves=new Map();savesOnMine=[];saveCount={};feedReady=false;posts=[];bio=[];
   pfU=null;uvPosts=null;uvSaved=null;uvSaves=null;uvMap=new Map();uvReq++;ppSrc=null;
   if(chatUnsub){chatUnsub();chatUnsub=null}chatU=null;chatPid=null;chatMsgs=null;chatsA=new Map();chatsB=new Map();msgPost={};msBadge();
