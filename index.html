@@ -661,7 +661,7 @@ function pubState(){document.getElementById('publish').disabled=!(pending.length
 function locClose(){Array.prototype.forEach.call(locBox.querySelectorAll('.ff.open'),function(f){f.classList.remove('open');f.querySelector('.dlist').hidden=true})}
 var posts=[],pending=[],pendTh=[],db=null,mediaRow=composer.querySelector('.media-row');
 
-var APP_VER='2026-12-09-3',verT=0,verShown=false;
+var APP_VER='2026-12-09-4',verT=0,verShown=false;
 function verCheck(){var n=Date.now();if(verShown||n-verT<120000||!window.fetch)return;verT=n;
   fetch(location.pathname+'?v='+n,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/APP_VER='([^']+)'/.exec(t||'');if(m&&m[1]!==APP_VER)verShow()}).catch(function(){})}
 function verShow(){if(verShown)return;verShown=true;var b=document.createElement('div');b.className='upd';b.id='upd';b.setAttribute('role','status');
@@ -922,8 +922,7 @@ function renderPlaces(){
     rg+='<g class="reg'+(on?' on':'')+'" data-r="'+r.k+'" tabindex="0" role="button" aria-pressed="'+on+'" aria-label="'+r.n+', '+n+(n===1?' foto':' fotos')+'"><path d="'+r.dd+'" fill="'+r.c+'"/></g>';
     if(zoom)return;
     var w=r.n.length*13+46,x=-w/2,y=-18;
-    lb2+='<g class="chip" transform="translate('+r.lx+','+r.ly+') scale('+u.toFixed(4)+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="36" rx="18" filter="url(#cs)"/><circle cx="'+(x+19)+'" cy="0" r="7" fill="'+r.dc+'"/><text x="'+(x+34)+'" y="8">'+r.n+'</text>'+
-      (n?'<circle class="n" cx="'+(x+w)+'" cy="'+y+'" r="15"/><text class="nt" x="'+(x+w)+'" y="'+(y+6.5)+'">'+n+'</text>':'')+'</g>'});
+    lb2+='<g class="chip" transform="translate('+r.lx+','+r.ly+') scale('+u.toFixed(4)+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="36" rx="18" filter="url(#cs)"/><circle cx="'+(x+19)+'" cy="0" r="7" fill="'+r.dc+'"/><text x="'+(x+34)+'" y="8">'+r.n+'</text></g>'});
   var lg=RG.slice().sort(function(a,b){return a.cab?-1:b.cab?1:a.n.localeCompare(b.n,'es')}).map(function(r){
     return '<button class="lg'+(sel===r.k?' on':'')+'" data-r="'+r.k+'"><i style="background:'+r.c+'"></i><span>'+r.n+'</span>'+(r.cab?'<small>Cabecera cantonal</small>':'')+'<b>'+by[r.k].length+'</b></button>'}).join('');
   if(by.otros.length)lg+='<button class="lg'+(sel==='otros'?' on':'')+'" data-r="otros"><i style="background:var(--line)"></i><span>Otros / sin lugar</span><b>'+by.otros.length+'</b></button>';
