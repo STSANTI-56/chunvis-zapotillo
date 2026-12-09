@@ -453,8 +453,7 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
     </div>
     <div class="fl"><label class="fl-t" for="caption">Descripción - opcional</label>
     <input type="text" id="caption" placeholder="" maxlength="300" aria-label="Descripción de la foto"></div>
-    <div class="aup" id="auFoto" role="group" aria-label="Audio de la publicación"></div>
-    <div class="row"><button id="cancel" aria-label="Borrar selección" title="Borrar selección"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>Eliminar</button><button class="main" id="publish" aria-label="Publicar" title="Publicar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Publicar</button></div>
+    <div class="row"><button type="button" id="cancel" aria-label="Cancelar" title="Cancelar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancelar</button><button class="main" id="publish" aria-label="Publicar" title="Publicar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Publicar</button></div>
   </section>
   <div class="bio-form" id="bioForm" hidden>
       <div class="media-row" id="bioMedia"><div class="thumbs" id="bioThumbs"></div>
@@ -464,8 +463,7 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
       <div class="fl"><label class="fl-t req" id="bioNameLbl" for="bioName">Nombre común - obligatorio *</label><input type="text" id="bioName" maxlength="80" autocomplete="off"></div>
       <div class="fl"><label class="fl-t req" id="bioSciLbl" for="bioSci">Nombre científico - obligatorio *</label><input type="text" id="bioSci" maxlength="100" autocomplete="off"></div>
       <div class="bio-opts" id="bioOpts"></div>
-      <div class="aup" id="auBio" role="group" aria-label="Audio de la publicación"></div>
-      <div class="row"><button type="button" id="bioCancel" aria-label="Borrar selección" title="Borrar selección"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>Eliminar</button><button type="button" class="main" id="bioSave"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Publicar</button></div>
+      <div class="row"><button type="button" id="bioCancel" aria-label="Cancelar" title="Cancelar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancelar</button><button type="button" class="main" id="bioSave"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Publicar</button></div>
     </div>
   <div class="bio-form nophoto" id="shopForm" hidden>
       <div class="media-row" id="shMedia"><div class="thumbs" id="shThumbs"></div>
@@ -704,13 +702,13 @@ function lockComposer(){var off=!pending.length,nb=off||!parishVal;
   parishBtn.disabled=off;parishBtn.parentNode.classList.toggle('dis',off);
   barrioBtn.disabled=nb;barrioBtn.parentNode.classList.toggle('dis',nb);
   capEl.disabled=off;otherNeighborhood.disabled=off;
-  document.getElementById('cancel').disabled=off;pubState();
+  pubState();
   composer.classList.toggle('nophoto',off);if(off)locClose()}
 function pubState(){document.getElementById('publish').disabled=!(pending.length&&parishVal&&barrioVal&&(barrioVal!=='__other__'||otherNeighborhood.value.trim()))}
 function locClose(){Array.prototype.forEach.call(locBox.querySelectorAll('.ff.open'),function(f){f.classList.remove('open');f.querySelector('.dlist').hidden=true})}
 var posts=[],pending=[],pendTh=[],db=null,mediaRow=composer.querySelector('.media-row');
 
-var APP_VER='2026-12-09-6',verT=0,verShown=false;
+var APP_VER='2026-12-09-8',verT=0,verShown=false;
 function verCheck(){var n=Date.now();if(verShown||n-verT<120000||!window.fetch)return;verT=n;
   fetch(location.pathname+'?v='+n,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/APP_VER='([^']+)'/.exec(t||'');if(m&&m[1]!==APP_VER)verShow()}).catch(function(){})}
 function verShow(){if(verShown)return;verShown=true;var b=document.createElement('div');b.className='upd';b.id='upd';b.setAttribute('role','status');
@@ -836,7 +834,7 @@ function postCard(p){
     '<div class="meta">'+auBtn(p)+'<div class="who-l">'+whoTag(p.uid)+'</div>'+(p.caption?'<p>'+esc(p.caption)+'</p>':'')+
     (p.place?'<div class="by"><span>'+esc(p.place)+'</span></div>':'')+'</div></article>'}
 
-var FM={v:[[1,'1:1'],[3/4,'3:4'],[9/16,'9:16']],h:[[1,'1:1'],[4/3,'4:3'],[16/9,'16:9']]},fmtO='v',fmtV=0,fmtsEl=document.getElementById('fmts');
+var FM={v:[[1,'1:1'],[3/4,'3:4']],h:[[1,'1:1'],[4/3,'4:3']]},fmtO='v',fmtV=0,fmtsEl=document.getElementById('fmts');
 function fmtBtns(L,v){return L.map(function(f){var r=f[0],w=r<=1?22*r:22,h=r<=1?22:22/r;
     return '<button type="button" role="radio" aria-checked="'+(Math.abs(r-v)<.001)+'" data-r="'+r+'"><span style="display:block;width:'+w.toFixed(1)+'px;height:'+h.toFixed(1)+'px;border:2px solid currentColor;border-radius:0"></span>'+f[1]+'</button>'}).join('')}
 function bestFmt(src,only){return new Promise(function(res){var im=new Image();im.onload=function(){var r=im.naturalWidth/im.naturalHeight,o=r>1?'h':'v',L=only||FM[o],b=L[0];L.forEach(function(f){if(Math.abs(Math.log(r/f[0]))<Math.abs(Math.log(r/b[0])))b=f});res([o,b[0]])};im.onerror=function(){res(only?['h',only[0][0]]:['v',3/4])};im.src=src})}
@@ -874,7 +872,7 @@ file.addEventListener('change',function(){addFiles(file.files)});
 ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
 ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
 drop.addEventListener('drop',function(ev){addFiles(ev.dataTransfer.files)});
-document.getElementById('cancel').onclick=reset;
+document.getElementById('cancel').onclick=function(){reset();lmSet('foto');setView('list');window.scrollTo(0,0)};
 document.getElementById('publish').onclick=function(){
   if(!pending.length){toast('Primero elige una foto.');file.click();return}
   var parish=parishVal,choice=barrioVal,nb=choice==='__other__'?otherNeighborhood.value.trim():choice;
@@ -1016,7 +1014,7 @@ function bioDraw(){
 function bioPubState(){document.getElementById('bioSave').disabled=!(bioImg&&bioName.value.trim()&&bioSci.value.trim()&&(bioT==='fauna'?(bioG&&bioH&&bioP.length):bioU.length))}
 function bioLock(){var off=!bioImg;bioName.disabled=off;bioSci.disabled=off;
   Array.prototype.forEach.call(bioBox.querySelectorAll('.ddbtn,.msbtn'),function(b){b.disabled=off;b.parentNode.classList.toggle('dis',off)});
-  document.getElementById('bioCancel').disabled=off;bioPubState();
+  bioPubState();
   bioForm.classList.toggle('nophoto',off);if(off)closeDD()}
 // Íconos de usos (estilo A · insignia)
 var USE_IC_L=[
@@ -1122,7 +1120,7 @@ bioBox.addEventListener('click',function(e){
 bioName.addEventListener('input',function(){bioNameLbl.classList.toggle('req',!bioName.value.trim());bioPubState()});
 bioSci.addEventListener('input',function(){bioSciLbl.classList.toggle('req',!bioSci.value.trim());bioPubState()});
 bioBox.addEventListener('click',bioPubState);
-var FM_BIO=[[4/3,'4:3'],[16/9,'16:9']];
+var FM_BIO=[[4/3,'4:3']];
 function bioRenderFmts(){bioFmts.innerHTML=fmtBtns(FM_BIO,bioFmtV);
   Array.prototype.forEach.call(bioThumbs.querySelectorAll('img'),function(im){im.style.width=(96*bioFmtV).toFixed(0)+'px'})}
 bioFmts.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bioFmtV=+b.getAttribute('data-r');bioRenderFmts()});
@@ -1139,7 +1137,7 @@ bioFile.addEventListener('change',function(){bioAddFiles(bioFile.files)});
 ['dragleave','drop'].forEach(function(e){bioDrop.addEventListener(e,function(ev){ev.preventDefault();bioDrop.classList.remove('over')})});
 bioDrop.addEventListener('drop',function(ev){bioAddFiles(ev.dataTransfer.files)});
 function bioClear(){bioG='';bioU=[];bioH='';bioP=[];bioImg='';bioTh='';bioFmtV=0;bioFile.value='';bioThumbs.innerHTML='';bioFmts.innerHTML='';bioMedia.classList.remove('has-images');bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');if(auBio)auBio.clear();closeDD();bioDraw()}
-document.getElementById('bioCancel').addEventListener('click',bioClear);
+document.getElementById('bioCancel').addEventListener('click',function(){var k=bioT;bioClear();lmSet(k);setView('list');window.scrollTo(0,0)});
 document.getElementById('bioSave').addEventListener('click',function(){
   var name=bioName.value.trim();
   if(!bioImg){toast('Primero elige una foto.');bioFile.click();return}
@@ -1609,7 +1607,7 @@ document.getElementById('skSave').addEventListener('click',async function(){if(!
     await b.commit();skUrl[ref.id]=URL.createObjectURL(r.blob);bz.hidden=true;skEdClose();toast('Sticker creado');skPanelSet(true)}
   catch(e){bz.hidden=true;if(e&&e.message==='big')toast('El sticker quedó muy pesado. Elige menos segundos.');else if(e&&e.code)fsErr(e);else toast('No se pudo crear el sticker. Prueba con otro video.')}});
 /* Panel de administrador: cuentas (bloquear / desbloquear), publicaciones y stickers (borrar) */
-var IC_BLOCK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>',IC_TRASH='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',IC_CHEV='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',IC_OKB='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12l3 3 5-6"/></svg>';
+var IC_BLOCK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg>',IC_TRASH='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',IC_CHEVR='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',IC_OKB='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12l3 3 5-6"/></svg>';
 var iBanned=false,banned=new Map(),adUsers=null,adCnt={},adStk=null,adTab='acc',adUid=null,adUP=null,adUS=null,adQ='',adRAF=0;
 function banHide(){document.getElementById('banMsg').hidden=true}
 function banStop(){if(!iBanned)return false;bioMenuClose();navMenu(null);document.getElementById('banMsg').hidden=false;return true}
@@ -1646,7 +1644,7 @@ function adBlockBtn(uid,wide){if(!me||uid===me.uid)return '';var b=banned.has(ui
 function adAccRow(u){var ban=banned.has(u.uid),mine=me&&u.uid===me.uid;
   return '<div class="ad-row" data-adu="'+esc(u.uid)+'"><span class="ms-av">'+(u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER)+'</span><span class="tx"><b>'+esc(u.name||'@'+u.user)+
     (mine?'<i class="ad-tag me">Tú</i>':ban?'<i class="ad-tag">Bloqueada</i>':'')+'</b><span>@'+esc(u.user||'usuario')+'</span><small>'+(ban?'Bloqueada '+adAgo(banned.get(u.uid)):adCntTxt(adCnt[u.uid]))+'</small></span>'+
-    (mine?'':'<button type="button" class="ad-pill '+(ban?'ok':'bl')+'" data-adb="'+esc(u.uid)+'">'+(ban?'Desbloquear':'Bloquear')+'</button>')+'<span class="ad-chev">'+IC_CHEV+'</span></div>'}
+    (mine?'':'<button type="button" class="ad-pill '+(ban?'ok':'bl')+'" data-adb="'+esc(u.uid)+'">'+(ban?'Desbloquear':'Bloquear')+'</button>')+'<span class="ad-chev">'+IC_CHEVR+'</span></div>'}
 function adPostRow(p){var pl=(p.prod?'Tienda · ':'')+(p.place||'').split(' · ').pop();
   return '<div class="ad-row"><img class="ad-th" src="'+(p.th||'')+'" alt=""><span class="tx"><b>'+esc(adName(p.uid))+'</b><span>'+esc(postTitle(p))+'</span><small>'+(pl?esc(pl)+' · ':'')+adAgo(p.t)+'</small></span>'+
     '<button type="button" class="ad-ib dg" '+(p.prod?'data-adr':'data-adp')+'="'+esc(p.id)+'" aria-label="Borrar '+(p.prod?'producto':'publicación')+'">'+IC_TRASH+'</button>'+adBlockBtn(p.uid)+'</div>'}
@@ -2122,7 +2120,8 @@ function auPicker(root){
   q('.aup-del').addEventListener('click',clear);
   show();
   return {get:function(){return st.blob?{blob:st.blob,dur:st.dur,type:st.blob.type}:null},clear:clear}}
-var auFoto=auPicker(document.getElementById('auFoto')),auBio=auPicker(document.getElementById('auBio'));
+// Ya no se publican fotos ni especies con audio (las que ya tenían audio lo siguen teniendo)
+var auFoto={get:function(){return null},clear:function(){}},auBio=auFoto;
 // Arranque: carga Firebase desde su servidor oficial y espera la sesión
 (function(){lgSet('boot');if(!cfgOk()){lgSet('cfg');return}
   var U='https://www.gstatic.com/firebasejs/'+FBV+'/';
