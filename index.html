@@ -109,6 +109,7 @@ button.main{background:var(--accent);color:var(--accent-ink);border-color:var(--
 .post img.ph{display:block;width:100%;cursor:default;object-fit:cover}
 .meta{padding:10px 12px 12px}
 .meta p{margin:0 0 6px;overflow-wrap:anywhere}
+.meta .who-l{margin:0 0 4px;font-size:1rem;overflow-wrap:anywhere}main[data-view="list"] .meta .who-l .who{color:#fff}
 .by{color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .acts{display:flex;gap:4px}
 .acts button{padding:4px 10px;font-size:.85rem;border-radius:999px}
@@ -616,7 +617,7 @@ function pubState(){document.getElementById('publish').disabled=!(pending.length
 function locClose(){Array.prototype.forEach.call(locBox.querySelectorAll('.ff.open'),function(f){f.classList.remove('open');f.querySelector('.dlist').hidden=true})}
 var posts=[],pending=[],pendTh=[],db=null,mediaRow=composer.querySelector('.media-row');
 
-var APP_VER='2026-12-08-1',verT=0,verShown=false;
+var APP_VER='2026-12-08-2',verT=0,verShown=false;
 function verCheck(){var n=Date.now();if(verShown||n-verT<120000||!window.fetch)return;verT=n;
   fetch(location.pathname+'?v='+n,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/APP_VER='([^']+)'/.exec(t||'');if(m&&m[1]!==APP_VER)verShow()}).catch(function(){})}
 function verShow(){if(verShown)return;verShown=true;var b=document.createElement('div');b.className='upd';b.id='upd';b.setAttribute('role','status');
@@ -739,8 +740,8 @@ function render(){keepPos(feed,function(){
 function slideAttrs(p){var r=+p.fmt||0;return r?' style="aspect-ratio:'+r+';--r:'+r+'"'+(r<.6?' data-tall':''):''}
 function postCard(p){
     return '<article class="post'+(p.audio?' has-au':'')+'"><div class="bio-ph"><img class="ph'+imgAttr(p)+' decoding="async" alt="'+esc(p.caption||'Foto publicada')+'"'+slideAttrs(p)+' data-id="'+esc(p.id)+'">'+moreMenu(p)+'</div>'+
-    '<div class="meta">'+auBtn(p)+(p.caption?'<p>'+esc(p.caption)+'</p>':'')+
-    '<div class="by"><span>'+whoTag(p.uid)+' · '+(p.place?esc(p.place)+' · ':'')+new Date(p.t).toLocaleDateString('es')+'</span></div></div></article>'}
+    '<div class="meta">'+auBtn(p)+'<div class="who-l">'+whoTag(p.uid)+'</div>'+(p.caption?'<p>'+esc(p.caption)+'</p>':'')+
+    (p.place?'<div class="by"><span>'+esc(p.place)+'</span></div>':'')+'</div></article>'}
 
 var FM={v:[[1,'1:1'],[3/4,'3:4'],[9/16,'9:16']],h:[[1,'1:1'],[4/3,'4:3'],[16/9,'16:9']]},fmtO='v',fmtV=0,fmtsEl=document.getElementById('fmts');
 function fmtBtns(L,v){return L.map(function(f){var r=f[0],w=r<=1?22*r:22,h=r<=1?22:22/r;
@@ -969,7 +970,7 @@ function bioCard(p){
     return '<article class="bio-card'+(p.audio?' has-au':'')+'"><div class="bio-ph"><img class="bph'+imgAttr(p)+' decoding="async" alt="'+esc(p.name)+'"'+slideAttrs(p)+' data-id="'+esc(p.id)+'">'+
     moreMenu(p)+'</div><div class="bio-body">'+auBtn(p)+'<div class="bio-head"><div><h3 class="bio-name">'+esc(p.name)+'</h3>'+(p.sci?'<p class="bio-sci">'+esc(p.sci)+'</p>':'')+'</div></div>'+
     ((p.tags&&p.tags.length)||p.hab||(p.pel&&p.pel.length)?'<div class="bio-tags">'+(p.tags||[]).filter(function(t){return t!=='Ninguno'}).concat(p.hab?[p.hab]:[]).map(function(t){var ic=p.type==='flora'?useIcon(t,'uin'):(t===p.hab?habIcon(t):'');return '<span'+(ic?' class="ut"':'')+'>'+ic+esc(t)+'</span>'}).join('')+(p.pel||[]).filter(function(t){return t!=='Ninguno'}).map(function(t){var ic=dangerIcon(t,'uin');return '<span class="dg'+(ic?' ut':'')+'">'+ic+esc(t)+'</span>'}).join('')+'</div>':'')+
-    '<p class="bio-meta">'+whoTag(p.uid)+' · '+new Date(p.t).toLocaleDateString('es')+'</p>'+(p.desc?'<p class="bio-desc">'+esc(p.desc)+'</p>':'')+'</div></article>'}
+    '<p class="bio-meta">'+whoTag(p.uid)+'</p>'+(p.desc?'<p class="bio-desc">'+esc(p.desc)+'</p>':'')+'</div></article>'}
 function renderBio(){
   var L2=bio.filter(function(p){return p.type===lm}).sort(function(x,y){return y.t-x.t});
   keepPos(bioList2,function(){bioList2.innerHTML=lm==='foto'?'':(L2.length?L2.map(bioCard).join(''):'<p class="empty">'+(me&&!feedReady?'Cargando publicaciones…':'Aún no hay '+(lm==='fauna'?'fauna':'flora')+'. Publica la primera.')+'</p>')});
