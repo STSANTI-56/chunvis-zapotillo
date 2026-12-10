@@ -284,6 +284,7 @@ main[data-view="list"] :is(#feed,#bioList2) article.has-au :is(.meta,.bio-body){
 .top-tabs button[aria-selected=true]::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:no-preference){.tin{animation:tin .24s ease-out}@keyframes tin{from{opacity:0;transform:translateX(var(--tx,0))}}}
 main:not([data-view="list"]) #listFilter,main:not([data-view="list"]) #bioList2,main[data-lm="foto"] #bioList2{display:none}
+main[data-view="list"][data-fm="full"]:not([data-lm="tienda"]) #listFilter{display:none}
 main:not([data-lm="foto"]) #feed{display:none}
 #bioList2,#feed{margin-top:12px}
 .bio-opts{margin-top:24px}.bio-opts .ff{margin-bottom:24px}.bio-opts .mlist{margin-top:-10px}
@@ -1206,7 +1207,7 @@ function fotoRow(p){var u=userCache[p.uid],who='<span class="whon" data-uid="'+e
   var pl=(p.place||'').split(' · '),t=p.caption||pl[pl.length-1]||'Foto';
   return '<div class="sh-row fo-row" data-fid="'+esc(p.id)+'"><img src="'+(p.th||p.img)+'" alt=""><span class="tx"><b>'+esc(t)+'</b><small>'+IC_PIN+'<span>'+(pl[pl.length-1]?esc(pl[pl.length-1])+' · ':'')+who+'</span></small></span></div>'}
 function fotoRender(){if(!fotoList||lm==='tienda')return;var L=fotoItems(),w=lm==='foto'?'fotos de panorama':lm==='fauna'?'fauna':'flora',h;
-  if(!L.length)h='<div class="sh-e">'+(me&&!feedReady?'Cargando…':'Todavía no hay '+w+'.<br><button type="button" class="main" data-fpub>Publicar</button>')+'</div>';
+  if(!L.length)h='<div class="sh-e">'+(me&&!feedReady?'Cargando…':'Todavía no hay '+w+'.')+'</div>';
   else h=L.map(fotoRow).join('');
   var y=fotoList.scrollTop;fotoList.innerHTML=h;fotoList.scrollTop=y;fillAuthors()}
 function fotoFull(id){var c=lm==='foto'?feed:bioList2;fotoMode='full';document.querySelector('main').setAttribute('data-fm','full');bioMenuClose();
