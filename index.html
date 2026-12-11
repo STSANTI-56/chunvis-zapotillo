@@ -157,13 +157,25 @@ main[data-view="prod"] #prodView{--bg:#000;--surface:#111;--line:#2b3236;--ink:#
 .composer{display:block;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
 .drop:hover,.drop.over,.drop:focus-within{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .drop small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
-.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}.th-chg{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}.th-chg img{display:block}
 .composer{display:none;position:relative;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
 .composer.on{display:block}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
 .fmts{display:none;gap:8px;justify-content:center;margin:0 0 12px}.media-row.has-images~.fmts{display:flex}
 .fmts button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:58px;padding:8px 4px;font-size:.8rem;border-radius:12px}
 .fmts button[aria-checked=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#composer .media-row.has-images,#bioMedia.has-images{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:12px}
+#composer .media-row.has-images .thumbs,#bioMedia.has-images .thumbs{grid-column:2;grid-row:1;flex:none;max-width:none;padding-bottom:0}
+#composer .media-row .fmts,#bioMedia .fmts{margin:0}
+#composer .media-row.has-images .fmts,#bioMedia.has-images .fmts{grid-column:1;grid-row:1;justify-self:end;display:flex;flex-direction:column;gap:8px}
+#composer .media-row .fmts button,#bioMedia .fmts button{flex:none;width:58px;height:44px;min-height:0;margin:0;padding:3px;gap:2px;font-size:.72rem;line-height:1;border-radius:10px}
+#composer .media-row .fmts button span,#bioMedia .fmts button span{flex:none;transform:scale(.8)}
+#composer .media-row .fmts button[aria-checked=true],#bioMedia .fmts button[aria-checked=true]{background:var(--surface);border-color:var(--line);color:var(--accent)}
+.pad{display:none;grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,30px);gap:3px}
+#composer .media-row.has-images .pad,#bioMedia.has-images .pad{grid-column:3;grid-row:1;justify-self:start;display:grid}
+.pad button{display:flex;align-items:center;justify-content:center;width:30px;height:30px;min-height:0;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);box-shadow:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pad button .ic{width:16px;height:16px;stroke-width:2.4}.pad button:disabled{opacity:.3;cursor:default}
+.pad .pad-u{grid-area:1/2}.pad .pad-l{grid-area:2/1}.pad .pad-r{grid-area:2/3}.pad .pad-d{grid-area:3/2}
 .thumbs img{height:96px;border-radius:0;flex:none;background:var(--bg);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent)}.media-row.has-images{padding:4px 0 10px}
 input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
 textarea{resize:vertical;min-height:64px}
@@ -218,6 +230,10 @@ button.main{background:var(--accent);color:var(--accent-ink);border-color:var(--
 .ff .chev{right:16px;width:32px;height:32px;color:var(--muted)}
 .ff .ph{display:none;position:absolute;left:62px;right:58px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.2rem;letter-spacing:.3px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ff.blank .ph{display:block}.ff.blank select{color:transparent}
+.pub-kind{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 20px}
+.sh-kind{display:flex;overflow-x:auto;scrollbar-width:none}.sh-kind::-webkit-scrollbar{display:none}.sh-kind button{flex:none;padding:9px 14px}
+.pub-kind button{min-height:0;margin:0;padding:9px 6px;border:1px solid var(--line);border-radius:0;background:var(--bg);box-shadow:none;color:var(--muted);font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.pub-kind button[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .ff.dis{opacity:.42}.composer.nophoto .fl,.bio-form.nophoto .fl{opacity:.42}.composer .row button:disabled,.bio-form .row button:disabled{opacity:.42;cursor:default}.ff.dis .msbtn{cursor:default}.ff.dis .ddbtn{cursor:default}
 .sheet-fields>input[hidden]{display:none}.sheet-fields>input:not([hidden]){display:block;width:100%;min-height:62px;margin:-6px 0 26px;padding:0 22px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:1.1rem;outline:none}
 .sheet-fields>input:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
@@ -479,13 +495,13 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
 <main data-view="profile" data-pm="foto" data-lm="foto" data-fm="list">
   <nav class="tabs" id="tabs" role="tablist"><button role="tab" data-v="pub" aria-label="Publicar foto" title="Publicar foto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><span class="tl">Publicar</span></button><button role="tab" data-v="list" aria-label="Publicaciones" title="Publicaciones"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span class="tl">Publicaciones</span></button><button role="tab" data-v="places" aria-label="Lugares" title="Lugares"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tl">Lugares</span></button><button role="tab" class="nav-pf" data-v="profile" aria-label="Perfil" title="Perfil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="tl">Perfil</span></button></nav>
   <div class="pubmenu-bg" id="pubMenuBg" hidden></div>
-  <div class="pubmenu" id="pubMenu" role="menu" aria-label="Qué quieres publicar" hidden><button type="button" role="menuitem" data-pmo="foto"><b>Publicar foto</b><small>Una foto de tu parroquia o barrio</small></button><button type="button" role="menuitem" data-pmo="fauna"><b>Publicar fauna</b><small>Un animal que encontraste</small></button><button type="button" role="menuitem" data-pmo="flora"><b>Publicar flora</b><small>Una planta o árbol</small></button><button type="button" role="menuitem" data-pmo="tienda"><b>Publicar producto</b><small>Algo que vendes, para la Tienda</small></button></div>
+  <div class="pubmenu" id="pubMenu" role="menu" aria-label="Qué quieres publicar" hidden><button type="button" role="menuitem" data-pmo="foto"><b>Publicar foto</b><small>Panorama, fauna o flora</small></button><button type="button" role="menuitem" data-pmo="tienda"><b>Publicar producto</b><small>Algo que vendes, para la Tienda</small></button></div>
   <div class="pubmenu" id="listMenu" role="menu" aria-label="Qué quieres ver" hidden><button type="button" role="menuitem" data-lmo="foto"><b>Ver fotos</b><small>Fotos de las parroquias y barrios</small></button><button type="button" role="menuitem" data-lmo="fauna"><b>Ver fauna</b><small>Animales publicados</small></button><button type="button" role="menuitem" data-lmo="flora"><b>Ver flora</b><small>Plantas y árboles publicados</small></button><button type="button" role="menuitem" data-lmo="tienda"><b>Ver tienda</b><small>Productos a la venta</small></button></div>
   <h2 class="pub-title" id="pubTitle">Publicar foto</h2>
   <section class="composer on" id="composer">
-    <div class="media-row"><div class="thumbs" id="thumbs"></div>
+    <div class="pub-kind" role="radiogroup" aria-label="Tipo de publicación"><button type="button" role="radio" data-pk="foto">Panorama</button><button type="button" role="radio" data-pk="fauna">Fauna</button><button type="button" role="radio" data-pk="flora">Flora</button></div>
+    <div class="media-row"><div class="fmts" id="fmts" role="radiogroup" aria-label="Formato de la foto"></div><div class="thumbs" id="thumbs"></div><div class="pad" id="cPad" role="group" aria-label="Mover la foto"></div>
     <label class="drop" id="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir foto<small>JPG, PNG o WebP</small><input type="file" id="file" accept="image/*"></label></div>
-    <div class="fmts" id="fmts" role="radiogroup" aria-label="Formato de la foto"></div>
     <input type="hidden" id="place" value="">
     <div class="loc-opts" id="locBox">
       <div class="ff" data-k="parish"><label class="req" id="parishLbl">Parroquia - obligatorio *</label><button type="button" class="ddbtn blank" id="parishBtn" aria-haspopup="listbox" aria-labelledby="parishLbl"></button><svg class="chev" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11 14l5 5 5-5" style="fill:currentColor"/></svg><div class="dlist" role="listbox" id="parishList" data-title="Parroquia" aria-label="Parroquia" hidden></div></div>
@@ -496,9 +512,9 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
     <div class="row"><button type="button" id="cancel" aria-label="Cancelar" title="Cancelar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancelar</button><button class="main" id="publish" aria-label="Publicar" title="Publicar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Publicar</button></div>
   </section>
   <div class="bio-form" id="bioForm" hidden>
-      <div class="media-row" id="bioMedia"><div class="thumbs" id="bioThumbs"></div>
+      <div class="pub-kind" role="radiogroup" aria-label="Tipo de publicación"><button type="button" role="radio" data-pk="foto">Panorama</button><button type="button" role="radio" data-pk="fauna">Fauna</button><button type="button" role="radio" data-pk="flora">Flora</button></div>
+      <div class="media-row" id="bioMedia"><div class="fmts" id="bioFmts" role="radiogroup" aria-label="Formato de la foto"></div><div class="thumbs" id="bioThumbs"></div><div class="pad" id="bPad" role="group" aria-label="Mover la foto"></div>
       <label class="drop" id="bioDrop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir foto<small>JPG, PNG o WebP</small><input type="file" id="bioFile" accept="image/*"></label></div>
-      <div class="fmts" id="bioFmts" role="radiogroup" aria-label="Formato de la foto"></div>
       <div class="seg" id="bioType" role="radiogroup" aria-label="Tipo" hidden></div>
       <div class="fl"><label class="fl-t req" id="bioNameLbl" for="bioName">Nombre común - obligatorio *</label><input type="text" id="bioName" maxlength="80" autocomplete="off"></div>
       <div class="fl"><label class="fl-t req" id="bioSciLbl" for="bioSci">Nombre científico - obligatorio *</label><input type="text" id="bioSci" maxlength="100" autocomplete="off"></div>
@@ -506,12 +522,12 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
       <div class="row"><button type="button" id="bioCancel" aria-label="Cancelar" title="Cancelar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancelar</button><button type="button" class="main" id="bioSave"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Publicar</button></div>
     </div>
   <div class="bio-form nophoto" id="shopForm" hidden>
+      <div class="pub-kind sh-kind" id="shKind" role="radiogroup" aria-label="Categoría"></div>
       <div class="media-row" id="shMedia"><div class="thumbs" id="shThumbs"></div>
-      <label class="drop" id="shDrop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir fotos<small>Hasta 4 · JPG, PNG o WebP</small><input type="file" id="shFile" accept="image/*" multiple></label></div>
+      <label class="drop" id="shDrop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir fotos<small>Hasta 4 · JPG, PNG o WebP</small><input type="file" id="shFile" accept="image/*" multiple></label><input type="file" id="shRep" class="vh" accept="image/*" tabindex="-1" aria-hidden="true"></div>
       <div class="fl"><label class="fl-t req" id="shNameLbl" for="shName">Nombre - obligatorio *</label><input type="text" id="shName" maxlength="80" autocomplete="off" disabled></div>
       <div class="fl"><label class="fl-t req" id="shPriceLbl" for="shPrice">Precio en dólares - obligatorio *</label><input type="text" id="shPrice" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="$ 0,00" disabled></div>
       <div class="loc-opts" id="shBox">
-        <div class="ff dis" data-k="cat"><label class="req" id="shCatLbl">Categoría - obligatorio *</label><button type="button" class="ddbtn blank" id="shCatBtn" aria-haspopup="listbox" aria-labelledby="shCatLbl" disabled></button><svg class="chev" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11 14l5 5 5-5" style="fill:currentColor"/></svg><div class="dlist" role="listbox" id="shCatList" data-title="Categoría" aria-label="Categoría" hidden></div></div>
         <div class="ff dis" data-k="parish"><label class="req" id="shParishLbl">Parroquia - obligatorio *</label><button type="button" class="ddbtn blank" id="shParishBtn" aria-haspopup="listbox" aria-labelledby="shParishLbl" disabled></button><svg class="chev" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11 14l5 5 5-5" style="fill:currentColor"/></svg><div class="dlist" role="listbox" id="shParishList" data-title="Parroquia" aria-label="Parroquia" hidden></div></div>
         <div class="ff dis" data-k="barrio"><label class="req" id="shBarrioLbl">Barrio - obligatorio *</label><button type="button" class="ddbtn blank" id="shBarrioBtn" aria-haspopup="listbox" aria-labelledby="shBarrioLbl" disabled></button><input type="text" id="shOther" class="ddin" placeholder="Escribe el nombre del barrio" maxlength="60" autocomplete="off" aria-label="Nombre del barrio" hidden><svg class="chev" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11 14l5 5 5-5" style="fill:currentColor"/></svg><div class="dlist" role="listbox" id="shBarrioList" data-title="Barrio" aria-label="Barrio" hidden></div></div>
       </div>
@@ -751,7 +767,7 @@ function pubState(){document.getElementById('publish').disabled=!(pending.length
 function locClose(){Array.prototype.forEach.call(locBox.querySelectorAll('.ff.open'),function(f){f.classList.remove('open');f.querySelector('.dlist').hidden=true})}
 var posts=[],pending=[],pendTh=[],db=null,mediaRow=composer.querySelector('.media-row');
 
-var APP_VER='2026-12-09-19',verT=0,verShown=false;
+var APP_VER='2026-12-10-08',verT=0,verShown=false;
 function verCheck(){var n=Date.now();if(verShown||n-verT<120000||!window.fetch)return;verT=n;
   fetch(location.pathname+'?v='+n,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=/APP_VER='([^']+)'/.exec(t||'');if(m&&m[1]!==APP_VER)verShow()}).catch(function(){})}
 function verShow(){if(verShown)return;verShown=true;var b=document.createElement('div');b.className='upd';b.id='upd';b.setAttribute('role','status');
@@ -888,26 +904,49 @@ function postCard(p){
     (p.place?'<div class="by"><span>'+esc(p.place)+'</span></div>':'')+'</div></article>'}
 
 var FM={v:[[1,'1:1'],[3/4,'3:4']],h:[[1,'1:1'],[4/3,'4:3']]},fmtO='v',fmtV=0,fmtsEl=document.getElementById('fmts');
+// Flechas para mover la foto dentro del tamaño elegido (al publicar se recorta así)
+var PAD_K={u:['M12 19V5M5 12l7-7 7 7','Mover la foto hacia arriba'],l:['M19 12H5M12 5l-7 7 7 7','Mover la foto a la izquierda'],r:['M5 12h14M12 5l7 7-7 7','Mover la foto a la derecha'],d:['M12 5v14M5 12l7 7 7-7','Mover la foto hacia abajo']},PAD_STEP=.1;
+function imgRatio(src){return new Promise(function(res){var im=new Image();im.onload=function(){res(im.naturalWidth/im.naturalHeight)};im.onerror=function(){res(0)};im.src=src})}
+function mkPos(pad,thumbsEl){var o={x:.5,y:.5,r:0,f:0};
+  pad.innerHTML=['u','l','r','d'].map(function(k){return '<button type="button" class="pad-'+k+'" data-mv="'+k+'" aria-label="'+PAD_K[k][1]+'" title="'+PAD_K[k][1]+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PAD_K[k][0]+'"/></svg></button>'}).join('');
+  o.draw=function(){var hx=o.r&&o.f&&o.r>o.f*1.01,vy=o.r&&o.f&&o.r<o.f/1.01,B=function(k){return pad.querySelector('[data-mv="'+k+'"]')};
+    B('l').disabled=!hx||o.x>=.999;B('r').disabled=!hx||o.x<=.001;B('u').disabled=!vy||o.y>=.999;B('d').disabled=!vy||o.y<=.001;
+    Array.prototype.forEach.call(thumbsEl.querySelectorAll('img'),function(im){im.style.objectPosition=(o.x*100).toFixed(1)+'% '+(o.y*100).toFixed(1)+'%'})};
+  o.reset=function(src){o.x=.5;o.y=.5;o.r=0;o.draw();if(src)imgRatio(src).then(function(r){if(o.src===src){o.r=r;o.draw()}});o.src=src||''};
+  o.fmt=function(f){o.f=f;o.draw()};
+  pad.addEventListener('click',function(e){var b=e.target.closest('[data-mv]');if(!b||b.disabled)return;var k=b.getAttribute('data-mv'),c=function(v){return Math.round(Math.min(1,Math.max(0,v))*100)/100};
+    // la foto se mueve hacia donde apunta la flecha
+    if(k==='l')o.x=c(o.x+PAD_STEP);else if(k==='r')o.x=c(o.x-PAD_STEP);else if(k==='u')o.y=c(o.y+PAD_STEP);else o.y=c(o.y-PAD_STEP);o.draw()});
+  return o}
+// Recorta la foto al tamaño elegido, en la posición elegida; la miniatura sale de lo recortado
+function cropPhoto(src,f,px,py){return new Promise(function(res){if(!f){res(null);return}var im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,cw=w,ch=h,sx=0,sy=0;
+    if(Math.abs(w/h-f)<.005&&Math.abs(px-.5)<.001&&Math.abs(py-.5)<.001){res(null);return}
+    if(w/h>f){cw=Math.max(1,Math.round(h*f));sx=Math.round((w-cw)*px)}else{ch=Math.max(1,Math.round(w/f));sy=Math.round((h-ch)*py)}
+    var c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(im,sx,sy,cw,ch,0,0,cw,ch);
+    var q=.85,big=c.toDataURL('image/jpeg',q);while(big.length>IMG_LIM&&q>.45){q-=.08;big=c.toDataURL('image/jpeg',q)}
+    var z=Math.min(cw,ch),n=Math.min(240,z),t=document.createElement('canvas');t.width=t.height=n;t.getContext('2d').drawImage(c,(cw-z)/2,(ch-z)/2,z,z,0,0,n,n);
+    res([big,t.toDataURL('image/jpeg',.72)])};im.onerror=function(){res(null)};im.src=src})}
+var posC=mkPos(document.getElementById('cPad'),document.getElementById('thumbs'));
 function fmtBtns(L,v){return L.map(function(f){var r=f[0],w=r<=1?22*r:22,h=r<=1?22:22/r;
     return '<button type="button" role="radio" aria-checked="'+(Math.abs(r-v)<.001)+'" data-r="'+r+'"><span style="display:block;width:'+w.toFixed(1)+'px;height:'+h.toFixed(1)+'px;border:2px solid currentColor;border-radius:0"></span>'+f[1]+'</button>'}).join('')}
 function bestFmt(src,only){return new Promise(function(res){var im=new Image();im.onload=function(){var r=im.naturalWidth/im.naturalHeight,o=r>1?'h':'v',L=only||FM[o],b=L[0];L.forEach(function(f){if(Math.abs(Math.log(r/f[0]))<Math.abs(Math.log(r/b[0])))b=f});res([o,b[0]])};im.onerror=function(){res(only?['h',only[0][0]]:['v',3/4])};im.src=src})}
 function renderFmts(){
   fmtsEl.innerHTML=fmtBtns(FM[fmtO],fmtV);
-  Array.prototype.forEach.call(thumbs.querySelectorAll('img'),function(im){im.style.width=(96*fmtV).toFixed(0)+'px'})}
+  Array.prototype.forEach.call(thumbs.querySelectorAll('img'),function(im){im.style.width=(96*fmtV).toFixed(0)+'px'});posC.fmt(fmtV)}
 fmtsEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fmtV=+b.getAttribute('data-r');renderFmts()});
 async function addFiles(list){
   var arr=Array.prototype.slice.call(list).filter(function(f){return f.type.indexOf('image/')===0});
   if(!arr.length){toast('Elige un archivo de imagen.');return}
   if(arr.length>1)toast('Solo se puede elegir una foto a la vez.');
   try{var r=await shrink(arr[0]);pending=[r[0]];pendTh=[r[1]];fmtV=0}catch(e){toast('No se pudo leer la foto.')}
-  thumbs.innerHTML=pending.map(function(s){return '<img src="'+s+'" alt="">'}).join('');
-  mediaRow.classList.toggle('has-images',pending.length>0);lockComposer();
+  thumbs.innerHTML=pending.map(function(s){return '<label for="file" class="th-chg" title="Cambiar foto"><img src="'+s+'" alt="Foto elegida (tócala para cambiarla)"></label>'}).join('');
+  mediaRow.classList.toggle('has-images',pending.length>0);lockComposer();posC.reset(pending[0]);
   if(pending.length){
     if(!fmtV){var bf=await bestFmt(pending[0]);fmtO=bf[0];fmtV=bf[1]}
     renderFmts()}
   composer.classList.add('on');
 }
-function reset(){pending=[];pendTh=[];thumbs.innerHTML='';fmtV=0;fmtsEl.innerHTML='';mediaRow.classList.remove('has-images');capEl.value='';placeEl.value='';parishVal='';barrioVal='';otherNeighborhood.value='';locClose();locSync();composer.classList.add('on');file.value='';if(auFoto)auFoto.clear()}
+function reset(){posC.reset();pending=[];pendTh=[];thumbs.innerHTML='';fmtV=0;fmtsEl.innerHTML='';mediaRow.classList.remove('has-images');capEl.value='';placeEl.value='';parishVal='';barrioVal='';otherNeighborhood.value='';locClose();locSync();composer.classList.add('on');file.value='';if(auFoto)auFoto.clear()}
 locBox.addEventListener('click',function(e){
   if(e.target.matches('.ff.open')){locClose();return}
   var t=e.target.closest('.ddbtn');
@@ -921,7 +960,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('#locBox'))lo
 otherNeighborhood.addEventListener('input',function(){locLbl();pubState()});
 locSync();
 
-file.addEventListener('change',function(){addFiles(file.files)});
+file.addEventListener('change',function(){addFiles(file.files);file.value=''});
 ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
 ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
 drop.addEventListener('drop',function(ev){addFiles(ev.dataTransfer.files)});
@@ -934,7 +973,8 @@ document.getElementById('publish').onclick=function(){
   if(!nb){toast('Escribe el nombre del barrio.');otherNeighborhood.focus();return}
   placeEl.value=parish+' · '+nb;
   var btn=this,au=auFoto.get();if(btn.getAttribute('aria-busy'))return;busy(btn,true,'Publicando…');
-  savePost({kind:'foto',th:pendTh[0],fmt:fmtV,caption:capEl.value.trim(),place:placeEl.value.trim(),parish:parish,barrio:nb},pending[0],au).then(function(){
+  var m0={kind:'foto',th:pendTh[0],fmt:fmtV,caption:capEl.value.trim(),place:placeEl.value.trim(),parish:parish,barrio:nb};
+  cropPhoto(pending[0],fmtV,posC.x,posC.y).then(function(cr){if(cr)m0.th=cr[1];return savePost(m0,cr?cr[0]:pending[0],au)}).then(function(){
     busy(btn,false);toast('Foto publicada');reset();lmSet('foto');setView('list');feed.scrollTop=0;window.scrollTo(0,0)
   }).catch(function(e){busy(btn,false);pubState();fsErr(e)})};
 feed.addEventListener('click',function(e){
@@ -1137,16 +1177,17 @@ function renderBio(){
   var L2=bio.filter(function(p){return p.type===lm}).sort(function(x,y){return y.t-x.t});
   keepPos(bioList2,function(){bioList2.innerHTML=lm==='foto'?'':(L2.length?L2.map(bioCard).join(''):'<p class="empty">'+(me&&!feedReady?'Cargando publicaciones…':'Aún no hay '+(lm==='fauna'?'fauna':'flora')+'. Publica la primera.')+'</p>')});
   lzScan(bioList2);fillAuthors();renderProfile();if(typeof fotoRender==='function')fotoRender()}
-function bioReset(){bioT='flora';bioG='';bioU=[];bioH='';bioP=[];bioImg='';bioTh='';bioFmtV=0;bioFile.value='';bioThumbs.innerHTML='';bioFmts.innerHTML='';bioMedia.classList.remove('has-images');bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');bioForm.hidden=true;if(auBio)auBio.clear();pmSet('foto');bioDraw()}
-function pmSet(m){document.querySelector('main').setAttribute('data-pm',m);document.getElementById('pubTitle').textContent=m==='fauna'?'Publicar fauna':m==='flora'?'Publicar flora':m==='tienda'?'Publicar producto':'Publicar foto';Array.prototype.forEach.call(document.querySelectorAll('#pubMenu [data-pmo]'),function(b){b.setAttribute('aria-current',b.getAttribute('data-pmo')===m)})}
-function bioOpen(t){if(bioT!==t){bioT=t;bioG='';bioU=[];bioH='';bioP=[];bioImg='';bioTh='';bioFmtV=0;bioFile.value='';bioThumbs.innerHTML='';bioFmts.innerHTML='';bioMedia.classList.remove('has-images');bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');if(auBio)auBio.clear()}
+function bioReset(){if(typeof posB!=='undefined')posB.reset();bioT='flora';bioG='';bioU=[];bioH='';bioP=[];bioImg='';bioTh='';bioFmtV=0;bioFile.value='';bioThumbs.innerHTML='';bioFmts.innerHTML='';bioMedia.classList.remove('has-images');bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');bioForm.hidden=true;if(auBio)auBio.clear();pmSet('foto');bioDraw()}
+var pubLastK='foto';
+function pmSet(m){document.querySelector('main').setAttribute('data-pm',m);if(m!=='tienda')pubLastK=m;Array.prototype.forEach.call(document.querySelectorAll('.pub-kind [data-pk]'),function(b){b.setAttribute('aria-checked',b.getAttribute('data-pk')===m)});document.getElementById('pubTitle').textContent=m==='fauna'?'Publicar fauna':m==='flora'?'Publicar flora':m==='tienda'?'Publicar producto':'Publicar foto';Array.prototype.forEach.call(document.querySelectorAll('#pubMenu [data-pmo]'),function(b){b.setAttribute('aria-current',b.getAttribute('data-pmo')===m)})}
+function bioOpen(t){if(bioT!==t){if(typeof posB!=='undefined')posB.reset();bioT=t;bioG='';bioU=[];bioH='';bioP=[];bioImg='';bioTh='';bioFmtV=0;bioFile.value='';bioThumbs.innerHTML='';bioFmts.innerHTML='';bioMedia.classList.remove('has-images');bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');if(auBio)auBio.clear()}
   bioForm.hidden=false;bioDraw();pmSet(t)}
 function placeMenu(m,tab){var r=tab.getBoundingClientRect(),cx=r.left+r.width/2,w=m.offsetWidth,vw=document.documentElement.clientWidth,l=Math.max(10,Math.min(cx-w/2,vw-w-10));m.style.left=l+'px';m.style.setProperty('--ax',(cx-l-7)+'px')}
 function navMenu(which){[['pub','pubMenu'],['list','listMenu']].forEach(function(x){var m=document.getElementById(x[1]),on=x[0]===which;m.hidden=!on;if(on)placeMenu(m,document.querySelector('#tabs [data-v="'+x[0]+'"]'))});document.getElementById('pubMenuBg').hidden=!which}
 function pubMenuSet(open){navMenu(open?'pub':null)}
 document.getElementById('listMenu').addEventListener('click',function(e){var b=e.target.closest('[data-lmo]');if(!b)return;navMenu(null);bioMenuClose();lmSet(b.getAttribute('data-lmo'));setView('list');window.scrollTo(0,0)});
 document.getElementById('pubMenu').addEventListener('click',function(e){var b=e.target.closest('[data-pmo]');if(!b)return;var m=b.getAttribute('data-pmo');pubMenuSet(false);bioMenuClose();
-  shopForm.hidden=m!=='tienda';if(m==='foto'){bioForm.hidden=true;pmSet('foto')}else if(m==='tienda'){bioForm.hidden=true;shOpen()}else bioOpen(m);setView('pub');window.scrollTo(0,0)});
+  shopForm.hidden=m!=='tienda';if(m==='foto'&&pubLastK!=='foto')m=pubLastK;if(m==='foto'){bioForm.hidden=true;pmSet('foto')}else if(m==='tienda'){bioForm.hidden=true;shOpen()}else bioOpen(m);setView('pub');window.scrollTo(0,0)});
 document.getElementById('pubMenuBg').addEventListener('click',function(){pubMenuSet(false)});
 pmSet('foto');document.querySelector('#listMenu [data-lmo="foto"]').setAttribute('aria-current','true');
 bioForm.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
@@ -1174,7 +1215,8 @@ bioName.addEventListener('input',function(){bioNameLbl.classList.toggle('req',!b
 bioSci.addEventListener('input',function(){bioSciLbl.classList.toggle('req',!bioSci.value.trim());bioPubState()});
 bioBox.addEventListener('click',bioPubState);
 var FM_BIO=[[4/3,'4:3']];
-function bioRenderFmts(){bioFmts.innerHTML=fmtBtns(FM_BIO,bioFmtV);
+var posB=mkPos(document.getElementById('bPad'),document.getElementById('bioThumbs'));
+function bioRenderFmts(){bioFmts.innerHTML=fmtBtns(FM_BIO,bioFmtV);posB.fmt(bioFmtV);
   Array.prototype.forEach.call(bioThumbs.querySelectorAll('img'),function(im){im.style.width=(96*bioFmtV).toFixed(0)+'px'})}
 bioFmts.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bioFmtV=+b.getAttribute('data-r');bioRenderFmts()});
 async function bioAddFiles(list){
@@ -1182,14 +1224,26 @@ async function bioAddFiles(list){
   if(!arr.length){toast('Elige un archivo de imagen.');return}
   if(arr.length>1)toast('Solo se puede elegir una foto a la vez.');
   try{var r=await shrink(arr[0]);bioImg=r[0];bioTh=r[1]}catch(e){toast('No se pudo leer la foto.');return}
-  bioThumbs.innerHTML='<img src="'+bioImg+'" alt="">';
-  bioMedia.classList.add('has-images');bioLock();
+  bioThumbs.innerHTML='<label for="bioFile" class="th-chg" title="Cambiar foto"><img src="'+bioImg+'" alt="Foto elegida (tócala para cambiarla)"></label>';
+  bioMedia.classList.add('has-images');bioLock();posB.reset(bioImg);
   var b=await bestFmt(bioImg,FM_BIO);bioFmtV=b[1];bioRenderFmts()}
-bioFile.addEventListener('change',function(){bioAddFiles(bioFile.files)});
+bioFile.addEventListener('change',function(){bioAddFiles(bioFile.files);bioFile.value=''});
 ['dragenter','dragover'].forEach(function(e){bioDrop.addEventListener(e,function(ev){ev.preventDefault();bioDrop.classList.add('over')})});
 ['dragleave','drop'].forEach(function(e){bioDrop.addEventListener(e,function(ev){ev.preventDefault();bioDrop.classList.remove('over')})});
 bioDrop.addEventListener('drop',function(ev){bioAddFiles(ev.dataTransfer.files)});
-function bioClear(){bioG='';bioU=[];bioH='';bioP=[];bioImg='';bioTh='';bioFmtV=0;bioFile.value='';bioThumbs.innerHTML='';bioFmts.innerHTML='';bioMedia.classList.remove('has-images');bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');if(auBio)auBio.clear();closeDD();bioDraw()}
+function bioClear(){posB.reset();bioG='';bioU=[];bioH='';bioP=[];bioImg='';bioTh='';bioFmtV=0;bioFile.value='';bioThumbs.innerHTML='';bioFmts.innerHTML='';bioMedia.classList.remove('has-images');bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');if(auBio)auBio.clear();closeDD();bioDraw()}
+function cmpPhoto(big,th){pending=[big];pendTh=[th];fmtV=0;thumbs.innerHTML='<label for="file" class="th-chg" title="Cambiar foto"><img src="'+big+'" alt="Foto elegida (tócala para cambiarla)"></label>';mediaRow.classList.add('has-images');lockComposer();posC.reset(big);
+  bestFmt(big).then(function(bf){if(pending[0]!==big)return;fmtO=bf[0];fmtV=bf[1];renderFmts()});composer.classList.add('on')}
+function cmpNoPhoto(){posC.reset();pending=[];pendTh=[];fmtV=0;thumbs.innerHTML='';fmtsEl.innerHTML='';mediaRow.classList.remove('has-images');file.value='';lockComposer()}
+function bioPhoto(big,th){bioImg=big;bioTh=th;bioThumbs.innerHTML='<label for="bioFile" class="th-chg" title="Cambiar foto"><img src="'+big+'" alt="Foto elegida (tócala para cambiarla)"></label>';bioMedia.classList.add('has-images');bioLock();posB.reset(big);
+  bestFmt(big,FM_BIO).then(function(b){if(bioImg!==big)return;bioFmtV=b[1];bioRenderFmts()})}
+function bioNoPhoto(){posB.reset();bioImg='';bioTh='';bioFmtV=0;bioFile.value='';bioThumbs.innerHTML='';bioFmts.innerHTML='';bioMedia.classList.remove('has-images');bioLock()}
+function pubKind(m){var cur=document.querySelector('main').getAttribute('data-pm');if(m===cur)return;closeDD();locClose();
+  if(cur==='foto'){var big=pending[0],th=pendTh[0];bioOpen(m);if(big){bioPhoto(big,th);cmpNoPhoto()}}
+  else if(m==='foto'){var bb=bioImg,bt=bioTh;bioForm.hidden=true;pmSet('foto');if(bb){cmpPhoto(bb,bt);bioNoPhoto()}}
+  else{var b2=bioImg,t2=bioTh,nm=bioName.value,sc=bioSci.value;bioOpen(m);bioName.value=nm;bioSci.value=sc;bioNameLbl.classList.toggle('req',!nm.trim());bioSciLbl.classList.toggle('req',!sc.trim());if(b2)bioPhoto(b2,t2);bioPubState()}
+  window.scrollTo(0,0)}
+Array.prototype.forEach.call(document.querySelectorAll('.pub-kind'),function(k){k.addEventListener('click',function(e){var b=e.target.closest('[data-pk]');if(b)pubKind(b.getAttribute('data-pk'))})});
 document.getElementById('bioCancel').addEventListener('click',function(){var k=bioT;bioClear();lmSet(k);setView('list');window.scrollTo(0,0)});
 document.getElementById('bioSave').addEventListener('click',function(){
   var name=bioName.value.trim();
@@ -1200,7 +1254,8 @@ document.getElementById('bioSave').addEventListener('click',function(){
   if(bioT==='fauna'){if(!bioG)return need('g','Selecciona el grupo.');if(!bioH)return need('h','Selecciona el hábito de vida.');if(!bioP.length)return need('p','Selecciona los peligros o "Ninguno".')}
   else if(!bioU.length)return need('u','Selecciona los usos o "Ninguno".');
   var btn=this,au=auBio.get(),fa=bioT==='fauna',kind=bioT;if(btn.getAttribute('aria-busy'))return;busy(btn,true,'Publicando…');
-  savePost({kind:kind,th:bioTh,fmt:bioFmtV,name:name,sci:bioSci.value.trim(),tags:fa?(bioG?[bioG]:[]):bioU.slice(),hab:fa?bioH:'',pel:fa?bioP.slice():[]},bioImg,au).then(function(){
+  var m0={kind:kind,th:bioTh,fmt:bioFmtV,name:name,sci:bioSci.value.trim(),tags:fa?(bioG?[bioG]:[]):bioU.slice(),hab:fa?bioH:'',pel:fa?bioP.slice():[]};
+  cropPhoto(bioImg,bioFmtV,posB.x,posB.y).then(function(cr){if(cr)m0.th=cr[1];return savePost(m0,cr?cr[0]:bioImg,au)}).then(function(){
     busy(btn,false);toast('Especie publicada');bioReset();lmSet(kind);setView('list');bioList2.scrollTop=0;window.scrollTo(0,0)
   }).catch(function(e){busy(btn,false);bioPubState();fsErr(e)})});
 function bioMenuClose(){Array.prototype.forEach.call(document.querySelectorAll('.bmenu:not([hidden])'),function(m){m.hidden=true})}
@@ -1336,18 +1391,19 @@ var shopForm=document.getElementById('shopForm'),shBox=document.getElementById('
   shName=document.getElementById('shName'),shPrice=document.getElementById('shPrice'),shDesc=document.getElementById('shDesc'),shOther=document.getElementById('shOther'),
   shImgs=[],shC='',shP='',shB='',SH_MAX=4;
 function shOpen(){shopForm.hidden=false;if(!shP&&profile.region&&neighborhoods[profile.region]){shP=profile.region;var b=profile.barrio||'',L=neighborhoods[shP]||[];shB=!b?'':L.indexOf(b)>-1?b:'__other__';shOther.value=shB==='__other__'?b:''}
-  if(!shC&&lm==='tienda')shC=shopCat;pmSet('tienda');shSync()}
-function shSync(){var cb=document.getElementById('shCatBtn'),pb=document.getElementById('shParishBtn'),bb=document.getElementById('shBarrioBtn'),off=!shImgs.length;
-  cb.textContent=shC;cb.classList.toggle('blank',!shC);document.getElementById('shCatList').innerHTML=locOpts(SHOP_CATS,shC);
+  if(!shC)shC=lm==='tienda'?shopCat:(shopCat||SHOP_CATS[0]);pmSet('tienda');shSync()}
+function shSync(){var pb=document.getElementById('shParishBtn'),bb=document.getElementById('shBarrioBtn'),off=!shImgs.length;
+  var sk=document.getElementById('shKind');sk.innerHTML=SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(c===shC)+'" data-shk="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+  var on=sk.querySelector('[aria-checked=true]');if(on){var l=on.offsetLeft-sk.offsetLeft,r=l+on.offsetWidth;if(r>sk.scrollLeft+sk.clientWidth)sk.scrollLeft=r-sk.clientWidth+14;else if(l<sk.scrollLeft)sk.scrollLeft=Math.max(0,l-14)}
   pb.textContent=shP;pb.classList.toggle('blank',!shP);document.getElementById('shParishList').innerHTML=locOpts(Object.keys(neighborhoods),shP);
   document.getElementById('shBarrioList').innerHTML=shP?locOpts((neighborhoods[shP]||[]).concat('__other__'),shB):'';
   bb.textContent=shB==='__other__'?'':shB;bb.classList.toggle('blank',!shB||shB==='__other__');
-  cb.disabled=pb.disabled=off;bb.disabled=off||!shP;cb.parentNode.classList.toggle('dis',off);pb.parentNode.classList.toggle('dis',off);bb.parentNode.classList.toggle('dis',off||!shP);
+  pb.disabled=off;bb.disabled=off||!shP;pb.parentNode.classList.toggle('dis',off);bb.parentNode.classList.toggle('dis',off||!shP);
   bb.parentNode.classList.toggle('typing',shB==='__other__');shOther.hidden=shB!=='__other__';shOther.disabled=off;
   shName.disabled=shPrice.disabled=shDesc.disabled=off;shopForm.classList.toggle('nophoto',off);if(off)shClose();shState()}
 function shState(){var pr=parsePrice(shPrice.value),okB=!!shB&&(shB!=='__other__'||!!shOther.value.trim());
   document.getElementById('shNameLbl').classList.toggle('req',!shName.value.trim());document.getElementById('shPriceLbl').classList.toggle('req',isNaN(pr));
-  document.getElementById('shCatLbl').classList.toggle('req',!shC);document.getElementById('shParishLbl').classList.toggle('req',!shP);document.getElementById('shBarrioLbl').classList.toggle('req',!okB);
+  document.getElementById('shParishLbl').classList.toggle('req',!shP);document.getElementById('shBarrioLbl').classList.toggle('req',!okB);
   var b=document.getElementById('shSave');if(!b.getAttribute('aria-busy'))b.disabled=!(shImgs.length&&shName.value.trim()&&!isNaN(pr)&&shC&&shP&&okB)}
 function shClose(){Array.prototype.forEach.call(shBox.querySelectorAll('.ff.open'),function(f){f.classList.remove('open');f.querySelector('.dlist').hidden=true})}
 shBox.addEventListener('click',function(e){
@@ -1360,9 +1416,10 @@ shBox.addEventListener('click',function(e){
   shClose();shSync();if(k==='barrio'&&v==='__other__')shOther.focus()});
 document.addEventListener('click',function(e){if(!e.target.closest('#shBox'))shClose()});
 [shName,shPrice,shOther].forEach(function(x){x.addEventListener('input',shState)});
+document.getElementById('shKind').addEventListener('click',function(e){var b=e.target.closest('[data-shk]');if(!b)return;shC=b.getAttribute('data-shk');shClose();shSync()});
 shPrice.addEventListener('blur',function(){var n=parsePrice(shPrice.value);if(!isNaN(n)&&n>0)shPrice.value=n.toFixed(2).replace('.',',')});
 var SH_X='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',SH_PLUS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-function shThumbsRender(){shThumbs.innerHTML=shImgs.map(function(x,i){return '<span class="sh-ph"><img src="'+x.th+'" alt="Foto '+(i+1)+' del producto">'+(i?'':'<small>Portada</small>')+
+function shThumbsRender(){shThumbs.innerHTML=shImgs.map(function(x,i){return '<span class="sh-ph"><label for="shRep" class="th-chg" data-shi="'+i+'" title="Cambiar foto"><img src="'+x.th+'" alt="Foto '+(i+1)+' del producto (tócala para cambiarla)"></label>'+(i?'':'<small>Portada</small>')+
     '<button type="button" class="sh-x" data-shx="'+i+'" aria-label="Quitar foto '+(i+1)+'">'+SH_X+'</button></span>'}).join('')+
     (shImgs.length&&shImgs.length<SH_MAX?'<label for="shFile" class="sh-add" title="Agregar foto">'+SH_PLUS+'<span>'+shImgs.length+'/'+SH_MAX+'</span></label>':'');
   shMedia.classList.toggle('has-images',shImgs.length>0)}
@@ -1371,7 +1428,11 @@ async function shAddFiles(list){var arr=Array.prototype.slice.call(list).filter(
   if(arr.length>room){toast('Máximo '+SH_MAX+' fotos por producto.');arr=arr.slice(0,room)}
   for(var i=0;i<arr.length;i++){try{var r=await shrink(arr[i]);if(shImgs.length<SH_MAX)shImgs.push({img:r[0],th:r[1]})}catch(e){toast('No se pudo leer una foto.')}}
   shThumbsRender();shSync()}
-shThumbs.addEventListener('click',function(e){var b=e.target.closest('[data-shx]');if(!b)return;e.preventDefault();shImgs.splice(+b.getAttribute('data-shx'),1);shThumbsRender();shSync()});
+var shRep=document.getElementById('shRep'),shRepI=-1;
+shRep.addEventListener('change',async function(){var f=shRep.files[0],i=shRepI;shRep.value='';if(!f||i<0||i>=shImgs.length)return;
+  if(f.type.indexOf('image/')!==0){toast('Elige un archivo de imagen.');return}
+  try{var r=await shrink(f);if(i<shImgs.length)shImgs[i]={img:r[0],th:r[1]}}catch(e){toast('No se pudo leer la foto.');return}shThumbsRender();shSync()});
+shThumbs.addEventListener('click',function(e){var c=e.target.closest('[data-shi]');if(c)shRepI=+c.getAttribute('data-shi');var b=e.target.closest('[data-shx]');if(!b)return;e.preventDefault();shImgs.splice(+b.getAttribute('data-shx'),1);shThumbsRender();shSync()});
 shFile.addEventListener('change',function(){shAddFiles(shFile.files);shFile.value=''});
 function shReset(){shImgs=[];shC='';shP='';shB='';shFile.value='';shThumbs.innerHTML='';shMedia.classList.remove('has-images');shName.value='';shPrice.value='';shDesc.value='';shOther.value='';shClose();shSync()}
 document.getElementById('shCancel').addEventListener('click',function(){shReset();lmSet('tienda');setView('list');window.scrollTo(0,0)});
