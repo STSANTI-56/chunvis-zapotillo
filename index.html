@@ -495,8 +495,8 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
 <main data-view="profile" data-pm="foto" data-lm="foto" data-fm="list">
   <nav class="tabs" id="tabs" role="tablist"><button role="tab" data-v="pub" aria-label="Publicar foto" title="Publicar foto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><span class="tl">Publicar</span></button><button role="tab" data-v="list" aria-label="Publicaciones" title="Publicaciones"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span class="tl">Publicaciones</span></button><button role="tab" data-v="places" aria-label="Lugares" title="Lugares"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="tl">Lugares</span></button><button role="tab" class="nav-pf" data-v="profile" aria-label="Perfil" title="Perfil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="tl">Perfil</span></button></nav>
   <div class="pubmenu-bg" id="pubMenuBg" hidden></div>
-  <div class="pubmenu" id="pubMenu" role="menu" aria-label="Qué quieres publicar" hidden><button type="button" role="menuitem" data-pmo="foto"><b>Publicar foto</b><small>Panorama, fauna o flora</small></button><button type="button" role="menuitem" data-pmo="tienda"><b>Publicar producto</b><small>Algo que vendes, para la Tienda</small></button></div>
-  <div class="pubmenu" id="listMenu" role="menu" aria-label="Qué quieres ver" hidden><button type="button" role="menuitem" data-lmo="foto"><b>Ver fotos</b><small>Fotos de las parroquias y barrios</small></button><button type="button" role="menuitem" data-lmo="fauna"><b>Ver fauna</b><small>Animales publicados</small></button><button type="button" role="menuitem" data-lmo="flora"><b>Ver flora</b><small>Plantas y árboles publicados</small></button><button type="button" role="menuitem" data-lmo="tienda"><b>Ver tienda</b><small>Productos a la venta</small></button></div>
+  <div class="pubmenu" id="pubMenu" role="menu" aria-label="Qué quieres publicar" hidden><button type="button" role="menuitem" data-pmo="foto"><b>Publicar foto</b><small>Panorama, fauna o flora</small></button><button type="button" role="menuitem" data-pmo="tienda"><b>Publicar producto</b><small>Algo que vendes, en Productos</small></button></div>
+  <div class="pubmenu" id="listMenu" role="menu" aria-label="Qué quieres ver" hidden><button type="button" role="menuitem" data-lmo="foto"><b>Ver fotos</b><small>Fotos de las parroquias y barrios</small></button><button type="button" role="menuitem" data-lmo="fauna"><b>Ver fauna</b><small>Animales publicados</small></button><button type="button" role="menuitem" data-lmo="flora"><b>Ver flora</b><small>Plantas y árboles publicados</small></button><button type="button" role="menuitem" data-lmo="tienda"><b>Ver productos</b><small>Productos a la venta</small></button></div>
   <h2 class="pub-title" id="pubTitle">Publicar foto</h2>
   <section class="composer on" id="composer">
     <div class="pub-kind" role="radiogroup" aria-label="Tipo de publicación"><button type="button" role="radio" data-pk="foto">Panorama</button><button type="button" role="radio" data-pk="fauna">Fauna</button><button type="button" role="radio" data-pk="flora">Flora</button></div>
@@ -545,7 +545,7 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
       <input type="file" id="pfCoverFile" accept="image/*" class="vh" aria-label="Elegir portada">
       <div class="pf-head"><button type="button" class="pf-menu-btn pf-edit-btn" id="pfBackBtn" aria-label="Volver" title="Volver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><button type="button" class="pf-menu-btn pf-edit-btn" id="pfEditBtn" aria-label="Editar perfil" title="Editar perfil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
       <div class="pf-id"><h2 id="pfName"></h2><p class="pf-user" id="pfUser"></p><button type="button" class="pf-saves" id="pfSaves"></button></div>
-      <div class="pf-avw"><div class="pf-note" id="pfBio" hidden></div><div class="pf-av" id="pfAv"></div></div>
+      <div class="pf-avw"><div class="pf-av" id="pfAv"></div></div>
         <div class="pf-acts"><div class="pf-top"><button type="button" class="pf-menu-btn" id="pfMsgBtn" aria-label="Mensajes" title="Mensajes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4V5a1 1 0 0 1 1-1z"/></svg><span class="ms-dot" id="pfMsgN" hidden></span></button><button type="button" class="pf-menu-btn" id="pfMenuBtn" aria-label="Configuración" title="Configuración"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div></div>
       </div>
@@ -554,15 +554,15 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
     <div class="pf-svlist" id="pfSvList" hidden></div>
     <div class="pf-tabs" id="pfTabs" role="tablist">
       <button type="button" role="tab" data-pt="mine" aria-label="Fotos" title="Fotos"><svg class="ic nf" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 15.5l-5-5L5 19.5"/></svg></button>
-      <button type="button" role="tab" data-pt="tienda" aria-label="Tienda" title="Tienda"><svg class="ic nf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>
+      <button type="button" role="tab" data-pt="tienda" aria-label="Productos" title="Productos"><svg class="ic nf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>
       <button type="button" role="tab" data-pt="saved" aria-label="Guardados" title="Guardados"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></svg></button>
     </div>
     <div class="pf-chips" id="pfFilter" role="radiogroup" aria-label="Filtrar"></div>
     <div class="pf-grid" id="pfGrid"></div>
   </section>
   <h2 class="pub-title" id="listTitle">Fotos</h2>
-  <nav class="top-tabs" id="listFilter" role="tablist" aria-label="Ver publicaciones"><button type="button" role="tab" aria-selected="true" data-l="foto">Fotos</button><button type="button" role="tab" aria-selected="false" data-l="tienda">Tienda</button></nav>
-  <div class="shop-list" id="shopList" aria-label="Tienda"></div>
+  <nav class="top-tabs" id="listFilter" role="tablist" aria-label="Ver publicaciones"><button type="button" role="tab" aria-selected="true" data-l="foto">Fotos</button><button type="button" role="tab" aria-selected="false" data-l="tienda">Productos</button></nav>
+  <div class="shop-list" id="shopList" aria-label="Productos"></div>
   <div class="fo-cats" id="fotoCats" role="radiogroup" aria-label="Fotos"><button type="button" class="fo-back" id="fotoBack" aria-label="Volver a la lista"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><button type="button" role="radio" aria-checked="true" data-fc="foto">Panorama</button><button type="button" role="radio" aria-checked="false" data-fc="fauna">Fauna</button><button type="button" role="radio" aria-checked="false" data-fc="flora">Flora</button></div>
   <div class="shop-list foto-list" id="fotoList" aria-label="Fotos"></div>
   <section class="feed" id="feed" aria-live="polite"></section>
@@ -616,7 +616,6 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
   <div class="ed-rows">
     <button type="button" class="ed-row" data-f="name"><span class="k">Nombre</span><span class="v"></span></button>
     <button type="button" class="ed-row" data-f="user"><span class="k">Usuario</span><span class="v"></span></button>
-    <button type="button" class="ed-row" data-f="bio"><span class="k">Descripción</span><span class="v"></span></button>
   </div>
 </div>
 <div class="ef" id="edFld" role="dialog" aria-modal="true" aria-labelledby="efTitle" hidden>
@@ -1266,7 +1265,7 @@ function bioClick(e){
 document.addEventListener('click',function(e){if(!e.target.closest('.bmore,.bmenu,.pf-menu-btn'))bioMenuClose()});
 bioList2.addEventListener('click',bioClick);
 var LM_ORD=['foto','fauna','flora','tienda'];
-function lmSet(v){var d=LM_ORD.indexOf(v)-LM_ORD.indexOf(lm);auStop();lm=v;document.querySelector('main').setAttribute('data-lm',v);document.getElementById('listTitle').textContent=v==='fauna'?'Fauna':v==='flora'?'Flora':v==='tienda'?'Tienda':'Fotos';Array.prototype.forEach.call(document.querySelectorAll('#listMenu [data-lmo]'),function(x){x.setAttribute('aria-current',x.getAttribute('data-lmo')===v)});Array.prototype.forEach.call(document.querySelectorAll('#listFilter button'),function(x){x.setAttribute('aria-selected',String(x.getAttribute('data-l')===(v==='tienda'?'tienda':'foto')))});if(v!=='tienda')fotoLast=v;Array.prototype.forEach.call(document.querySelectorAll('#fotoCats [data-fc]'),function(x){x.setAttribute('aria-checked',String(x.getAttribute('data-fc')===v))});renderBio();if(v==='tienda')shopShow();else fotoRender();if(d)lmAnim(d)}
+function lmSet(v){var d=LM_ORD.indexOf(v)-LM_ORD.indexOf(lm);auStop();lm=v;document.querySelector('main').setAttribute('data-lm',v);document.getElementById('listTitle').textContent=v==='fauna'?'Fauna':v==='flora'?'Flora':v==='tienda'?'Productos':'Fotos';Array.prototype.forEach.call(document.querySelectorAll('#listMenu [data-lmo]'),function(x){x.setAttribute('aria-current',x.getAttribute('data-lmo')===v)});Array.prototype.forEach.call(document.querySelectorAll('#listFilter button'),function(x){x.setAttribute('aria-selected',String(x.getAttribute('data-l')===(v==='tienda'?'tienda':'foto')))});if(v!=='tienda')fotoLast=v;Array.prototype.forEach.call(document.querySelectorAll('#fotoCats [data-fc]'),function(x){x.setAttribute('aria-checked',String(x.getAttribute('data-fc')===v))});renderBio();if(v==='tienda')shopShow();else fotoRender();if(d)lmAnim(d)}
 // La lista entra desde el lado hacia donde se cambió de pestaña
 function lmAnim(d){var el=document.getElementById(lm==='tienda'?'shopList':fotoMode==='list'?'fotoList':lm==='foto'?'feed':'bioList2');if(!el)return;el.style.setProperty('--tx',(d>0?28:-28)+'px');el.classList.remove('tin');void el.offsetWidth;el.classList.add('tin')}
 function lmGo(v){if(v===lm)return;bioMenuClose();lmSet(v);feed.scrollTop=0;bioList2.scrollTop=0;shopList.scrollTop=0;fotoList.scrollTop=0;window.scrollTo(0,0)}
@@ -1294,7 +1293,7 @@ fotoList.addEventListener('click',function(e){var b;
 document.getElementById('fotoCats').addEventListener('click',function(e){
   if(e.target.closest('#fotoBack'))return fotoListMode();
   var b=e.target.closest('[data-fc]');if(b)lmGo(b.getAttribute('data-fc'))});
-/* ===== Tienda: productos a la venta (colección products; la foto completa va en media/{id}) ===== */
+/* ===== Productos: a la venta (colección products; la foto completa va en media/{id}) ===== */
 var SHOP_CATS=['Comida','Artesanías','Ropa','Servicios','Otros'],shopCat='Comida',shopCache={},shopMap=new Map(),shopUnsub=null,shopSubCat=null,shopReg=false,
   shopList=document.getElementById('shopList'),prodGone={},prodP={},prodStack=[],prodCur=null,adProds=null,adUR=null;
 function isProd(pid){return typeof pid==='string'&&pid.indexOf('prod_')===0}
@@ -1473,8 +1472,8 @@ function pfRow(p,showUser){var id=esc(p.id);
   return '<div class="sh-row fo-row pf-row" data-pid="'+id+'"><img src="'+(p.th||p.img)+'" alt="'+esc(t)+'" loading="lazy"><span class="tx"><b>'+esc(t)+'</b>'+(b||who?'<small>'+IC_PIN+'<span>'+esc(b)+(b&&who?' · ':'')+who+'</span></small>':'')+'</span></div>'}
 function pfChips(tab,f,cat,cnt){
   if(tab==='tienda')return SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(cat===c)+'" data-pc="'+esc(c)+'">'+PF_BAG+esc(c)+' '+cnt(c)+'</button>'}).join('');
-  return [['foto','Panorama'],['fauna','Fauna'],['flora','Flora']].concat(tab==='saved'?[['tienda','Tienda']]:[]).map(function(x){return '<button type="button" role="radio" aria-checked="'+(f===x[0])+'" data-pf="'+x[0]+'">'+(tab==='saved'?IC.mark:PF_IMG)+x[1]+' '+cnt(x[0])+'</button>'}).join('')}
-// Al entrar a Tienda, si la categoría elegida está vacía, se marca la primera que tenga productos
+  return [['foto','Panorama'],['fauna','Fauna'],['flora','Flora']].concat(tab==='saved'?[['tienda','Productos']]:[]).map(function(x){return '<button type="button" role="radio" aria-checked="'+(f===x[0])+'" data-pf="'+x[0]+'">'+(tab==='saved'?IC.mark:PF_IMG)+x[1]+' '+cnt(x[0])+'</button>'}).join('')}
+// Al entrar a Productos, si la categoría elegida está vacía, se marca la primera que tenga productos
 function pfCatFirst(list,cur){var has=function(c){return list.some(function(x){return x.cat===c})};if(has(cur))return cur;var f=SHOP_CATS.filter(has)[0];return f||cur}
 function pfWord(f){return f==='foto'?'fotos':f==='tienda'?'productos':f}
 var myProds=[],uvProds=null;
@@ -1491,7 +1490,6 @@ function renderProfile(){if(typeof pfGrid==='undefined'||!pfGrid)return;
   document.getElementById('pfCover').classList.toggle('has-cover',!!profile.cover);
   pfName.textContent=profile.name||'Tu nombre';pfName.classList.toggle('ph',!profile.name);
   pfUser.textContent='@'+(profile.user||'tu_usuario');pfUser.classList.toggle('ph',!profile.user);
-  var pfBio=document.getElementById('pfBio');pfBio.textContent=(profile.bio||'').slice(0,25);pfBio.hidden=!profile.bio;document.getElementById('pfCover').classList.toggle('has-bio',!!profile.bio);
   var mine=myList(),sv=mine.filter(function(x){return savesOf(x)>0}).sort(function(a,b){return savesOf(b)-savesOf(a)||b.t-a.t}),tot=Object.keys(savesOnMine.reduce(function(o,x){if(!me||x.uid!==me.uid)o[x.uid]=1;return o},{})).length;
   pfSaves.innerHTML='<svg class="ic pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 13.9c2.9.2 5 2.2 5 5.6"/></svg><div class="c"><b>'+tot+(tot===1?' persona':' personas')+'</b><span>'+(tot===1?'guardó':'guardaron')+' tus publicaciones</span></div>';pfSaves.setAttribute('aria-label',tot+(tot===1?' persona guardó':' personas guardaron')+' tus publicaciones');
   pfSvList.innerHTML='<h4>Quién guardó tus publicaciones</h4>'+(sv.length?sv.map(function(p){var t=p.bio?p.name:(p.caption||(p.place||'').split(' · ').pop()||'Foto');var n=savesOf(p);
@@ -1829,7 +1827,7 @@ function adAccRow(u){var ban=banned.has(u.uid),mine=me&&u.uid===me.uid;
   return '<div class="ad-row" data-adu="'+esc(u.uid)+'"><span class="ms-av">'+(u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER)+'</span><span class="tx"><b>'+esc(u.name||'@'+u.user)+
     (mine?'<i class="ad-tag me">Tú</i>':ban?'<i class="ad-tag">Bloqueada</i>':'')+'</b><span>@'+esc(u.user||'usuario')+'</span><small>'+(ban?'Bloqueada '+adAgo(banned.get(u.uid)):adCntTxt(adCnt[u.uid]))+'</small></span>'+
     (mine?'':'<button type="button" class="ad-pill '+(ban?'ok':'bl')+'" data-adb="'+esc(u.uid)+'">'+(ban?'Desbloquear':'Bloquear')+'</button>')+'<span class="ad-chev">'+IC_CHEVR+'</span></div>'}
-function adPostRow(p){var pl=(p.prod?'Tienda · ':'')+(p.place||'').split(' · ').pop();
+function adPostRow(p){var pl=(p.prod?'Productos · ':'')+(p.place||'').split(' · ').pop();
   return '<div class="ad-row"><img class="ad-th" src="'+(p.th||'')+'" alt=""><span class="tx"><b>'+esc(adName(p.uid))+'</b><span>'+esc(postTitle(p))+'</span><small>'+(pl?esc(pl)+' · ':'')+adAgo(p.t)+'</small></span>'+
     '<button type="button" class="ad-ib dg" '+(p.prod?'data-adr':'data-adp')+'="'+esc(p.id)+'" aria-label="Borrar '+(p.prod?'producto':'publicación')+'">'+IC_TRASH+'</button>'+adBlockBtn(p.uid)+'</div>'}
 function adStkRow(k){return '<div class="ad-row"><img class="ad-th" src="'+k.th+'" alt=""><span class="tx"><b>'+esc(adName(k.uid))+'</b><span>'+(k.kind==='video'?'Sticker de video · '+Math.max(1,Math.round(k.dur))+' s':'Sticker de foto')+'</span><small>'+adAgo(k.t)+'</small></span>'+
@@ -1844,7 +1842,7 @@ function adRender(){if(curView()!=='admin')return;var P=adPosts(),body=document.
     h='<div class="ad-head"><span class="ms-av">'+(u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER)+'</span><span><b>'+esc(u.name||adName(adUid))+(banned.has(adUid)?'<i class="ad-tag">Bloqueada</i>':'')+'</b><span>'+esc(adName(adUid))+' · '+adCntTxt(c)+'</span></span></div>'+adBlockBtn(adUid,true);
     h+='<p class="ad-lbl">Publicaciones'+(adUP?' ('+adUP.length+')':'')+'</p>'+(adUP===null?'<p class="empty">Cargando…</p>':adUP.length?adUP.map(adPostRow).join(''):'<p class="empty">No tiene publicaciones.</p>');
     h+='<p class="ad-lbl">Stickers'+(adUS?' ('+adUS.length+')':'')+'</p>'+(adUS===null?'<p class="empty">Cargando…</p>':adUS.length?adUS.map(adStkRow).join(''):'<p class="empty">No tiene stickers.</p>');
-    h+='<p class="ad-lbl">Tienda'+(adUR?' ('+adUR.length+')':'')+'</p>'+(adUR===null?'<p class="empty">Cargando…</p>':adUR.length?adUR.map(adPostRow).join(''):'<p class="empty">No tiene productos.</p>')}
+    h+='<p class="ad-lbl">Productos'+(adUR?' ('+adUR.length+')':'')+'</p>'+(adUR===null?'<p class="empty">Cargando…</p>':adUR.length?adUR.map(adPostRow).join(''):'<p class="empty">No tiene productos.</p>')}
   else if(adTab==='acc'){if(adUsers===null)h='<p class="empty">Cargando cuentas…</p>';else{
     var qq=adQ.trim().toLowerCase().replace(/^@/,''),L=adUsers.filter(function(u){return !qq||((u.name||'')+' '+(u.user||'')).toLowerCase().indexOf(qq)>=0});
     var act=L.filter(function(u){return !banned.has(u.uid)}),bl=L.filter(function(u){return banned.has(u.uid)});
@@ -1966,7 +1964,6 @@ function renderOther(){var u=userCache[pfU]||{},sv=uvTab==='saved',src=(sv?uvSav
   document.getElementById('pfCover').classList.toggle('has-cover',!!cv);
   pfName.textContent=u.name||(u.user?'':'…');pfName.classList.remove('ph');
   pfUser.textContent=u.user?'@'+u.user:'';pfUser.classList.remove('ph');
-  var bn=document.getElementById('pfBio');bn.textContent=(u.bio||'').slice(0,25);bn.hidden=!u.bio;document.getElementById('pfCover').classList.toggle('has-bio',!!u.bio);
   var tot=uvSaves;
   pfSaves.innerHTML=IC_PEOPLE+'<div class="c"><b>'+(tot===null?'…':tot+(tot===1?' persona':' personas'))+'</b><span>'+(tot===1?'guardó':'guardaron')+' sus publicaciones</span></div>';
   pfSaves.setAttribute('aria-label',(tot||0)+(tot===1?' persona guardó':' personas guardaron')+' sus publicaciones');
