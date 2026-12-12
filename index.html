@@ -821,7 +821,7 @@ function fsErr(e){try{console.warn('chunvis',e)}catch(x){}toast(errMsg(e))}
 // Perfiles de otras personas (para mostrar @usuario en cada publicación)
 function fetchUser(uid){if(userCache[uid])return Promise.resolve(userCache[uid]);if(userP[uid])return userP[uid];
   userTried[uid]=1;
-  return userP[uid]=F.getDoc(F.doc(db,'users',uid)).then(function(s){var d=s.exists()?s.data():{};return userCache[uid]={name:d.name||'',user:d.user||'',avatar:d.avatar||'',bio:d.bio||'',tipo:d.tipo||''}}).catch(function(){delete userP[uid];return null})}
+  return userP[uid]=F.getDoc(F.doc(db,'users',uid)).then(function(s){var d=s.exists()?s.data():{};return userCache[uid]={name:d.name||'',user:d.user||'',avatar:d.avatar||'',bio:d.bio||'',tipo:d.tipo||'visualizador'}}).catch(function(){delete userP[uid];return null})}
 function whoTag(uid){var u=userCache[uid];return '<b class="who" data-uid="'+esc(uid)+'">'+(u?'@'+esc(u.user||'usuario'):'@…')+'</b>'}
 function fillAuthors(){if(!F)return;sdFill();var seen={};Array.prototype.forEach.call(document.querySelectorAll('.who[data-uid],.whon[data-uid]'),function(el){var uid=el.getAttribute('data-uid');
   if(userCache[uid]){el.textContent='@'+(userCache[uid].user||'usuario');return}if(seen[uid]||!uid)return;seen[uid]=1;
@@ -1084,7 +1084,7 @@ function plName(k){for(var i=0;i<RG.length;i++)if(RG[i].k===k)return RG[i].n;ret
 function plShow(){var k=sel,n=plName(k);if(!n||!document.getElementById('plPP'))return;plRender();if(!F||!me)return;
   var q=plReq[k]=(plReq[k]||0)+1;
   F.getDocs(F.query(F.collection(db,'users'),F.where('parish','==',n))).then(function(s){if(plReq[k]!==q)return;
-    plUsers[k]=s.docs.map(function(d){var x=d.data();if(!userCache[d.id])userCache[d.id]={name:x.name||'',user:x.user||'',avatar:x.avatar||'',bio:x.bio||'',tipo:x.tipo||''};
+    plUsers[k]=s.docs.map(function(d){var x=d.data();if(!userCache[d.id])userCache[d.id]={name:x.name||'',user:x.user||'',avatar:x.avatar||'',bio:x.bio||'',tipo:x.tipo||'visualizador'};
       return {uid:d.id,name:x.name||'',user:x.user||'',avatar:x.avatar||'',barrio:x.barrio||''}}).filter(function(u){return u.user});
     if(sel===k)plRender()}).catch(function(){if(plReq[k]===q&&!plUsers[k]){plUsers[k]=[];if(sel===k)plRender()}})}
 function plRow(u){var mine=me&&u.uid===me.uid;
@@ -1497,8 +1497,9 @@ function pfTile(p){if(p.prod)return '<div class="pf-it"><img src="'+p.th+'" alt=
 function savesOf(x){return saveCount[x.id]||0}
 function pfList(){var src=pfTab==='saved'?savedList().concat(savedProds()):myList();
   return src.filter(function(x){return pfMatch(x,pfF)}).sort(function(a,b){return b.t-a.t})}
-// Pestañas del perfil según el tipo de cuenta: vendedor = Productos y Guardados; ambientalista = Fotos y Guardados; visualizador = solo Guardados
-function pfTabsOk(t){return t==='vendedor'?['tienda','saved']:t==='ambientalista'?['mine','saved']:t==='visualizador'?['saved']:['mine','tienda','saved']}
+// Pestañas del perfil según el tipo de cuenta: vendedor = Productos y Guardados; ambientalista = Fotos y Guardados; visualizador (o sin elegir) = solo Guardados
+// Mientras el perfil aún carga (tipo desconocido) se muestran todas para no saltar de pestaña
+function pfTabsOk(t){return t===undefined?['mine','tienda','saved']:t==='vendedor'?['tienda','saved']:t==='ambientalista'?['mine','saved']:['saved']}
 function pfTabsFix(other){var ok=pfTabsOk(other?(userCache[pfU]||{}).tipo:profile.tipo);
   Array.prototype.forEach.call(pfTabs.querySelectorAll('[data-pt]'),function(b){b.hidden=ok.indexOf(b.getAttribute('data-pt'))<0});
   if(other){if(ok.indexOf(uvTab)<0){uvTab=ok[0];if(uvTab==='tienda'&&uvProds)uvCat=pfCatFirst(uvProds,uvCat)}}
@@ -1836,7 +1837,7 @@ function adCount(uid){if(adCnt[uid])return;var o=adCnt[uid]={p:null,s:null};
   cnt(F.query(F.collection(db,'stickers'),F.where('uid','==',uid))).then(function(n){o.s=n;adSoon()}).catch(function(){o.s='?';adSoon()})}
 function adLoad(){
   F.getDocs(F.collection(db,'users')).then(function(s){adUsers=s.docs.map(function(d){var x=d.data()||{};
-      userCache[d.id]={name:x.name||'',user:x.user||'',avatar:x.avatar||'',bio:x.bio||'',tipo:x.tipo||''};return {uid:d.id,name:x.name||'',user:x.user||'',avatar:x.avatar||''}})
+      userCache[d.id]={name:x.name||'',user:x.user||'',avatar:x.avatar||'',bio:x.bio||'',tipo:x.tipo||'visualizador'};return {uid:d.id,name:x.name||'',user:x.user||'',avatar:x.avatar||''}})
     .sort(function(a,b){return (a.name||a.user).localeCompare(b.name||b.user,'es')});adCnt={};adUsers.forEach(function(u){adCount(u.uid)});adSoon()})
     .catch(function(e){adUsers=[];adSoon();fsErr(e)});
   F.getDocs(F.query(F.collection(db,'stickers'),F.orderBy('createdAt','desc'),F.limit(40))).then(function(s){adStk=s.docs.map(skNorm);adSoon()}).catch(function(){adStk=[];adSoon()});
@@ -1961,7 +1962,7 @@ function openUser(uid){if(!uid||!F||!me)return;bioMenuClose();
   if(!(cur==='profile'&&pfU)&&!(cur==='pfposts'&&ppSrc)){uvPrev=cur;uvY=window.scrollY}
   ppSrc=null;
   if(pfU!==uid){uvTab='mine';uvF='foto';uvPosts=null;uvProds=null;uvPSaved=null;uvSaved=null;uvSaves=null;uvCover='';uvMap=new Map();var req=++uvReq;
-    F.getDoc(F.doc(db,'users',uid)).then(function(s){var d=s.exists()?s.data():{};userCache[uid]={name:d.name||'',user:d.user||'',avatar:d.avatar||'',bio:d.bio||'',tipo:d.tipo||''};uvUp(req);fillAuthors()}).catch(function(){});
+    F.getDoc(F.doc(db,'users',uid)).then(function(s){var d=s.exists()?s.data():{};userCache[uid]={name:d.name||'',user:d.user||'',avatar:d.avatar||'',bio:d.bio||'',tipo:d.tipo||'visualizador'};uvUp(req);fillAuthors()}).catch(function(){});
     F.getDocs(F.query(F.collection(db,'posts'),F.where('uid','==',uid))).then(function(s){if(req!==uvReq)return;
       uvPosts=s.docs.map(function(d){var p=norm(d);uvMap.set(p.id,p);return p}).sort(function(a,b){return b.t-a.t});uvUp(req)}).catch(function(e){if(req===uvReq){uvPosts=[];uvUp(req);fsErr(e)}});
     F.getDocs(F.query(F.collection(db,'products'),F.where('uid','==',uid))).then(function(s){if(req!==uvReq)return;
@@ -2062,7 +2063,7 @@ async function efSave(){if(efSv.disabled||!me||banStop())return;var c=EFC[efF],f
       await b.commit().catch(function(e){throw /permission/.test(e&&e.code)?{code:'chunvis/user-taken'}:e})}}
     else if(f==='name'||f==='bio'){var o={};o[f]=v;await F.updateDoc(F.doc(db,'users',me.uid),o)}
     else{var o2={};o2[f]=v;await F.setDoc(F.doc(db,'users',me.uid,'private','info'),o2,{merge:true})}
-    busy(efSv,false);profile[f]=v;userCache[me.uid]={name:profile.name,user:profile.user,avatar:profile.avatar};
+    busy(efSv,false);profile[f]=v;userCache[me.uid]={name:profile.name,user:profile.user,avatar:profile.avatar,tipo:profile.tipo};
     renderProfile();edShow();cfgRender();efClose();toast('Guardado');fillAuthorsMe()
   }catch(e){busy(efSv,false);var L=document.getElementById('efLink');L.textContent=errMsg(e);L.className='ef-err'}}
 function fillAuthorsMe(){if(me)Array.prototype.forEach.call(document.querySelectorAll('.who[data-uid="'+me.uid+'"]'),function(x){x.textContent='@'+(profile.user||'usuario')})}
@@ -2080,14 +2081,14 @@ function cfgRender(){function set(k,v){var e=cfg.querySelector('[data-v="'+k+'"]
   var reg=profile.region&&neighborhoods[profile.region]?profile.region:'';set('region',reg?reg+(profile.barrio?' · '+profile.barrio:''):profile.regNo?'No se muestra':'Agregar');
   tpApply();set('tipo',TIPOS[profile.tipo]?'Cuenta de '+TIPOS[profile.tipo].toLowerCase():'Sin elegir');Array.prototype.forEach.call(cfg.querySelectorAll('[data-tp]'),function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-tp')===profile.tipo))});
   thRender();svRender()}
-/* Tipo de cuenta: vendedor, ambientalista o visualizador (se guarda en users/{uid}.tipo) */
+/* Tipo de cuenta: vendedor, ambientalista o visualizador (se guarda en users/{uid}.tipo; si no hay, es visualizador) */
 var TIPOS={vendedor:'Vendedor',ambientalista:'Ambientalista',visualizador:'Visualizador'},tpBusy=false;
 // Qué puede publicar cada tipo: vendedor = productos ('tienda'); ambientalista = fotos, fauna y flora ('foto'); visualizador = nada
 function tpKind(){return profile.tipo==='vendedor'?'tienda':profile.tipo==='ambientalista'?'foto':''}
 function tpApply(){var m=document.querySelector('main');if(profile&&profile.tipo)m.setAttribute('data-tipo',profile.tipo);else m.removeAttribute('data-tipo')}
 function tpStop(k){var t=profile.tipo;if(t===(k==='tienda'?'vendedor':'ambientalista'))return false;navMenu(null);
   if(!t){askSheet('Para publicar, primero escoge tu tipo de cuenta.','Escoger tipo de cuenta',function(){cfgStack=['main'];cfgGo('tipo')});asGo.classList.remove('dg');return true}
-  toast(t==='visualizador'?'Con cuenta de visualizador no puedes publicar.':t==='vendedor'?'Con cuenta de vendedor solo puedes publicar productos.':'Con cuenta de ambientalista solo puedes publicar fotos, fauna y flora.');return true}
+  toast(t==='visualizador'?'Con cuenta de visualizador no puedes publicar. Cámbiala en Configuración.':t==='vendedor'?'Con cuenta de vendedor solo puedes publicar productos.':'Con cuenta de ambientalista solo puedes publicar fotos, fauna y flora.');return true}
 function tpSave(v){if(!me||tpBusy||!TIPOS[v]||v===profile.tipo)return;if(typeof banStop==='function'&&banStop())return;var old=profile.tipo;tpBusy=true;profile.tipo=v;pfTab=pfTabsOk(v)[0];cfgRender();renderProfile();
   F.setDoc(F.doc(db,'users',me.uid),{tipo:v},{merge:true}).then(function(){tpBusy=false;toast('Ahora tu cuenta es de '+TIPOS[v].toLowerCase())}).catch(function(e){tpBusy=false;profile.tipo=old;cfgRender();renderProfile();fsErr(e)})}
 function svRender(){var el=document.getElementById('svPeople');if(!el)return;
@@ -2239,8 +2240,8 @@ function onUser(u){if(typeof navLater==='function')navLater();subs.forEach(funct
   if(lgMode!=='up'||!signingUp)lgSet('boot');
   subs.push(F.onSnapshot(F.doc(db,'users',u.uid),function(s){
     if(!s.exists()){if(signingUp)return;lgName.value=lgName.value||'';lgSet('setup');return}
-    var d=s.data();profile.tipo=d.tipo||'';tpApply();profile.name=d.name||'';profile.user=d.user||'';profile.bio=d.bio||'';profile.avatar=d.avatar||'';profile.parish=d.parish||'';profile.pbar=d.barrio||'';
-    userCache[u.uid]={name:profile.name,user:profile.user,avatar:profile.avatar};
+    var d=s.data();profile.tipo=d.tipo||'visualizador';tpApply();profile.name=d.name||'';profile.user=d.user||'';profile.bio=d.bio||'';profile.avatar=d.avatar||'';profile.parish=d.parish||'';profile.pbar=d.barrio||'';
+    userCache[u.uid]={name:profile.name,user:profile.user,avatar:profile.avatar,tipo:profile.tipo};
     if(!appIn)enterApp();else{renderProfile();fillAuthorsMe()}},function(e){fsErr(e);lgSet('net')}))}
 function enterApp(){appIn=true;signingUp=null;var uid=me.uid,q=F.query,c=F.collection;
   F.getDoc(F.doc(db,'users',uid,'private','info')).then(function(s){var d=s.exists()?s.data():{};profile.phone=d.phone||'';profile.birth=d.birth||'';profile.region=d.region||'';profile.barrio=d.barrio||'';profile.regNo=('region' in d)&&!d.region;cfgRender();
@@ -2286,7 +2287,7 @@ async function edPick(inp,cb){var f=inp.files[0];if(!f)return;if(f.type.indexOf(
 document.getElementById('edAvFile').addEventListener('change',function(){edPick(this,function(r){edPendAv=r[1]})});
 document.getElementById('edCvFile').addEventListener('change',function(){edPick(this,function(r){edPendCv=r[0]})});
 document.getElementById('edSave').addEventListener('click',async function(){var b=this;if(edPendAv===null&&edPendCv===null){edClose();return}busy(b,true,'Guardando…');
-  try{if(edPendAv!==null){await F.updateDoc(F.doc(db,'users',me.uid),{avatar:edPendAv});profile.avatar=edPendAv;userCache[me.uid]={name:profile.name,user:profile.user,avatar:profile.avatar}}
+  try{if(edPendAv!==null){await F.updateDoc(F.doc(db,'users',me.uid),{avatar:edPendAv});profile.avatar=edPendAv;userCache[me.uid]={name:profile.name,user:profile.user,avatar:profile.avatar,tipo:profile.tipo}}
     if(edPendCv!==null){await F.setDoc(F.doc(db,'media','cover_'+me.uid),{uid:me.uid,img:edPendCv});profile.cover=edPendCv}
     busy(b,false);edClose();renderProfile();toast('Perfil guardado')}catch(e){busy(b,false);fsErr(e)}});
 /* Audio de cada publicación: se elige al publicar y suena con el disco que gira */
