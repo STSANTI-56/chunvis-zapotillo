@@ -914,14 +914,18 @@ function userClean(v){return v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').r
 function userOk(v){return /^[a-z0-9._]{2,24}$/.test(v)}
 function userTaken(u){return F.getDoc(F.doc(db,'usernames',u)).then(function(s){return s.exists()&&!(me&&s.data().uid===me.uid)})}
 
+// Formato moderno: las fotos se guardan en WebP, que pesa bastante menos que JPG con la misma calidad.
+// Si el navegador no sabe crear WebP (algunos iPhone viejos), se usa JPG como antes.
+var WEBP_OK=(function(){try{var c=document.createElement('canvas');c.width=c.height=2;return c.toDataURL('image/webp',.8).indexOf('data:image/webp')===0}catch(e){return false}})();
+function enc(c,q){return c.toDataURL(WEBP_OK?'image/webp':'image/jpeg',q)}
 function shrink(f,o){o=o||{};return new Promise(function(res,rej){
   var url=URL.createObjectURL(f),im=new Image();
   im.onload=function(){URL.revokeObjectURL(url);var m=o.max||1080,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
     c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-    var q=.8,big=c.toDataURL('image/jpeg',q);
-    while(big.length>IMG_LIM&&c.width>320){if(q>.5){q-=.08}else{var c2=document.createElement('canvas');c2.width=Math.round(c.width*.8);c2.height=Math.round(c.height*.8);c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);c=c2}big=c.toDataURL('image/jpeg',q)}
+    var q=.8,big=enc(c,q);
+    while(big.length>IMG_LIM&&c.width>320){if(q>.5){q-=.08}else{var c2=document.createElement('canvas');c2.width=Math.round(c.width*.8);c2.height=Math.round(c.height*.8);c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);c=c2}big=enc(c,q)}
     var z=Math.min(c.width,c.height),n=Math.min(240,z),t=document.createElement('canvas');t.width=t.height=n;t.getContext('2d').drawImage(c,(c.width-z)/2,(c.height-z)/2,z,z,0,0,n,n);
-    res([big,t.toDataURL('image/jpeg',.72)])};
+    res([big,enc(t,.72)])};
   im.onerror=function(){URL.revokeObjectURL(url);rej()};im.src=url})}
 
 var IC={mine:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/></svg>',dots:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',dl:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>',mark:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></svg>',heart:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',trash:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>',check:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'};
@@ -976,9 +980,9 @@ function cropPhoto(src,f,px,py){return new Promise(function(res){if(!f){res(null
     if(Math.abs(w/h-f)<.005&&Math.abs(px-.5)<.001&&Math.abs(py-.5)<.001){res(null);return}
     if(w/h>f){cw=Math.max(1,Math.round(h*f));sx=Math.round((w-cw)*px)}else{ch=Math.max(1,Math.round(w/f));sy=Math.round((h-ch)*py)}
     var c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(im,sx,sy,cw,ch,0,0,cw,ch);
-    var q=.85,big=c.toDataURL('image/jpeg',q);while(big.length>IMG_LIM&&q>.45){q-=.08;big=c.toDataURL('image/jpeg',q)}
+    var q=.85,big=enc(c,q);while(big.length>IMG_LIM&&q>.45){q-=.08;big=enc(c,q)}
     var z=Math.min(cw,ch),n=Math.min(240,z),t=document.createElement('canvas');t.width=t.height=n;t.getContext('2d').drawImage(c,(cw-z)/2,(ch-z)/2,z,z,0,0,n,n);
-    res([big,t.toDataURL('image/jpeg',.72)])};im.onerror=function(){res(null)};im.src=src})}
+    res([big,enc(t,.72)])};im.onerror=function(){res(null)};im.src=src})}
 var posC=mkPos(document.getElementById('cPad'),document.getElementById('thumbs'));
 function fmtBtns(L,v){return L.map(function(f){var r=f[0],w=r<=1?22*r:22,h=r<=1?22:22/r;
     return '<button type="button" role="radio" aria-checked="'+(Math.abs(r-v)<.001)+'" data-r="'+r+'"><span style="display:block;width:'+w.toFixed(1)+'px;height:'+h.toFixed(1)+'px;border:2px solid currentColor;border-radius:0"></span>'+f[1]+'</button>'}).join('')}
@@ -1528,11 +1532,11 @@ var PF_IMG='<svg class="ic nf" viewBox="0 0 24 24" aria-hidden="true"><rect x="3
 // Fila del perfil, igual que en Publicaciones (en Guardados también dice de quién es)
 function pfRow(p,showUser){var id=esc(p.id);
   var u=userCache[p.uid],who=showUser?'<span class="whon" data-uid="'+esc(p.uid)+'">'+(u?'@'+esc(u.user||'usuario'):'…')+'</span>':'';
-  if(p.prod)return '<div class="sh-row pf-row" data-prod="'+id+'"><img src="'+p.th+'" alt="'+esc(p.name)+'" loading="lazy"><span class="tx"><b>'+fmtPrice(p.price)+'</b><span class="nm">'+esc(p.name)+'</span><small>'+IC_PIN+'<span>'+esc(p.barrio||p.parish||'')+(who?' · '+who:'')+'</span></small></span></div>';
+  if(p.prod)return '<div class="sh-row pf-row" data-prod="'+id+'"><img src="'+p.th+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"><span class="tx"><b>'+fmtPrice(p.price)+'</b><span class="nm">'+esc(p.name)+'</span><small>'+IC_PIN+'<span>'+esc(p.barrio||p.parish||'')+(who?' · '+who:'')+'</span></small></span></div>';
   who=showUser?'<span class="whon" data-uid="'+esc(p.uid)+'">'+(u?'@'+esc(u.user||'usuario'):'…')+'</span>':'';
-  if(p.bio)return '<div class="sh-row fo-row pf-row" data-pid="'+id+'"><img src="'+(p.th||p.img)+'" alt="'+esc(p.name)+'" loading="lazy"><span class="tx"><b>'+esc(p.name)+'</b>'+(p.sci?'<span class="sci">'+esc(p.sci)+'</span>':'')+(who?'<small>'+IC_PIN+'<span>'+who+'</span></small>':'')+'</span></div>';
+  if(p.bio)return '<div class="sh-row fo-row pf-row" data-pid="'+id+'"><img src="'+(p.th||p.img)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"><span class="tx"><b>'+esc(p.name)+'</b>'+(p.sci?'<span class="sci">'+esc(p.sci)+'</span>':'')+(who?'<small>'+IC_PIN+'<span>'+who+'</span></small>':'')+'</span></div>';
   var pl=(p.place||'').split(' · '),b=pl[pl.length-1]||'',t=p.caption||b||'Foto';
-  return '<div class="sh-row fo-row pf-row" data-pid="'+id+'"><img src="'+(p.th||p.img)+'" alt="'+esc(t)+'" loading="lazy"><span class="tx"><b>'+esc(t)+'</b>'+(b||who?'<small>'+IC_PIN+'<span>'+esc(b)+(b&&who?' · ':'')+who+'</span></small>':'')+'</span></div>'}
+  return '<div class="sh-row fo-row pf-row" data-pid="'+id+'"><img src="'+(p.th||p.img)+'" alt="'+esc(t)+'" loading="lazy" decoding="async"><span class="tx"><b>'+esc(t)+'</b>'+(b||who?'<small>'+IC_PIN+'<span>'+esc(b)+(b&&who?' · ':'')+who+'</span></small>':'')+'</span></div>'}
 function pfChips(tab,f,cat,cnt){
   if(tab==='tienda')return SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(cat===c)+'" data-pc="'+esc(c)+'">'+PF_BAG+esc(c)+' '+cnt(c)+'</button>'}).join('');
   return (tab==='saved'?[['fotos','Fotos'],['tienda','Productos']]:[['foto','Panorama'],['fauna','Fauna'],['flora','Flora']]).map(function(x){return '<button type="button" role="radio" aria-checked="'+(f===x[0])+'" data-pf="'+x[0]+'">'+(tab==='saved'?'<span class="pf-2ic">'+IC.mark+(x[0]==='tienda'?PF_BAG:PF_IMG)+'</span>':PF_IMG)+x[1]+' '+cnt(x[0])+'</button>'}).join('')}
@@ -1540,7 +1544,7 @@ function pfChips(tab,f,cat,cnt){
 function pfCatFirst(list,cur){var has=function(c){return list.some(function(x){return x.cat===c})};if(has(cur))return cur;var f=SHOP_CATS.filter(has)[0];return f||cur}
 function pfWord(f){return f==='foto'?'fotos':f==='tienda'?'productos':f}
 var myProds=[],uvProds=null;
-function pfTile(p){if(p.prod)return '<div class="pf-it"><img src="'+p.th+'" alt="'+esc(p.name)+'" data-prod="'+esc(p.id)+'" loading="lazy"><i class="pf-pr">'+fmtPrice(p.price)+'</i><span>'+esc(p.name)+'</span></div>';return null}
+function pfTile(p){if(p.prod)return '<div class="pf-it"><img src="'+p.th+'" alt="'+esc(p.name)+'" data-prod="'+esc(p.id)+'" loading="lazy" decoding="async"><i class="pf-pr">'+fmtPrice(p.price)+'</i><span>'+esc(p.name)+'</span></div>';return null}
 // Cuántas personas guardaron cada una de mis publicaciones
 function savesOf(x){return saveCount[x.id]||0}
 function pfList(){var src=pfTab==='saved'?savedList().concat(savedProds()):myList();
@@ -1751,7 +1755,7 @@ chBody.addEventListener('click',function(e){var b=e.target.closest('.stk-box.vid
 skSheet.addEventListener('click',function(e){if(e.target.closest('[data-skx]')){skSheet.hidden=true;return}var b=e.target.closest('[data-skc]');if(!b)return;
   skSheet.hidden=true;document.getElementById(b.getAttribute('data-skc')==='foto'?'skFoto':'skVideo').click()});
 function fileImg(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){URL.revokeObjectURL(u);res(im)};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
-function sqShot(src,w,h,n,q){var c=document.createElement('canvas'),z=Math.min(w,h);c.width=c.height=n;c.getContext('2d').drawImage(src,(w-z)/2,(h-z)/2,z,z,0,0,n,n);return c.toDataURL('image/jpeg',q)}
+function sqShot(src,w,h,n,q){var c=document.createElement('canvas'),z=Math.min(w,h);c.width=c.height=n;c.getContext('2d').drawImage(src,(w-z)/2,(h-z)/2,z,z,0,0,n,n);return enc(c,q)}
 document.getElementById('skFoto').addEventListener('change',async function(){var f=this.files[0];this.value='';if(!f||!me)return;
   if(f.type&&f.type.indexOf('image/')!==0){toast('Elige una foto.');return}toast('Creando sticker…');
   try{var im=await fileImg(f),w=im.naturalWidth,h=im.naturalHeight,q=.85,img=sqShot(im,w,h,512,q);while(img.length>380000&&q>.45){q-=.1;img=sqShot(im,w,h,512,q)}
