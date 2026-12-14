@@ -522,6 +522,9 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
 .pr-av{display:block;width:40px;height:40px;min-height:0;margin:0;padding:0;border:1.5px solid #fff;border-radius:50%;overflow:hidden;background:#33414a;box-shadow:0 2px 8px rgba(0,0,0,.45);color:#cfd8dc;cursor:pointer}
 .pr-av img{display:block;width:100%;height:100%;object-fit:cover}
 .pr-av .ic{width:100%;height:100%;padding:8px;stroke:#cfd8dc}
+
+/* Botón para eliminar el chat, a la derecha del nombre */
+.ch-nm{flex:1;min-width:0}.ch-del{margin-left:auto;flex:none}.ch-del .ic{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -617,7 +620,7 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
     <div class="ms-list" id="msList"></div>
   </section>
   <section id="chat" aria-label="Chat">
-    <div class="ch-top"><button type="button" class="pp-back" id="chBack" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><span class="ms-av" id="chAv"></span><span class="ch-nm"><b id="chName"></b><small id="chUser"></small></span></div>
+    <div class="ch-top"><button type="button" class="pp-back" id="chBack" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><span class="ms-av" id="chAv"></span><span class="ch-nm"><b id="chName"></b><small id="chUser"></small></span><button type="button" class="pp-back ch-del" id="chDel" aria-label="Eliminar chat" title="Eliminar chat"></button></div>
     <div class="ch-body" id="chBody"></div>
     <form class="ch-in" id="chForm"><textarea id="chIn" rows="1" maxlength="1000" placeholder="Escribe un mensaje…" aria-label="Mensaje"></textarea><button type="button" class="ch-skb" id="chSkB" aria-label="Stickers" title="Stickers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5A9 9 0 1 1 11.5 3h1A8.5 8.5 0 0 1 21 11.5z"/><path d="M21 12.5c-4.4 0-8 3.6-8 8"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/><path d="M8.5 14.5c.9 1.2 2.1 1.9 3.5 1.9"/></svg></button><button type="submit" class="ch-send" id="chSend" aria-label="Enviar" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></form>
     <div class="sk-panel" id="skPanel" hidden><div class="sk-tit"><span>Mis stickers</span><small id="skTip"></small></div><div class="sk-grid" id="skGrid"></div></div>
@@ -1609,11 +1612,14 @@ var IC_CHAT='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 
 var chatsA=new Map(),chatsB=new Map(),chatU=null,chatPid=null,chatMsgs=null,chatUnsub=null,chatPrev='list',chatY=0,msPrev='profile',msY=0,msgPost={};
 document.querySelector('#tabs [data-v="profile"]').insertAdjacentHTML('beforeend','<span class="ms-tdot" id="tabMsgDot" hidden></span>');
 function cidOf(x,y){return x<y?x+'_'+y:y+'_'+x}
-function chatNorm(d){var x=d.data({serverTimestamps:'estimate'})||{};return {id:d.id,other:x.a===me.uid?x.b:x.a,last:x.last||'',lastBy:x.lastBy||'',at:tms(x.at),pid:x.pid||'',n:(x.n&&+x.n[me.uid])||0}}
+function chatNorm(d){var x=d.data({serverTimestamps:'estimate'})||{},dl=x.del&&x.del[me.uid]?tms(x.del[me.uid]):0;
+  return {id:d.id,other:x.a===me.uid?x.b:x.a,last:x.last||'',lastBy:x.lastBy||'',at:tms(x.at),pid:x.pid||'',n:(x.n&&+x.n[me.uid])||0,del:dl}}
+// Un chat eliminado no se ve hasta que llega un mensaje nuevo
+function chatShown(c){return !c.del||c.at>c.del}
 function chatAll(){var o={},L=[];chatsA.forEach(function(v,k){o[k]=v});chatsB.forEach(function(v,k){o[k]=v});for(var k in o)L.push(o[k]);return L}
 function chatGet(cid){return chatsA.get(cid)||chatsB.get(cid)||null}
 function curView(){return document.querySelector('main').getAttribute('data-view')}
-function msBadge(){var n=0;chatAll().forEach(function(c){n+=c.n});var d=document.getElementById('pfMsgN'),t=document.getElementById('tabMsgDot'),b=document.getElementById('pfMsgBtn');
+function msBadge(){var n=0;chatAll().forEach(function(c){if(chatShown(c))n+=c.n});var d=document.getElementById('pfMsgN'),t=document.getElementById('tabMsgDot'),b=document.getElementById('pfMsgBtn');
   if(d){d.textContent=n>99?'99+':n;d.hidden=!n}if(t)t.hidden=!n;if(b)b.setAttribute('aria-label',n?'Mensajes ('+n+' sin leer)':'Mensajes')}
 function onChats(){msBadge();var v=curView();if(v==='msgs')msRender();if(v==='chat')markRead()}
 function msRefresh(){var v=curView();if(v==='msgs')msRender();else if(v==='chat')chRender()}
@@ -1631,7 +1637,7 @@ function chPost(pid,cl,lbl){var p=postInfo(pid),pr=isProd(pid),gone=pr?prodGone[
   return '<div class="ch-post '+cl+'"'+(pr&&p?' data-prid="'+esc(p.id)+'"':'')+'>'+(p&&p.th?'<img src="'+p.th+'" alt="">':'<span class="ms-th"></span>')+'<span><small>'+lbl+'</small><b>'+esc(p?postTitle(p):gone?(pr?'Producto eliminado':'Publicación eliminada'):'…')+'</b>'+(p&&p.place?'<small>'+esc(p.place)+'</small>':'')+'</span></div>'}
 // Bandeja de mensajes
 function msOpen(){var v=curView();if(v!=='msgs'){msPrev=v;msY=window.scrollY}bioMenuClose();setView('msgs');window.scrollTo(0,0);msRender()}
-function msRender(){var L=chatAll().sort(function(a,b){return b.at-a.at}),el=document.getElementById('msList');
+function msRender(){var L=chatAll().filter(chatShown).sort(function(a,b){return b.at-a.at}),el=document.getElementById('msList');
   el.innerHTML=L.length?L.map(function(c){var u=userCache[c.other],nm=u?(u.name||'@'+(u.user||'usuario')):'…',p=c.pid?postInfo(c.pid):null;
       if(!u&&!userTried[c.other])fetchUser(c.other).then(msRefresh);
       return '<button type="button" class="ms-row'+(c.n?' new':'')+'" data-chat="'+esc(c.other)+'"><span class="ms-av">'+(u&&u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER)+'</span>'+
@@ -1651,7 +1657,8 @@ function chatOpen(uid,pid){if(!uid||!me||!F||uid===me.uid)return;bioMenuClose();
   if(chatUnsub){chatUnsub();chatUnsub=null}
   chatU=uid;chatPid=pid||null;chatMsgs=null;chIn.value='';chSize();skPanelSet(false);skNodes={};var cid=cidOf(me.uid,uid);
   chatUnsub=F.onSnapshot(F.query(F.collection(db,'chats',cid,'msgs'),F.orderBy('at','desc'),F.limit(200)),function(s){if(chatU!==uid)return;
-    chatMsgs=s.docs.map(function(d){var x=d.data({serverTimestamps:'estimate'})||{};return {id:d.id,by:x.by,text:x.text||'',stk:x.stk||'',at:tms(x.at),pid:x.pid||'',wait:!!(d.metadata&&d.metadata.hasPendingWrites)}}).sort(function(a,b){return a.at-b.at});
+    var dl=(chatGet(cid)||{}).del||0;
+    chatMsgs=s.docs.map(function(d){var x=d.data({serverTimestamps:'estimate'})||{};return {id:d.id,by:x.by,text:x.text||'',stk:x.stk||'',at:tms(x.at),pid:x.pid||'',wait:!!(d.metadata&&d.metadata.hasPendingWrites)}}).filter(function(m){return !dl||m.at>dl}).sort(function(a,b){return a.at-b.at});
     chRender();markRead()},function(e){if(chatU!==uid)return;chatMsgs=[];chRender();fsErr(e)});
   fetchUser(uid).then(function(){if(chatU===uid)chHead()});
   vvFit();setView('chat');chHead();chRender()}
@@ -1685,6 +1692,14 @@ function chClose(){if(chatUnsub){chatUnsub();chatUnsub=null}skHush(true);chBody.
   var v=chatPrev&&chatPrev!=='chat'?chatPrev:'list';setView(v);
   if(v==='msgs')msRender();else if(v==='profile')renderProfile();else if(v==='pfposts')ppRender();window.scrollTo(0,chatY)}
 document.getElementById('chBack').addEventListener('click',chClose);
+// Eliminar chat: se borra solo para ti (la otra persona sigue viendo sus mensajes). Si te vuelve a escribir, el chat aparece de nuevo solo con lo nuevo.
+var chDelB=document.getElementById('chDel');chDelB.innerHTML=IC.trash;
+chDelB.addEventListener('click',function(){if(!chatU||!me)return;var o=chatU,cid=cidOf(me.uid,o);
+  if(!chatGet(cid)){chClose();return}
+  askSheet('¿Eliminar este chat?\nSe borra solo para ti. La otra persona seguirá viendo los mensajes.','Eliminar',function(){
+    var u={};u['del.'+me.uid]=F.serverTimestamp();u['n.'+me.uid]=0;
+    F.updateDoc(F.doc(db,'chats',cid),u).then(function(){toast('Chat eliminado')}).catch(fsErr);
+    if(chatU===o)chClose()})});
 /* Stickers: los creas con tus fotos o con un video (hasta 10 s) y el sonido que elijas */
 // Silencia todos los stickers de video (y la vista previa del editor); con stop=true también los pausa
 function skHush(stop){skVids=(skVids||[]).filter(function(v){v.muted=true;if(stop)try{v.pause()}catch(x){}return document.body.contains(v)});
