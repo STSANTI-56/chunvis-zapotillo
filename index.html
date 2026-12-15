@@ -531,6 +531,7 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
 .cr-gh-i{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:var(--t-sm)}
 .cr-gh-i .ic{width:28px;height:28px;stroke-width:1.6}
 #shopForm .sh-wait{margin:0;padding:26px 0;color:var(--muted);font-size:var(--t-sm)}
+#shopForm .sh-cat-lbl{margin:4px 0 -4px;color:var(--muted);font-size:var(--t-sm);font-weight:600}
 </style>
 </head>
 <body>
@@ -564,7 +565,8 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
       <div class="row"><button type="button" id="bioCancel" aria-label="Cancelar" title="Cancelar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancelar</button><button type="button" class="main" id="bioSave"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Publicar</button></div>
     </div>
   <div class="bio-form nophoto" id="shopForm" hidden>
-      <div class="pub-kind sh-kind" id="shKind" role="radiogroup" aria-label="Categoría"></div>
+      <p class="sh-cat-lbl" id="shCatLbl">Escoger categoría *</p>
+      <div class="pub-kind sh-kind" id="shKind" role="radiogroup" aria-labelledby="shCatLbl"></div>
       <div class="media-row" id="shMedia"><div class="thumbs" id="shThumbs"></div>
       <label class="drop" id="shDrop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir fotos<small>Hasta 4 · JPG, PNG o WebP</small><input type="file" id="shFile" accept="image/*" multiple></label><input type="file" id="shRep" class="vh" accept="image/*" tabindex="-1" aria-hidden="true"></div>
       <div class="fl"><label class="fl-t req" id="shNameLbl" for="shName">Nombre - obligatorio *</label><input type="text" id="shName" maxlength="80" autocomplete="off" disabled></div>
