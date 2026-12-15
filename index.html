@@ -1703,8 +1703,8 @@ function postInfo(pid){if(isProd(pid))return prodInfo(pid.slice(5));var p=getPos
   if(!(pid in msgPost)){msgPost[pid]=false;F.getDoc(F.doc(db,'posts',pid)).then(function(s){msgPost[pid]=s.exists()?norm(s):null;msRefresh()}).catch(function(){msgPost[pid]=null;msRefresh()})}
   return msgPost[pid]||null}
 function postTitle(p){if(p.prod)return p.name+' · '+fmtPrice(p.price);return p.bio?p.name:(p.caption||(p.place||'').split(' · ').pop()||'Foto')}
-function chPost(pid,cl,lbl){var p=postInfo(pid),pr=isProd(pid),gone=pr?prodGone[pid.slice(5)]===true:msgPost[pid]===null;if(pr)lbl=cl==='draft'?'Mensaje sobre el producto':'Sobre el producto';
-  return '<div class="ch-post '+cl+'"'+(pr&&p?' data-prid="'+esc(p.id)+'"':'')+'>'+(p&&p.th?'<img src="'+p.th+'" alt="">':'<span class="ms-th"></span>')+'<span><small>'+lbl+'</small><b>'+esc(p?postTitle(p):gone?(pr?'Producto eliminado':'Publicación eliminada'):'…')+'</b>'+(p&&p.place?'<small>'+esc(p.place)+'</small>':'')+'</span></div>'}
+function chPost(pid,cl,lbl){var p=postInfo(pid),pr=isProd(pid),gone=pr?prodGone[pid.slice(5)]===true:msgPost[pid]===null;if(pr&&cl==='draft')lbl='Mensaje sobre el producto';
+  return '<div class="ch-post '+cl+'"'+(pr&&p?' data-prid="'+esc(p.id)+'"':'')+'>'+(p&&p.th?'<img src="'+p.th+'" alt="">':'<span class="ms-th"></span>')+'<span>'+(lbl?'<small>'+lbl+'</small>':'')+'<b>'+esc(p?postTitle(p):gone?(pr?'Producto eliminado':'Publicación eliminada'):'…')+'</b>'+(p&&p.place?'<small>'+esc(p.place)+'</small>':'')+'</span></div>'}
 // Bandeja de mensajes
 function msOpen(){var v=curView();if(v!=='msgs'){msPrev=v;msY=window.scrollY}bioMenuClose();setView('msgs');window.scrollTo(0,0);msRender()}
 function msRender(){var L=chatAll().filter(chatShown).sort(function(a,b){return b.at-a.at}),el=document.getElementById('msList');
@@ -1737,7 +1737,7 @@ function chHead(){var u=userCache[chatU]||{};document.getElementById('chAv').inn
 function chRender(){if(!chatU)return;var M=chatMsgs,h='',day='';
   if(M===null){chBody.innerHTML='<p class="ch-empty">Cargando…</p>';return}
   M.forEach(function(m){var k=dayKey(m.at),cl=m.by===me.uid?'me':'them';if(k!==day){day=k;h+='<span class="ch-day">'+dayLabel(m.at)+'</span>'}
-    if(m.pid)h+=chPost(m.pid,cl,'Sobre la publicación');
+    if(m.pid)h+=chPost(m.pid,cl,'');
     if(m.stk)h+='<div class="ch-stk '+cl+'"><span data-slot="'+esc(m.id)+'" data-sk="'+esc(m.stk)+'"></span><time>'+hhmm(m.at)+'</time></div>';
     else h+='<div class="ch-b '+cl+(m.wait?' wait':'')+'">'+esc(m.text)+'<time>'+hhmm(m.at)+'</time></div>'});
   if(chatPid)h+=chPost(chatPid,'draft','Mensaje sobre la publicación');
