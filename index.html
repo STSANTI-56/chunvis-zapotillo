@@ -531,7 +531,8 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
 .cr-gh-i{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:var(--t-sm)}
 .cr-gh-i .ic{width:28px;height:28px;stroke-width:1.6}
 #shopForm .sh-wait{margin:0;padding:26px 0;color:var(--muted);font-size:var(--t-sm)}
-#shopForm .sh-cat-lbl{margin:4px 0 -4px;color:var(--muted);font-size:var(--t-sm);font-weight:600}
+#shopForm .sh-cat-lbl{margin:4px 0 -4px;color:var(--muted);font-size:var(--t-sm);font-weight:600}#shopForm .sh-cat-lbl.req{color:var(--danger)}
+#shDrop.dis{opacity:.5;cursor:default;border-color:var(--muted)}#shDrop.dis input{pointer-events:none}#shDrop.dis .ic{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -565,10 +566,10 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
       <div class="row"><button type="button" id="bioCancel" aria-label="Cancelar" title="Cancelar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancelar</button><button type="button" class="main" id="bioSave"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Publicar</button></div>
     </div>
   <div class="bio-form nophoto" id="shopForm" hidden>
-      <p class="sh-cat-lbl" id="shCatLbl">Escoger categoría *</p>
+      <p class="sh-cat-lbl req" id="shCatLbl">Categoría - obligatorio *</p>
       <div class="pub-kind sh-kind" id="shKind" role="radiogroup" aria-labelledby="shCatLbl"></div>
       <div class="media-row" id="shMedia"><div class="thumbs" id="shThumbs"></div>
-      <label class="drop" id="shDrop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir fotos<small>Hasta 4 · JPG, PNG o WebP</small><input type="file" id="shFile" accept="image/*" multiple></label><input type="file" id="shRep" class="vh" accept="image/*" tabindex="-1" aria-hidden="true"></div>
+      <label class="drop" id="shDrop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir fotos<small id="shDropS">Primero escoge una categoría</small><input type="file" id="shFile" accept="image/*" multiple disabled></label><input type="file" id="shRep" class="vh" accept="image/*" tabindex="-1" aria-hidden="true"></div>
       <div class="fl"><label class="fl-t req" id="shNameLbl" for="shName">Nombre - obligatorio *</label><input type="text" id="shName" maxlength="80" autocomplete="off" disabled></div>
       <div class="fl"><label class="fl-t req" id="shPriceLbl" for="shPrice">Precio en dólares - obligatorio *</label><input type="text" id="shPrice" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="$ 0,00" disabled></div>
       <div class="loc-opts" id="shBox">
@@ -1459,8 +1460,9 @@ var shopForm=document.getElementById('shopForm'),shBox=document.getElementById('
   shName=document.getElementById('shName'),shPrice=document.getElementById('shPrice'),shDesc=document.getElementById('shDesc'),shOther=document.getElementById('shOther'),
   shImgs=[],shC='',shP='',shB='',SH_MAX=4;
 function shOpen(){shopForm.hidden=false;if(!shP&&profile.region&&neighborhoods[profile.region]){shP=profile.region;var b=profile.barrio||'',L=neighborhoods[shP]||[];shB=!b?'':L.indexOf(b)>-1?b:'__other__';shOther.value=shB==='__other__'?b:''}
-  if(!shC)shC=lm==='tienda'?shopCat:(shopCat||SHOP_CATS[0]);pmSet('tienda');shSync()}
-function shSync(){var pb=document.getElementById('shParishBtn'),bb=document.getElementById('shBarrioBtn'),off=!shImgs.length;
+  pmSet('tienda');shSync()}
+function shSync(){var pb=document.getElementById('shParishBtn'),bb=document.getElementById('shBarrioBtn'),off=!shImgs.length,noC=!shC;
+  shFile.disabled=noC;document.getElementById('shDrop').classList.toggle('dis',noC);document.getElementById('shDropS').textContent=noC?'Primero escoge una categoría':'Hasta 4 · JPG, PNG o WebP';
   var sk=document.getElementById('shKind');sk.innerHTML=SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(c===shC)+'" data-shk="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
   var on=sk.querySelector('[aria-checked=true]');if(on){var l=on.offsetLeft-sk.offsetLeft,r=l+on.offsetWidth;if(r>sk.scrollLeft+sk.clientWidth)sk.scrollLeft=r-sk.clientWidth+14;else if(l<sk.scrollLeft)sk.scrollLeft=Math.max(0,l-14)}
   pb.textContent=shP;pb.classList.toggle('blank',!shP);document.getElementById('shParishList').innerHTML=locOpts(Object.keys(neighborhoods),shP);
@@ -1471,7 +1473,7 @@ function shSync(){var pb=document.getElementById('shParishBtn'),bb=document.getE
   shName.disabled=shPrice.disabled=shDesc.disabled=off;shopForm.classList.toggle('nophoto',off);if(off)shClose();shState()}
 function shState(){var pr=parsePrice(shPrice.value),okB=!!shB&&(shB!=='__other__'||!!shOther.value.trim());
   document.getElementById('shNameLbl').classList.toggle('req',!shName.value.trim());document.getElementById('shPriceLbl').classList.toggle('req',isNaN(pr));
-  document.getElementById('shParishLbl').classList.toggle('req',!shP);document.getElementById('shBarrioLbl').classList.toggle('req',!okB);
+  document.getElementById('shParishLbl').classList.toggle('req',!shP);document.getElementById('shCatLbl').classList.toggle('req',!shC);document.getElementById('shBarrioLbl').classList.toggle('req',!okB);
   var b=document.getElementById('shSave');if(!b.getAttribute('aria-busy'))b.disabled=!(shImgs.length&&shName.value.trim()&&!isNaN(pr)&&shC&&shP&&okB)}
 function shClose(){Array.prototype.forEach.call(shBox.querySelectorAll('.ff.open'),function(f){f.classList.remove('open');f.querySelector('.dlist').hidden=true})}
 shBox.addEventListener('click',function(e){
@@ -1503,7 +1505,8 @@ shRep.addEventListener('change',async function(){var f=shRep.files[0],i=shRepI;s
   if(f.type.indexOf('image/')!==0){toast('Elige un archivo de imagen.');return}
   try{var r=await shrink(f);if(i<shImgs.length)shImgs[i]={img:r[0],th:r[1],f:f}}catch(e){toast('No se pudo leer la foto.');return}shThumbsRender();shSync()});
 shThumbs.addEventListener('click',function(e){var ed=e.target.closest('[data-she]');if(ed){e.preventDefault();crOpen(+ed.getAttribute('data-she'));return}var c=e.target.closest('[data-shi]');if(c)shRepI=+c.getAttribute('data-shi');var b=e.target.closest('[data-shx]');if(!b)return;e.preventDefault();shImgs.splice(+b.getAttribute('data-shx'),1);shThumbsRender();shSync()});
-shFile.addEventListener('change',function(){shAddFiles(shFile.files);shFile.value=''});
+shFile.addEventListener('change',function(){if(!shC){shFile.value='';return}shAddFiles(shFile.files);shFile.value=''});
+document.getElementById('shDrop').addEventListener('click',function(e){if(!shC){e.preventDefault();toast('Primero escoge una categoría.')}});
 /* ===== Ajustar foto del producto: mover y recortar, siempre cuadrada (1:1) =====
    Se guarda la foto sin tocar (src) y el ajuste (ed) para poder volver a editarla. */
 var crEd=document.getElementById('crEd'),crArea=document.getElementById('crArea'),crFrame=document.getElementById('crFrame'),crImg=document.getElementById('crImg'),
