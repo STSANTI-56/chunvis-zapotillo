@@ -641,7 +641,7 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
     <div class="cr-area" id="crArea"><div class="cr-frame" id="crFrame"><img id="crImg" alt="Foto que estás ajustando" draggable="false"><i class="cr-grid"></i></div></div>
     <div class="cr-row"><span class="cr-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>Cuadrado 1:1</span><button type="button" class="cr-reset" id="crReset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.6h4.6"/></svg>Restablecer</button></div>
     <div class="cr-pane" id="crPaneCrop">
-      <p class="cr-hint">Arrastra la foto para moverla. Usa la barra para recortar, siempre en 1:1.</p>
+      <p class="cr-hint">Un dedo mueve la foto. Dos dedos o la barra hacen zoom, siempre en 1:1.</p>
       <div class="cr-zoom"><button type="button" id="crMinus" aria-label="Recortar menos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><input type="range" id="crZ" min="1" max="4" step="0.01" value="1" aria-label="Cuánto recortar"><button type="button" id="crPlus" aria-label="Recortar más"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><b id="crZv">100%</b></div>
     </div>
   </section>
@@ -1508,7 +1508,7 @@ shFile.addEventListener('change',function(){shAddFiles(shFile.files);shFile.valu
    Se guarda la foto sin tocar (src) y el ajuste (ed) para poder volver a editarla. */
 var crEd=document.getElementById('crEd'),crArea=document.getElementById('crArea'),crFrame=document.getElementById('crFrame'),crImg=document.getElementById('crImg'),
   crZ=document.getElementById('crZ'),crZv=document.getElementById('crZv'),crOkB=document.getElementById('crOk'),
-  CR={i:-1,w:0,h:0,z:1,cx:0,cy:0,S:0,tok:0},crDrag=null,crGridT=0,CR_ZMAX=4;
+  CR={i:-1,w:0,h:0,z:1,cx:0,cy:0,S:0,tok:0},crPts=new Map(),crPin=null,crGridT=0,CR_ZMAX=4;
 function crSide(){return Math.min(CR.w,CR.h)/CR.z}
 function crClamp(){var h=crSide()/2;CR.z=Math.max(1,Math.min(CR_ZMAX,CR.z));h=crSide()/2;
   CR.cx=Math.max(h,Math.min(CR.w-h,CR.cx));CR.cy=Math.max(h,Math.min(CR.h-h,CR.cy))}
@@ -1517,23 +1517,28 @@ function crLay(){if(!CR.w)return;CR.S=crFrame.clientWidth||1;crClamp();var s=CR.
   crImg.style.transform='translate3d('+(CR.S/2-CR.cx*s)+'px,'+(CR.S/2-CR.cy*s)+'px,0)';
   crZ.value=CR.z.toFixed(2);crZv.textContent=Math.round(CR.z*100)+'%';
   document.getElementById('crMinus').disabled=CR.z<=1.001;document.getElementById('crPlus').disabled=CR.z>=CR_ZMAX-.001}
-function crGrid(){crArea.classList.add('act');clearTimeout(crGridT);crGridT=setTimeout(function(){if(!crDrag)crArea.classList.remove('act')},700)}
+function crGrid(){crArea.classList.add('act');clearTimeout(crGridT);crGridT=setTimeout(function(){if(!crPts.size)crArea.classList.remove('act')},700)}
 function crOpen(i){var x=shImgs[i];if(!x)return;var tok=++CR.tok,src=x.src||x.img;CR.i=i;CR.w=0;crImg.removeAttribute('style');
   crOkB.disabled=false;crOkB.textContent='Listo';crEd.hidden=false;navLater();
   crImg.onload=function(){if(tok!==CR.tok)return;CR.w=crImg.naturalWidth;CR.h=crImg.naturalHeight;var e=x.ed;
     if(e&&x.src){CR.z=e.z;CR.cx=e.cx;CR.cy=e.cy}else{CR.z=1;CR.cx=CR.w/2;CR.cy=CR.h/2}crLay()};
   crImg.onerror=function(){if(tok===CR.tok){crClose();toast('No se pudo abrir la foto.')}};crImg.src=src}
-function crClose(){CR.tok++;CR.i=-1;CR.w=0;crDrag=null;crArea.classList.remove('drag','act');crEd.hidden=true;crImg.removeAttribute('src');navLater()}
+function crClose(){CR.tok++;CR.i=-1;CR.w=0;crPts.clear();crPin=null;crArea.classList.remove('drag','act');crEd.hidden=true;crImg.removeAttribute('src');navLater()}
 // Zoom alrededor de un punto del cuadro (px,py en píxeles del cuadro)
 function crZoomAt(z,px,py){var s0=CR.S/crSide(),ix=CR.cx+(px-CR.S/2)/s0,iy=CR.cy+(py-CR.S/2)/s0;
   CR.z=Math.max(1,Math.min(CR_ZMAX,z));var s1=CR.S/crSide();CR.cx=ix-(px-CR.S/2)/s1;CR.cy=iy-(py-CR.S/2)/s1;crLay()}
 function crLocal(e){var r=crFrame.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-// Mover: un solo dedo arrastra la foto. Los demás dedos se ignoran (no hay zoom con los dedos).
-crArea.addEventListener('pointerdown',function(e){if(!CR.w||crDrag||e.isPrimary===false)return;crDrag={id:e.pointerId,p:crLocal(e)};
-  try{crArea.setPointerCapture(e.pointerId)}catch(x){}crArea.classList.add('drag','act')});
-crArea.addEventListener('pointermove',function(e){if(!crDrag||e.pointerId!==crDrag.id||!CR.w)return;var n=crLocal(e),s=CR.S/crSide();
-  CR.cx-=(n[0]-crDrag.p[0])/s;CR.cy-=(n[1]-crDrag.p[1])/s;crDrag.p=n;crLay()});
-function crUp(e){if(!crDrag||e.pointerId!==crDrag.id)return;crDrag=null;crArea.classList.remove('drag');crGrid()}
+// Un dedo: mueve la foto. Dos dedos: zoom (acercar o alejar) alrededor de los dedos.
+// Cada toque nuevo empieza limpio, así un dedo que el celular "olvidó" no puede activar el zoom.
+function crPinStart(){var P=Array.from(crPts.values());crPin={d:Math.hypot(P[0][0]-P[1][0],P[0][1]-P[1][1])||1,z:CR.z,m:[(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2]}}
+crArea.addEventListener('pointerdown',function(e){if(!CR.w)return;if(e.isPrimary)crPts.clear();if(crPts.size>=2)return;
+  crPts.set(e.pointerId,crLocal(e));try{crArea.setPointerCapture(e.pointerId)}catch(x){}crArea.classList.add('drag','act');
+  if(crPts.size===2)crPinStart();else crPin=null});
+crArea.addEventListener('pointermove',function(e){if(!CR.w||!crPts.has(e.pointerId))return;var o=crPts.get(e.pointerId),n=crLocal(e);crPts.set(e.pointerId,n);
+  if(crPts.size===2&&crPin){var P=Array.from(crPts.values()),d=Math.hypot(P[0][0]-P[1][0],P[0][1]-P[1][1])||1,m=[(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2],s=CR.S/crSide();
+    CR.cx-=(m[0]-crPin.m[0])/s;CR.cy-=(m[1]-crPin.m[1])/s;crPin.m=m;crZoomAt(crPin.z*d/crPin.d,m[0],m[1]);return}
+  var s1=CR.S/crSide();CR.cx-=(n[0]-o[0])/s1;CR.cy-=(n[1]-o[1])/s1;crLay()});
+function crUp(e){if(!crPts.delete(e.pointerId))return;if(crPts.size===2)crPinStart();else crPin=null;if(!crPts.size){crArea.classList.remove('drag');crGrid()}}
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(k){crArea.addEventListener(k,crUp)});
 // Recortar: deslizador y botones − / +
 crZ.addEventListener('input',function(){crZoomAt(+crZ.value,CR.S/2,CR.S/2);crGrid()});
