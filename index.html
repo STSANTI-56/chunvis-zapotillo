@@ -509,7 +509,7 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
 /* Botón editar en la miniatura del producto (arriba a la izquierda) */
 #shopForm .sh-ed{position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:rgba(0,0,0,.65);box-shadow:none;color:#fff;cursor:pointer}#shopForm .sh-ed .ic{width:14px;height:14px;stroke-width:2.2}
 /* Ajustar foto */
-#crEd{--bg:#0b1418;--surface:#17262e;--ink:#e8eef1;--muted:#93a6b0;--line:#27393f;color-scheme:dark;position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+#crEd{touch-action:none;--bg:#0b1418;--surface:#17262e;--ink:#e8eef1;--muted:#93a6b0;--line:#27393f;color-scheme:dark;position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
 #crEd[hidden]{display:none}
 #crEd .ed-t{flex:1;font-size:var(--t-lg)}
 .cr-ok{flex:none;height:38px;min-height:0;padding:0 18px;border:0;border-radius:19px;background:#3557c9;color:#fff;font:inherit;font-weight:700;font-size:var(--t-md)}.cr-ok:disabled{opacity:.6}
@@ -523,18 +523,11 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
   linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.6) calc(33.33% - .5px) calc(33.33% + .5px),transparent calc(33.33% + .5px) calc(66.67% - .5px),rgba(255,255,255,.6) calc(66.67% - .5px) calc(66.67% + .5px),transparent calc(66.67% + .5px))}
 .cr-area.act .cr-grid{opacity:1}
 .cr-row{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 4px}
-.cr-badge{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:var(--t-sm);font-weight:600}
+.cr-badge{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:var(--t-sm);font-weight:600}.cr-badge b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .cr-reset{display:flex;align-items:center;gap:6px;min-height:0;padding:7px 12px;border:1px solid var(--line);border-radius:18px;background:none;color:var(--ink);font:inherit;font-size:var(--t-sm);font-weight:600}
 .cr-pane{flex:none;padding:4px 16px 22px}
 .cr-pane[hidden]{display:none}
 .cr-hint{margin:2px 0 10px;color:var(--muted);font-size:var(--t-sm);text-align:center}
-.cr-zoom button{display:flex;align-items:center;justify-content:center;flex:none;width:50px;height:50px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.cr-zoom button .ic{width:22px;height:22px}
-.cr-zoom button:active:not(:disabled){background:#3557c9;color:#fff}
-.cr-zoom button:disabled{opacity:.35}
-.cr-zoom{display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto}
-.cr-zoom input{flex:1;min-width:0;height:50px;margin:0;accent-color:#5b7cf0}
-.cr-zoom b{flex:none;width:48px;text-align:right;font-weight:600;font-size:var(--t-sm);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -639,10 +632,9 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
   <section id="crEd" hidden aria-label="Ajustar foto">
     <div class="ch-top"><button type="button" class="pp-back" id="crBack" aria-label="Cancelar sin guardar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b class="ed-t">Ajustar foto</b><button type="button" class="cr-ok" id="crOk">Listo</button></div>
     <div class="cr-area" id="crArea"><div class="cr-frame" id="crFrame"><img id="crImg" alt="Foto que estás ajustando" draggable="false"><i class="cr-grid"></i></div></div>
-    <div class="cr-row"><span class="cr-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>Cuadrado 1:1</span><button type="button" class="cr-reset" id="crReset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.6h4.6"/></svg>Restablecer</button></div>
+    <div class="cr-row"><span class="cr-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>Cuadrado 1:1 · <b id="crZv">100%</b></span><button type="button" class="cr-reset" id="crReset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.6h4.6"/></svg>Restablecer</button></div>
     <div class="cr-pane" id="crPaneCrop">
-      <p class="cr-hint">Un dedo mueve la foto. Dos dedos o la barra hacen zoom, siempre en 1:1.</p>
-      <div class="cr-zoom"><button type="button" id="crMinus" aria-label="Recortar menos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><input type="range" id="crZ" min="1" max="4" step="0.01" value="1" aria-label="Cuánto recortar"><button type="button" id="crPlus" aria-label="Recortar más"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><b id="crZv">100%</b></div>
+      <p class="cr-hint">Un dedo mueve la foto. Separa o junta dos dedos para hacer zoom.</p>
     </div>
   </section>
 </main>
@@ -1507,7 +1499,7 @@ shFile.addEventListener('change',function(){shAddFiles(shFile.files);shFile.valu
 /* ===== Ajustar foto del producto: mover y recortar, siempre cuadrada (1:1) =====
    Se guarda la foto sin tocar (src) y el ajuste (ed) para poder volver a editarla. */
 var crEd=document.getElementById('crEd'),crArea=document.getElementById('crArea'),crFrame=document.getElementById('crFrame'),crImg=document.getElementById('crImg'),
-  crZ=document.getElementById('crZ'),crZv=document.getElementById('crZv'),crOkB=document.getElementById('crOk'),
+  crZv=document.getElementById('crZv'),crOkB=document.getElementById('crOk'),
   CR={i:-1,w:0,h:0,z:1,cx:0,cy:0,S:0,tok:0},crPts=new Map(),crPin=null,crGridT=0,CR_ZMAX=4;
 function crSide(){return Math.min(CR.w,CR.h)/CR.z}
 function crClamp(){var h=crSide()/2;CR.z=Math.max(1,Math.min(CR_ZMAX,CR.z));h=crSide()/2;
@@ -1515,8 +1507,7 @@ function crClamp(){var h=crSide()/2;CR.z=Math.max(1,Math.min(CR_ZMAX,CR.z));h=cr
 function crLay(){if(!CR.w)return;CR.S=crFrame.clientWidth||1;crClamp();var s=CR.S/crSide();
   crImg.style.width=(CR.w*s)+'px';crImg.style.height=(CR.h*s)+'px';
   crImg.style.transform='translate3d('+(CR.S/2-CR.cx*s)+'px,'+(CR.S/2-CR.cy*s)+'px,0)';
-  crZ.value=CR.z.toFixed(2);crZv.textContent=Math.round(CR.z*100)+'%';
-  document.getElementById('crMinus').disabled=CR.z<=1.001;document.getElementById('crPlus').disabled=CR.z>=CR_ZMAX-.001}
+  crZv.textContent=Math.round(CR.z*100)+'%'}
 function crGrid(){crArea.classList.add('act');clearTimeout(crGridT);crGridT=setTimeout(function(){if(!crPts.size)crArea.classList.remove('act')},700)}
 function crOpen(i){var x=shImgs[i];if(!x)return;var tok=++CR.tok,src=x.src||x.img;CR.i=i;CR.w=0;crImg.removeAttribute('style');
   crOkB.disabled=false;crOkB.textContent='Listo';crEd.hidden=false;navLater();
@@ -1540,10 +1531,9 @@ crArea.addEventListener('pointermove',function(e){if(!CR.w||!crPts.has(e.pointer
   var s1=CR.S/crSide();CR.cx-=(n[0]-o[0])/s1;CR.cy-=(n[1]-o[1])/s1;crLay()});
 function crUp(e){if(!crPts.delete(e.pointerId))return;if(crPts.size===2)crPinStart();else crPin=null;if(!crPts.size){crArea.classList.remove('drag');crGrid()}}
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(k){crArea.addEventListener(k,crUp)});
-// Recortar: deslizador y botones − / +
-crZ.addEventListener('input',function(){crZoomAt(+crZ.value,CR.S/2,CR.S/2);crGrid()});
-document.getElementById('crMinus').addEventListener('click',function(){crZoomAt(Math.round((CR.z-.25)*4)/4,CR.S/2,CR.S/2);crGrid()});
-document.getElementById('crPlus').addEventListener('click',function(){crZoomAt(Math.round((CR.z+.25)*4)/4,CR.S/2,CR.S/2);crGrid()});
+// El navegador no debe hacer su propio zoom de página (por ejemplo, tocar dos veces y arrastrar con un dedo)
+['touchstart','touchmove'].forEach(function(k){crArea.addEventListener(k,function(e){if(e.cancelable)e.preventDefault()},{passive:false})});
+crEd.addEventListener('gesturestart',function(e){e.preventDefault()});
 document.getElementById('crReset').addEventListener('click',function(){CR.z=1;CR.cx=CR.w/2;CR.cy=CR.h/2;crLay();crGrid()});
 document.getElementById('crBack').addEventListener('click',crClose);
 window.addEventListener('resize',function(){if(!crEd.hidden)crLay()});
