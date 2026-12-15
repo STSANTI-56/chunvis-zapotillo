@@ -523,11 +523,13 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
   linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.6) calc(33.33% - .5px) calc(33.33% + .5px),transparent calc(33.33% + .5px) calc(66.67% - .5px),rgba(255,255,255,.6) calc(66.67% - .5px) calc(66.67% + .5px),transparent calc(66.67% + .5px))}
 .cr-area.act .cr-grid{opacity:1}
 .cr-row{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 4px}
-.cr-badge{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:var(--t-sm);font-weight:600}.cr-badge b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.cr-badge{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:var(--t-sm);font-weight:600}
 .cr-reset{display:flex;align-items:center;gap:6px;min-height:0;padding:7px 12px;border:1px solid var(--line);border-radius:18px;background:none;color:var(--ink);font:inherit;font-size:var(--t-sm);font-weight:600}
 .cr-pane{flex:none;padding:4px 16px 22px}
 .cr-pane[hidden]{display:none}
-.cr-hint{margin:2px 0 10px;color:var(--muted);font-size:var(--t-sm);text-align:center}
+.cr-gh{display:flex;flex-direction:column;gap:10px;padding:8px 4px 2px}
+.cr-gh-i{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:var(--t-sm)}
+.cr-gh-i .ic{width:28px;height:28px;stroke-width:1.6}
 </style>
 </head>
 <body>
@@ -632,9 +634,9 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
   <section id="crEd" hidden aria-label="Ajustar foto">
     <div class="ch-top"><button type="button" class="pp-back" id="crBack" aria-label="Cancelar sin guardar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b class="ed-t">Ajustar foto</b><button type="button" class="cr-ok" id="crOk">Listo</button></div>
     <div class="cr-area" id="crArea"><div class="cr-frame" id="crFrame"><img id="crImg" alt="Foto que estás ajustando" draggable="false"><i class="cr-grid"></i></div></div>
-    <div class="cr-row"><span class="cr-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>Cuadrado 1:1 · <b id="crZv">100%</b></span><button type="button" class="cr-reset" id="crReset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.6h4.6"/></svg>Restablecer</button></div>
+    <div class="cr-row"><span class="cr-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>Cuadrado 1:1</span><button type="button" class="cr-reset" id="crReset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.6h4.6"/></svg>Restablecer</button></div>
     <div class="cr-pane" id="crPaneCrop">
-      <p class="cr-hint">Un dedo mueve la foto. Separa o junta dos dedos para hacer zoom.</p>
+      <div class="cr-gh"><div class="cr-gh-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12.5V5a1.6 1.6 0 0 1 3.2 0v6.5"/><path d="M13.2 11.3a1.6 1.6 0 0 1 3.2 0v1.2"/><path d="M16.4 12.4a1.6 1.6 0 0 1 3.2 0v3.1a6.4 6.4 0 0 1-6.4 6.4h-.9a6.4 6.4 0 0 1-4.9-2.3l-2.7-3.3a1.6 1.6 0 0 1 2.4-2.1L10 16.3"/><path d="M2.8 4.4h4.4M2.8 4.4l1.3-1.3M2.8 4.4l1.3 1.3M20.4 4.4H16M20.4 4.4l-1.3-1.3M20.4 4.4l-1.3 1.3" stroke-width="1.4"/></svg><span>Un dedo mueve la foto</span></div><div class="cr-gh-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 12.6L7.4 6.2a1.6 1.6 0 0 1 3-1.1l2.1 6"/><path d="M12.5 11.1l1.9-6a1.6 1.6 0 0 1 3 1l-1.7 6.1"/><path d="M15.7 12.2a1.6 1.6 0 0 1 3.1.8l-.6 2.9a6.4 6.4 0 0 1-6.3 5.9h-.9a6.4 6.4 0 0 1-4.9-2.3l-2.7-3.3a1.6 1.6 0 0 1 2.4-2.1l2.6 2.4"/><path d="M5.6 3.4L4.2 1.6M4.2 1.6l-.1 1.9M4.2 1.6l1.8.4M18.4 3.4l1.4-1.8M19.8 1.6l.1 1.9M19.8 1.6l-1.8.4" stroke-width="1.4"/></svg><span>Separa o junta dos dedos para hacer zoom</span></div></div>
     </div>
   </section>
 </main>
@@ -1499,50 +1501,48 @@ shFile.addEventListener('change',function(){shAddFiles(shFile.files);shFile.valu
 /* ===== Ajustar foto del producto: mover y recortar, siempre cuadrada (1:1) =====
    Se guarda la foto sin tocar (src) y el ajuste (ed) para poder volver a editarla. */
 var crEd=document.getElementById('crEd'),crArea=document.getElementById('crArea'),crFrame=document.getElementById('crFrame'),crImg=document.getElementById('crImg'),
-  crZv=document.getElementById('crZv'),crOkB=document.getElementById('crOk'),
+  crOkB=document.getElementById('crOk'),
   CR={i:-1,w:0,h:0,z:1,cx:0,cy:0,S:0,tok:0},crPts=new Map(),crPin=null,crGridT=0,CR_ZMAX=4;
 function crSide(){return Math.min(CR.w,CR.h)/CR.z}
 function crClamp(){var h=crSide()/2;CR.z=Math.max(1,Math.min(CR_ZMAX,CR.z));h=crSide()/2;
   CR.cx=Math.max(h,Math.min(CR.w-h,CR.cx));CR.cy=Math.max(h,Math.min(CR.h-h,CR.cy))}
 function crLay(){if(!CR.w)return;CR.S=crFrame.clientWidth||1;crClamp();var s=CR.S/crSide();
   crImg.style.width=(CR.w*s)+'px';crImg.style.height=(CR.h*s)+'px';
-  crImg.style.transform='translate3d('+(CR.S/2-CR.cx*s)+'px,'+(CR.S/2-CR.cy*s)+'px,0)';
-  crZv.textContent=Math.round(CR.z*100)+'%'}
+  crImg.style.transform='translate3d('+(CR.S/2-CR.cx*s)+'px,'+(CR.S/2-CR.cy*s)+'px,0)'}
 function crGrid(){crArea.classList.add('act');clearTimeout(crGridT);crGridT=setTimeout(function(){if(!crPts.size&&!Object.keys(crTS).length)crArea.classList.remove('act')},700)}
 function crOpen(i){var x=shImgs[i];if(!x)return;var tok=++CR.tok,src=x.src||x.img;CR.i=i;CR.w=0;crImg.removeAttribute('style');
   crOkB.disabled=false;crOkB.textContent='Listo';crEd.hidden=false;navLater();
   crImg.onload=function(){if(tok!==CR.tok)return;CR.w=crImg.naturalWidth;CR.h=crImg.naturalHeight;var e=x.ed;
     if(e&&x.src){CR.z=e.z;CR.cx=e.cx;CR.cy=e.cy}else{CR.z=1;CR.cx=CR.w/2;CR.cy=CR.h/2}crLay()};
   crImg.onerror=function(){if(tok===CR.tok){crClose();toast('No se pudo abrir la foto.')}};crImg.src=src}
-function crClose(){CR.tok++;CR.i=-1;CR.w=0;crPts.clear();crTS={};crPin=null;crArea.classList.remove('drag','act');crEd.hidden=true;crImg.removeAttribute('src');navLater()}
+function crClose(){CR.tok++;CR.i=-1;CR.w=0;crPts.clear();crTS={};crMode=null;crPin=null;crArea.classList.remove('drag','act');crEd.hidden=true;crImg.removeAttribute('src');navLater()}
 // Zoom alrededor de un punto del cuadro (px,py en píxeles del cuadro)
 function crZoomAt(z,px,py){var s0=CR.S/crSide(),ix=CR.cx+(px-CR.S/2)/s0,iy=CR.cy+(py-CR.S/2)/s0;
   CR.z=Math.max(1,Math.min(CR_ZMAX,z));var s1=CR.S/crSide();CR.cx=ix-(px-CR.S/2)/s1;CR.cy=iy-(py-CR.S/2)/s1;crLay()}
 function crLocal(e){var r=crFrame.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 // Gestos en "Ajustar foto":
-//  · Un dedo: mueve la foto. Nunca hace zoom.
-//  · Dos dedos: zoom SOLO si los dos dedos se mueven en direcciones contrarias (pellizco real).
-//    Si un dedo queda quieto (por ejemplo, la palma o el pulgar que sostiene el celular),
-//    no hay zoom: el dedo que se mueve solo mueve la foto.
+//  · Un dedo: SOLO mueve la foto.
+//  · Dos dedos: SOLO hacen zoom (nunca mueven la foto). El zoom empieza cuando los dos dedos
+//    se separan o se juntan (se mueven en direcciones contrarias) y se hace hacia el punto
+//    donde empezó el pellizco.
+//  · Si en un toque hubo dos dedos, el dedo que queda no mueve la foto hasta que se levanten todos.
 // Se usa la lista real de dedos que da el celular en cada toque (e.touches), así no quedan dedos "olvidados".
-var crTS={},CR_PIN_MIN=10;
+var crTS={},crMode=null,CR_PIN_MIN=10;
 function crTLoc(t){var r=crFrame.getBoundingClientRect();return [t.clientX-r.left,t.clientY-r.top]}
-function crTList(e){var L=[];Array.prototype.forEach.call(e.touches,function(t){if(crArea.contains(t.target))L.push(t)});return L.slice(0,2)}
-function crTSync(e){var now={};crTList(e).forEach(function(t){var o=crTS[t.identifier],p=crTLoc(t);now[t.identifier]=o||{x:p[0],y:p[1],sx:p[0],sy:p[1]}});crTS=now;crPin=null;
-  for(var k in crTS){crTS[k].sx=crTS[k].x;crTS[k].sy=crTS[k].y}}
+function crTList(e){var L=[];Array.prototype.forEach.call(e.touches,function(t){if(crArea.contains(t.target))L.push(t)});return L}
+function crTSync(e){var now={},L=crTList(e);L.forEach(function(t){var o=crTS[t.identifier],p=crTLoc(t);now[t.identifier]=o||{x:p[0],y:p[1],sx:p[0],sy:p[1]}});crTS=now;crPin=null;
+  for(var k in crTS){crTS[k].sx=crTS[k].x;crTS[k].sy=crTS[k].y}
+  if(!L.length)crMode=null;else if(L.length>=2)crMode='two';else if(!crMode)crMode='pan'}
 function crPan(dx,dy){var s=CR.S/crSide();CR.cx-=dx/s;CR.cy-=dy/s;crLay()}
 crArea.addEventListener('touchstart',function(e){if(e.cancelable)e.preventDefault();if(!CR.w)return;crTSync(e);crArea.classList.add('drag','act')},{passive:false});
 crArea.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault();if(!CR.w)return;var L=crTList(e),P=[];
-  L.forEach(function(t){var o=crTS[t.identifier],p=crTLoc(t);if(!o){o=crTS[t.identifier]={x:p[0],y:p[1],sx:p[0],sy:p[1]}}P.push({o:o,x:p[0],y:p[1],dx:p[0]-o.x,dy:p[1]-o.y})});
-  if(!P.length)return;
-  if(P.length===2){var a=P[0],b=P[1];
+  L.forEach(function(t){var o=crTS[t.identifier],p=crTLoc(t);if(!o){o=crTS[t.identifier]={x:p[0],y:p[1],sx:p[0],sy:p[1]}}P.push({o:o,x:p[0],y:p[1]})});
+  if(crMode==='pan'&&P.length===1)crPan(P[0].x-P[0].o.x,P[0].y-P[0].o.y);
+  else if(crMode==='two'&&P.length===2){var a=P[0],b=P[1];
     if(!crPin){var v1=[a.x-a.o.sx,a.y-a.o.sy],v2=[b.x-b.o.sx,b.y-b.o.sy];
       if(Math.hypot(v1[0],v1[1])>=CR_PIN_MIN&&Math.hypot(v2[0],v2[1])>=CR_PIN_MIN&&v1[0]*v2[0]+v1[1]*v2[1]<0)
-        crPin={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:CR.z,m:[(a.x+b.x)/2,(a.y+b.y)/2]}}
-    if(crPin){var d=Math.hypot(a.x-b.x,a.y-b.y)||1,m=[(a.x+b.x)/2,(a.y+b.y)/2],sc=CR.S/crSide();
-      CR.cx-=(m[0]-crPin.m[0])/sc;CR.cy-=(m[1]-crPin.m[1])/sc;crPin.m=m;crZoomAt(crPin.z*d/crPin.d,m[0],m[1])}
-    else{var mv=Math.hypot(a.dx,a.dy)>=Math.hypot(b.dx,b.dy)?a:b;crPan(mv.dx,mv.dy)}}
-  else crPan(P[0].dx,P[0].dy);
+        crPin={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:CR.z,m:[(a.o.sx+b.o.sx)/2,(a.o.sy+b.o.sy)/2]}}
+    if(crPin)crZoomAt(crPin.z*(Math.hypot(a.x-b.x,a.y-b.y)||1)/crPin.d,crPin.m[0],crPin.m[1])}
   P.forEach(function(q){q.o.x=q.x;q.o.y=q.y})},{passive:false});
 function crTEnd(e){crTSync(e);if(!Object.keys(crTS).length){crArea.classList.remove('drag');crGrid()}}
 crArea.addEventListener('touchend',crTEnd);crArea.addEventListener('touchcancel',crTEnd);
