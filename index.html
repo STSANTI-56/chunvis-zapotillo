@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
+<!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js">
 <script>try{var t=localStorage.getItem('chunvis-tema');if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}document.documentElement.classList.add('logged-out')</script>
 <!-- ===== CONFIGURACIÓN DE FIREBASE: reemplaza este bloque por el de tu proyecto (mira la guía) ===== -->
 <script>
@@ -953,7 +960,8 @@ function moreMenu(p){var sv=mySaves.has(p.id),own=!!me&&p.uid===me.uid;return (s
 function toggleMenu(mb){var m=mb.nextElementSibling,was=!m.hidden;bioMenuClose();m.hidden=was}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
-function render(){keepPos(feed,function(){
+// La vista de pantalla completa ya no se usa (las publicaciones se abren como «Mi fauna»), así que no se vuelve a dibujar en cada cambio
+function render(){if(fotoMode!=='full'){if(feed.firstChild)feed.innerHTML='';fillAuthors();return}keepPos(feed,function(){
   if(!posts.length){feed.innerHTML='<p class="empty">'+(me&&!feedReady?'Cargando publicaciones…':'Aún no hay fotos. Sube la primera.')+'</p>';return}
   feed.innerHTML=posts.slice().sort(function(a,b){return b.t-a.t}).map(postCard).join('')});lzScan(feed);fillAuthors()}
 // Pantalla completa: formato de la foto (lo que sobra queda en negro)
@@ -1235,7 +1243,7 @@ function bioCard(p){
     (p.desc?'<p class="bio-desc">'+esc(p.desc)+'</p>':'')+'</div></article>'}
 function renderBio(){
   var L2=bio.filter(function(p){return p.type===lm}).sort(function(x,y){return y.t-x.t});
-  keepPos(bioList2,function(){bioList2.innerHTML=lm==='foto'?'':(L2.length?L2.map(bioCard).join(''):'<p class="empty">'+(me&&!feedReady?'Cargando publicaciones…':'Aún no hay '+(lm==='fauna'?'fauna':'flora')+'. Publica la primera.')+'</p>')});
+  if(fotoMode!=='full'){if(bioList2.firstChild)bioList2.innerHTML=''}else keepPos(bioList2,function(){bioList2.innerHTML=lm==='foto'?'':(L2.length?L2.map(bioCard).join(''):'<p class="empty">'+(me&&!feedReady?'Cargando publicaciones…':'Aún no hay '+(lm==='fauna'?'fauna':'flora')+'. Publica la primera.')+'</p>')});
   lzScan(bioList2);fillAuthors();renderProfile();if(typeof fotoRender==='function')fotoRender()}
 function bioReset(){if(typeof posB!=='undefined')posB.reset();bioT='flora';bioG='';bioU=[];bioH='';bioP=[];bioImg='';bioTh='';bioFmtV=0;bioFile.value='';bioThumbs.innerHTML='';bioFmts.innerHTML='';bioMedia.classList.remove('has-images');bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');bioForm.hidden=true;if(auBio)auBio.clear();pmSet('foto');bioDraw()}
 var pubLastK='foto';
@@ -2261,11 +2269,11 @@ var login=document.getElementById('login'),lgForm=document.getElementById('lgFor
   lgName=document.getElementById('lgName'),lgUser=document.getElementById('lgUser'),lgMail=document.getElementById('lgMail'),lgPw=document.getElementById('lgPw'),lgMode='boot',lgBusyNow=false;
 var LG_T={boot:'Cargando…',net:'Sin conexión',cfg:'Falta configurar Firebase',in:'Iniciar sesión',up:'Crear cuenta',reset:'Recuperar contraseña',setup:'Completa tu perfil'},
   LG_H={boot:'',net:'No se pudo conectar con chunvis. Revisa tu internet.',cfg:'Abre el archivo de la app y pega los datos de tu proyecto donde dice CONFIGURACIÓN DE FIREBASE. La guía explica cómo.',
-    in:'Entra para ver y publicar fotos, fauna y flora de Zapotillo.',up:'Tu nombre y tu usuario se verán en tus publicaciones.',
+    in:'',up:'Tu nombre y tu usuario se verán en tus publicaciones.',
     reset:'Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.',setup:'Elige cómo te verán las demás personas en chunvis.'},
   LG_B={in:'Iniciar sesión',up:'Crear cuenta',reset:'Enviar enlace',setup:'Continuar'};
 function lgMsg(err,ok){var e=document.getElementById('lgErr'),o=document.getElementById('lgOk');e.textContent=err||'';e.hidden=!err;o.textContent=ok||'';o.hidden=!ok}
-function lgSet(m,err,ok){lgMode=m;document.getElementById('lgTitle').textContent=LG_T[m];document.getElementById('lgHelp').textContent=LG_H[m];
+function lgSet(m,err,ok){lgMode=m;document.getElementById('lgTitle').textContent=LG_T[m];var lgH=document.getElementById('lgHelp');lgH.textContent=LG_H[m];lgH.style.display=LG_H[m]?'':'none';
   Array.prototype.forEach.call(login.querySelectorAll('.lg-f'),function(el){el.hidden=(' '+el.getAttribute('data-m')+' ').indexOf(' '+m+' ')<0});
   lgGo.textContent=LG_B[m]||'';lgPw.setAttribute('autocomplete',m==='up'?'new-password':'current-password');lgBusyNow=false;lgGo.removeAttribute('aria-busy');
   lgMsg(err,ok);lgCheck();login.hidden=false;document.documentElement.classList.add('logged-out')}
