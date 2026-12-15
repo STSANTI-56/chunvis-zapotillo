@@ -1509,13 +1509,13 @@ function crClamp(){var h=crSide()/2;CR.z=Math.max(1,Math.min(CR_ZMAX,CR.z));h=cr
 function crLay(){if(!CR.w)return;CR.S=crFrame.clientWidth||1;crClamp();var s=CR.S/crSide();
   crImg.style.width=(CR.w*s)+'px';crImg.style.height=(CR.h*s)+'px';
   crImg.style.transform='translate3d('+(CR.S/2-CR.cx*s)+'px,'+(CR.S/2-CR.cy*s)+'px,0)'}
-function crGrid(){crArea.classList.add('act');clearTimeout(crGridT);crGridT=setTimeout(function(){if(!crPts.size&&!Object.keys(crTS).length)crArea.classList.remove('act')},700)}
+function crGrid(){crArea.classList.add('act');clearTimeout(crGridT);crGridT=setTimeout(function(){if(!crPts.size&&!crLive().length)crArea.classList.remove('act')},700)}
 function crOpen(i){var x=shImgs[i];if(!x)return;var tok=++CR.tok,src=x.src||x.img;CR.i=i;CR.w=0;crImg.removeAttribute('style');
   crOkB.disabled=false;crOkB.textContent='Listo';crEd.hidden=false;navLater();
   crImg.onload=function(){if(tok!==CR.tok)return;CR.w=crImg.naturalWidth;CR.h=crImg.naturalHeight;var e=x.ed;
     if(e&&x.src){CR.z=e.z;CR.cx=e.cx;CR.cy=e.cy}else{CR.z=1;CR.cx=CR.w/2;CR.cy=CR.h/2}crLay()};
   crImg.onerror=function(){if(tok===CR.tok){crClose();toast('No se pudo abrir la foto.')}};crImg.src=src}
-function crClose(){CR.tok++;CR.i=-1;CR.w=0;crPts.clear();crTS={};crMode=null;crPin=null;crArea.classList.remove('drag','act');crEd.hidden=true;crImg.removeAttribute('src');navLater()}
+function crClose(){CR.tok++;CR.i=-1;CR.w=0;crPts.clear();crTS={};crMode=null;crSnap=null;crPin=null;crArea.classList.remove('drag','act');crEd.hidden=true;crImg.removeAttribute('src');navLater()}
 // Zoom alrededor de un punto del cuadro (px,py en píxeles del cuadro)
 function crZoomAt(z,px,py){var s0=CR.S/crSide(),ix=CR.cx+(px-CR.S/2)/s0,iy=CR.cy+(py-CR.S/2)/s0;
   CR.z=Math.max(1,Math.min(CR_ZMAX,z));var s1=CR.S/crSide();CR.cx=ix-(px-CR.S/2)/s1;CR.cy=iy-(py-CR.S/2)/s1;crLay()}
@@ -1523,28 +1523,41 @@ function crLocal(e){var r=crFrame.getBoundingClientRect();return [e.clientX-r.le
 // Gestos en "Ajustar foto":
 //  · Un dedo: SOLO mueve la foto.
 //  · Dos dedos: SOLO hacen zoom (nunca mueven la foto). El zoom empieza cuando los dos dedos
-//    se separan o se juntan (se mueven en direcciones contrarias) y se hace hacia el punto
-//    donde empezó el pellizco.
-//  · Si en un toque hubo dos dedos, el dedo que queda no mueve la foto hasta que se levanten todos.
-// Se usa la lista real de dedos que da el celular en cada toque (e.touches), así no quedan dedos "olvidados".
-var crTS={},crMode=null,CR_PIN_MIN=10;
+//    se separan o se juntan, y se hace hacia el punto donde empezó el pellizco.
+//  · Al terminar el zoom, si queda un dedo en la pantalla, ese dedo vuelve a mover la foto
+//    cuando se desliza un poco (así no se mueve sin querer al levantar los dedos).
+//  · Algunos celulares dejan un dedo "pegado" después del zoom (como si siguiera en la pantalla).
+//    Un dedo que ya estaba antes de este toque y no se ha movido (hace rato, o desde que terminó el zoom)
+//    se ignora; si vuelve a moverse, se cuenta otra vez.
+var crTS={},crMode=null,crSnap=null,crAfterT=0,CR_PIN_MIN=10,CR_GHOST_MS=300,CR_AFTER=14;
 function crTLoc(t){var r=crFrame.getBoundingClientRect();return [t.clientX-r.left,t.clientY-r.top]}
-function crTList(e){var L=[];Array.prototype.forEach.call(e.touches,function(t){if(crArea.contains(t.target))L.push(t)});return L}
-function crTSync(e){var now={},L=crTList(e);L.forEach(function(t){var o=crTS[t.identifier],p=crTLoc(t);now[t.identifier]=o||{x:p[0],y:p[1],sx:p[0],sy:p[1]}});crTS=now;crPin=null;
-  for(var k in crTS){crTS[k].sx=crTS[k].x;crTS[k].sy=crTS[k].y}
-  if(!L.length)crMode=null;else if(L.length>=2)crMode='two';else if(!crMode)crMode='pan'}
+function crTAll(e){var L=[];Array.prototype.forEach.call(e.touches,function(t){if(crArea.contains(t.target))L.push(t)});return L}
+function crLive(){var L=[];for(var k in crTS)if(!crTS[k].g)L.push(crTS[k]);return L}
+function crRebase(){for(var k in crTS){crTS[k].sx=crTS[k].x;crTS[k].sy=crTS[k].y}crPin=null}
+function crModeSet(){var n=crLive().length,prev=crMode;
+  crMode=!n?null:n>=2?'two':(prev==='two'||prev==='after')?'after':'pan';if(crMode!==prev){crRebase();if(crMode==='after')crAfterT=Date.now()}}
 function crPan(dx,dy){var s=CR.S/crSide();CR.cx-=dx/s;CR.cy-=dy/s;crLay()}
-crArea.addEventListener('touchstart',function(e){if(e.cancelable)e.preventDefault();if(!CR.w)return;crTSync(e);crArea.classList.add('drag','act')},{passive:false});
-crArea.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault();if(!CR.w)return;var L=crTList(e),P=[];
-  L.forEach(function(t){var o=crTS[t.identifier],p=crTLoc(t);if(!o){o=crTS[t.identifier]={x:p[0],y:p[1],sx:p[0],sy:p[1]}}P.push({o:o,x:p[0],y:p[1]})});
-  if(crMode==='pan'&&P.length===1)crPan(P[0].x-P[0].o.x,P[0].y-P[0].o.y);
-  else if(crMode==='two'&&P.length===2){var a=P[0],b=P[1];
-    if(!crPin){var v1=[a.x-a.o.sx,a.y-a.o.sy],v2=[b.x-b.o.sx,b.y-b.o.sy];
+crArea.addEventListener('touchstart',function(e){if(e.cancelable)e.preventDefault();if(!CR.w)return;var now=Date.now(),nw={},fresh={};
+  Array.prototype.forEach.call(e.changedTouches,function(t){fresh[t.identifier]=1});
+  crTAll(e).forEach(function(t){var o=crTS[t.identifier],p=crTLoc(t);
+    if(o&&!fresh[t.identifier]){if(now-o.t>CR_GHOST_MS||(crMode==='after'&&o.t<=crAfterT))o.g=true;nw[t.identifier]=o}
+    else nw[t.identifier]={x:p[0],y:p[1],sx:p[0],sy:p[1],t:now,g:false}});
+  crTS=nw;crSnap={z:CR.z,cx:CR.cx,cy:CR.cy};crModeSet();crArea.classList.add('drag','act')},{passive:false});
+crArea.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault();if(!CR.w)return;var now=Date.now(),rev=false;
+  crTAll(e).forEach(function(t){var o=crTS[t.identifier],p=crTLoc(t);if(!o)o=crTS[t.identifier]={x:p[0],y:p[1],sx:p[0],sy:p[1],t:now,g:false};
+    var d=Math.hypot(p[0]-o.x,p[1]-o.y);if(d>.5)o.t=now;if(o.g&&d>3){o.g=false;rev=true;o.sx=o.x;o.sy=o.y}o.nx=p[0];o.ny=p[1]});
+  if(rev){var was=crMode;crModeSet();if(was==='pan'&&crMode==='two'&&crSnap){CR.z=crSnap.z;CR.cx=crSnap.cx;CR.cy=crSnap.cy;crLay()}}
+  var P=crLive().filter(function(o){return o.nx!=null});
+  if(crMode==='pan'&&P.length===1)crPan(P[0].nx-P[0].x,P[0].ny-P[0].y);
+  else if(crMode==='after'&&P.length===1){if(Math.hypot(P[0].nx-P[0].sx,P[0].ny-P[0].sy)>=CR_AFTER){crMode='pan';crSnap={z:CR.z,cx:CR.cx,cy:CR.cy}}}
+  else if(crMode==='two'&&P.length>=2){var a=P[0],b=P[1];
+    if(!crPin){var v1=[a.nx-a.sx,a.ny-a.sy],v2=[b.nx-b.sx,b.ny-b.sy];
       if(Math.hypot(v1[0],v1[1])>=CR_PIN_MIN&&Math.hypot(v2[0],v2[1])>=CR_PIN_MIN&&v1[0]*v2[0]+v1[1]*v2[1]<0)
-        crPin={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:CR.z,m:[(a.o.sx+b.o.sx)/2,(a.o.sy+b.o.sy)/2]}}
-    if(crPin)crZoomAt(crPin.z*(Math.hypot(a.x-b.x,a.y-b.y)||1)/crPin.d,crPin.m[0],crPin.m[1])}
-  P.forEach(function(q){q.o.x=q.x;q.o.y=q.y})},{passive:false});
-function crTEnd(e){crTSync(e);if(!Object.keys(crTS).length){crArea.classList.remove('drag');crGrid()}}
+        crPin={d:Math.hypot(a.nx-b.nx,a.ny-b.ny)||1,z:CR.z,m:[(a.sx+b.sx)/2,(a.sy+b.sy)/2]}}
+    if(crPin)crZoomAt(crPin.z*(Math.hypot(a.nx-b.nx,a.ny-b.ny)||1)/crPin.d,crPin.m[0],crPin.m[1])}
+  for(var k in crTS){var o=crTS[k];if(o.nx!=null){o.x=o.nx;o.y=o.ny;o.nx=o.ny=null}}},{passive:false});
+function crTEnd(e){var nw={};crTAll(e).forEach(function(t){var o=crTS[t.identifier],p=crTLoc(t);nw[t.identifier]=o||{x:p[0],y:p[1],sx:p[0],sy:p[1],t:Date.now(),g:false}});
+  crTS=nw;crModeSet();if(!crLive().length){crArea.classList.remove('drag');crGrid()}}
 crArea.addEventListener('touchend',crTEnd);crArea.addEventListener('touchcancel',crTEnd);
 // Mouse (computadora): arrastrar mueve la foto; el pellizco del touchpad hace zoom
 crArea.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'||!CR.w||e.button)return;crPts.clear();crPts.set(e.pointerId,crLocal(e));try{crArea.setPointerCapture(e.pointerId)}catch(x){}crArea.classList.add('drag','act')});
