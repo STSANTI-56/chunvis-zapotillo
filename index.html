@@ -678,11 +678,9 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
       <div class="lg-f" data-m="up setup"><div class="pw-box"><input type="text" id="lgName" maxlength="30" autocomplete="name" autocapitalize="words" placeholder="Tu nombre" aria-label="Tu nombre"></div></div>
       <div class="lg-f" data-m="up setup"><div class="pw-box"><input type="text" id="lgUser" maxlength="24" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Nombre de usuario" aria-label="Nombre de usuario"></div><p class="lg-hint" id="lgUserHint"></p></div>
       <div class="lg-f" data-m="in up reset"><div class="pw-box"><input type="email" id="lgMail" maxlength="80" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Correo electrónico" aria-label="Correo electrónico"></div></div>
-      <div class="lg-f" data-m="in up"><div class="pw-box"><input type="password" id="lgPw" maxlength="20" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña"><button type="button" class="pw-eye" id="lgEye" aria-label="Mostrar contraseña"></button></div></div>
+      <div class="lg-f" data-m="in up"><div class="pw-box"><input type="password" id="lgPw" maxlength="64" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña"><button type="button" class="pw-eye" id="lgEye" aria-label="Mostrar contraseña"></button></div></div>
       <ul class="pw-list lg-f" data-m="up" id="lgPwList">
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>8 caracteres (20 máx.)</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>1 letra, 1 número, 1 carácter especial (# ? ! @)</span></li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Contraseña segura<small class="pw-why" id="lgPwWhy" hidden></small></span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Al menos 8 caracteres<small class="pw-why" id="lgPwWhy" hidden></small></span></li>
       </ul>
       <p class="lg-err" id="lgErr" role="alert" hidden></p>
       <p class="lg-ok" id="lgOk" role="status" hidden></p>
@@ -775,11 +773,9 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
     <div class="cf-top"><button type="button" class="cf-back" data-back aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
     <h1 class="pw-h" id="pwTitle">Cambiar contraseña</h1>
     <div class="pw-box pw-cur"><input type="password" id="pwCur" maxlength="64" autocomplete="current-password" placeholder="Contraseña actual" aria-label="Contraseña actual"></div>
-    <div class="pw-box"><input type="password" id="pwIn" maxlength="20" autocomplete="new-password" placeholder="Contraseña nueva" aria-label="Contraseña nueva"><button type="button" class="pw-eye" id="pwEye" aria-label="Mostrar contraseña"></button></div>
+    <div class="pw-box"><input type="password" id="pwIn" maxlength="64" autocomplete="new-password" placeholder="Contraseña nueva" aria-label="Contraseña nueva"><button type="button" class="pw-eye" id="pwEye" aria-label="Mostrar contraseña"></button></div>
     <ul class="pw-list" id="pwList">
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>8 caracteres (20 máx.)</span></li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>1 letra, 1 número, 1 carácter especial (# ? ! @)</span></li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Contraseña segura<small class="pw-why" id="pwWhy" hidden></small></span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Al menos 8 caracteres<small class="pw-why" id="pwWhy" hidden></small></span></li>
     </ul>
     <p class="lg-err" id="pwErr" role="alert" hidden></p>
     <button type="button" class="pw-go" id="pwGo" disabled>Cambiar contraseña</button>
@@ -2192,15 +2188,10 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',thRende
 var pwIn=document.getElementById('pwIn'),pwCur=document.getElementById('pwCur'),pwGo=document.getElementById('pwGo'),pwEye=document.getElementById('pwEye'),
   EYE_C='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10c2.5 3 5.6 4.5 9 4.5s6.5-1.5 9-4.5M6.5 12.8 5 15M12 14.5V17M17.5 12.8 19 15"/></svg>',
   EYE_O='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-function pwChecks(v,nm,us){var L='A-Za-zÁÉÍÓÚÜÑáéíóúüñ',a=v.length>=8&&v.length<=20,
-  b=new RegExp('['+L+']').test(v)&&/\d/.test(v)&&new RegExp('[^'+L+'0-9\\s]').test(v),
-  low=v.toLowerCase(),why='',m;
-  if(/(.)\1\1/.test(v))why='Tiene la misma letra o número 3 veces seguidas.';
-  else if((m=low.match(/0123|1234|2345|3456|4567|5678|6789|9876|abcd|qwer|asdf|password|contrase|chunvis/)))why='Tiene “'+m[0]+'”, que es muy fácil de adivinar.';
-  else (us!=null?us:profile.user||'').toLowerCase().split(/[._]/).concat((nm!=null?nm:profile.name||'').toLowerCase().split(/\s+/)).sort(function(x,y){return y.length-x.length}).some(function(p){if(p&&p.length>2&&low.indexOf(p)>=0){why='Tiene tu nombre o tu usuario (“'+p+'”). Cámbialo por otra palabra.';return true}});
-  return [a,b,a&&b&&!why,why]}
+// Contraseña: solo se pide que tenga al menos 8 caracteres (hasta 64). Cualquier combinación sirve.
+function pwChecks(v){var a=v.length>=8&&v.length<=64;return [a,a,'']}
 function pwMark(list,whyEl,r){Array.prototype.forEach.call(list.querySelectorAll('li'),function(li,i){li.classList.toggle('ok',r[i])});
-  whyEl.textContent=r[0]&&r[1]&&r[3]?r[3]:'';whyEl.hidden=!whyEl.textContent;return r[0]&&r[1]&&r[2]}
+  whyEl.textContent=r[0]&&r[2]?r[2]:'';whyEl.hidden=!whyEl.textContent;return r[0]&&r[1]}
 function pwUpd(){var ok=pwMark(document.getElementById('pwList'),document.getElementById('pwWhy'),pwChecks(pwIn.value));
   document.getElementById('pwErr').hidden=true;pwGo.disabled=!(ok&&pwCur.value)}
 function pwEyeSet(show){pwIn.type=show?'text':'password';pwEye.innerHTML=show?EYE_O:EYE_C;pwEye.setAttribute('aria-label',show?'Ocultar contraseña':'Mostrar contraseña')}
@@ -2269,7 +2260,7 @@ var login=document.getElementById('login'),lgForm=document.getElementById('lgFor
   lgName=document.getElementById('lgName'),lgUser=document.getElementById('lgUser'),lgMail=document.getElementById('lgMail'),lgPw=document.getElementById('lgPw'),lgMode='boot',lgBusyNow=false;
 var LG_T={boot:'Cargando…',net:'Sin conexión',cfg:'Falta configurar Firebase',in:'Iniciar sesión',up:'Crear cuenta',reset:'Recuperar contraseña',setup:'Completa tu perfil'},
   LG_H={boot:'',net:'No se pudo conectar con chunvis. Revisa tu internet.',cfg:'Abre el archivo de la app y pega los datos de tu proyecto donde dice CONFIGURACIÓN DE FIREBASE. La guía explica cómo.',
-    in:'',up:'Tu nombre y tu usuario se verán en tus publicaciones.',
+    in:'',up:'',
     reset:'Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.',setup:'Elige cómo te verán las demás personas en chunvis.'},
   LG_B={in:'Iniciar sesión',up:'Crear cuenta',reset:'Enviar enlace',setup:'Continuar'};
 function lgMsg(err,ok){var e=document.getElementById('lgErr'),o=document.getElementById('lgOk');e.textContent=err||'';e.hidden=!err;o.textContent=ok||'';o.hidden=!ok}
