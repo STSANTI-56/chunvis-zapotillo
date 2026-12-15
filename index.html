@@ -532,6 +532,10 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
 
 /* Botón para eliminar el chat, a la derecha del nombre */
 .ch-nm{flex:1;min-width:0}.ch-del{margin-left:auto;flex:none}.ch-del .ic{width:22px;height:22px}
+
+/* Modo invitado: sin botón Publicar ni botones de tu cuenta */
+main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest] #pfMenuBtn,main[data-guest] #pfEditBtn,main[data-guest] #pfSaves{display:none!important}
+.lg-guest{margin-top:26px;color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -689,6 +693,7 @@ img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
     <button type="button" class="lg-link lg-f" data-m="in" data-gm="reset">¿Olvidaste tu contraseña?</button>
     <button type="button" class="lg-link lg-f" data-m="in" data-gm="up">Crear una cuenta nueva</button>
     <button type="button" class="lg-link lg-f" data-m="up reset" data-gm="in">Ya tengo cuenta: iniciar sesión</button>
+    <button type="button" class="lg-link lg-f lg-guest" data-m="in up" id="lgGuest">Ver la app sin cuenta</button>
     <button type="button" class="lg-link lg-f" data-m="setup" id="lgOut">Salir</button>
     <button type="button" class="lg-link lg-f" data-m="net" id="lgRetry">Reintentar</button>
   </div>
@@ -1146,7 +1151,8 @@ function plRow(u){var mine=me&&u.uid===me.uid;
     '</b><small>@'+esc(u.user)+' · '+esc(plName(sel))+(u.barrio?' · '+esc(u.barrio):'')+'</small></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'}
 function plRender(){var el=document.getElementById('plPP'),n=plName(sel);if(!el||!n)return;var L=plUsers[sel];
   var h='<p class="pl-h">Personas de '+esc(n)+'</p>'+(me?'<button type="button" class="pl-ed" data-plreg>'+IC_PIN+(profile.region?'Editar mi ubicación':'Agregar mi ubicación')+'</button>':'');
-  if(L===undefined)h+='<p class="pl-e">Cargando…</p>';
+  if(!me)h+='<p class="pl-e">Inicia sesión para ver a las personas de '+esc(n)+'.</p>';
+  else if(L===undefined)h+='<p class="pl-e">Cargando…</p>';
   else{L=L.slice().sort(function(a,b){return (a.name||a.user).localeCompare(b.name||b.user,'es')});
     h+=L.length?L.map(plRow).join(''):'<p class="pl-e">Todavía nadie eligió '+esc(n)+' como su parroquia.</p>'}
   el.innerHTML=h}
@@ -1373,7 +1379,7 @@ function normProd(d){var x=d.data({serverTimestamps:'estimate'})||{};
 function prodInfo(id){var p=shopMap.get(id);if(p)return p;if(prodGone[id])return null;
   if(!prodP[id]&&F)prodP[id]=F.getDoc(F.doc(db,'products',id)).then(function(s){if(s.exists()){shopMap.set(id,normProd(s))}else prodGone[id]=true;if(curView()==='chat')chRender();if(curView()==='msgs')msRender()}).catch(function(){delete prodP[id]});
   return null}
-function shopSub(cat){if(!F||!me)return;if(shopUnsub&&shopSubCat===cat)return;if(shopUnsub){shopUnsub();shopUnsub=null}shopSubCat=cat;
+function shopSub(cat){if(!F||(!me&&!guest))return;if(shopUnsub&&shopSubCat===cat)return;if(shopUnsub){shopUnsub();shopUnsub=null}shopSubCat=cat;
   if(!shopReg){shopReg=true;subs.push(function(){if(shopUnsub)shopUnsub();shopUnsub=null;shopSubCat=null;shopCache={};shopMap=new Map();shopReg=false})}
   shopUnsub=F.onSnapshot(F.query(F.collection(db,'products'),cat==='Otros'?F.where('cat','in',['Otros','Animales']):F.where('cat','==',cat)),function(s){
     shopCache[cat]=s.docs.map(normProd).sort(function(a,b){return b.t-a.t});shopCache[cat].forEach(function(p){shopMap.set(p.id,p)});
@@ -1972,7 +1978,7 @@ document.getElementById('adBody').addEventListener('click',function(e){var t=e.t
 var navN=(history.state&&history.state.cv)||0,navBusy=false,navBT=0;
 function navLater(){setTimeout(navSync,0)}
 // Lo que está abierto, de abajo hacia arriba
-function navWant(){if(!me||!login.hidden)return [];
+function navWant(){if(guest&&!login.hidden)return ['glogin'];if((!me&&!guest)||!login.hidden)return [];
   function lev(v,d,own,k){if(d>8||!v)return [];if(v==='list')return lm!=='tienda'&&fotoMode==='full'?['full']:[];
     if(v==='profile')return pfU&&!own?lev(uvPrev,d+1,true,k).concat('user'):['tab'];
     if(v==='pfposts')return (ppSrc?(ppSrc.pub?lev('list',d+1,false,k):lev('profile',d+1,false,k)):['tab']).concat('posts');
@@ -1995,6 +2001,7 @@ function navWant(){if(!me||!login.hidden)return [];
   return L}
 // Cierra solo lo de más arriba
 function appBack(){var L=navWant(),t=L[L.length-1];if(!t)return;
+  if(t==='glogin')return guestStart();
   if(t==='ban'){banHide();return}
   if(t==='ask')return asClose();
   if(t==='aduser'){adUid=null;adRender();return}
@@ -2029,8 +2036,8 @@ navLater();
 var ppSrc=null,pfU=null,uvTab='mine',uvF='foto',uvPosts=null,uvSaved=null,uvSaves=null,uvMap=new Map(),uvCover='',uvPrev='list',uvY=0,uvReq=0;
 var IC_PEOPLE='<svg class="ic pp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 13.9c2.9.2 5 2.2 5 5.6"/></svg>';
 function uvUp(req){if(req===uvReq&&pfU)renderProfile()}
-function openUser(uid){if(!uid||!F||!me)return;bioMenuClose();
-  if(uid===me.uid){pfU=null;ppSrc=null;renderProfile();setView('profile');window.scrollTo(0,0);return}
+function openUser(uid){if(!uid||!F||!db||(!me&&!guest))return;bioMenuClose();
+  if(me&&uid===me.uid){pfU=null;ppSrc=null;renderProfile();setView('profile');window.scrollTo(0,0);return}
   var cur=document.querySelector('main').getAttribute('data-view');
   if(!(cur==='profile'&&pfU)&&!(cur==='pfposts'&&ppSrc&&!ppSrc.pub)){uvPrev=cur==='pfposts'&&ppSrc&&ppSrc.pub?'list':cur;uvY=window.scrollY}
   ppSrc=null;
@@ -2071,7 +2078,7 @@ function renderOther(){pfTabsFix(true);var u=userCache[pfU]||{},sv=uvTab==='save
   pfChipShow();var G=tt?(uvProds||[]).filter(function(x){return x.cat===uvCat}):L.filter(function(x){return pfMatch(x,uvF)});
   pfGrid.classList.add('pf-lst');
   pfGrid.innerHTML=cw?'<p class="empty">Cargando…</p>':G.length?G.map(function(p){return pfRow(p,sv)}).join(''):
-    '<p class="empty">'+(tt?'Aún no ha publicado productos en '+esc(uvCat)+'.':(sv?'Aún no ha guardado ':'Aún no ha publicado ')+pfWord(uvF)+'.')+'</p>';
+    '<p class="empty">'+(tt?'Aún no ha publicado productos en '+esc(uvCat)+'.':sv&&!me?'Inicia sesión para ver lo que guardó.':(sv?'Aún no ha guardado ':'Aún no ha publicado ')+pfWord(uvF)+'.')+'</p>';
   fillAuthors();
   if(!ppHold&&document.querySelector('main').getAttribute('data-view')==='pfposts')ppRender()}
 document.addEventListener('click',function(e){var w=e.target.closest('.who[data-uid]');if(w){e.preventDefault();e.stopPropagation();openUser(w.getAttribute('data-uid'))}},true);
@@ -2304,13 +2311,36 @@ function onUser(u){if(typeof navLater==='function')navLater();subs.forEach(funct
   iBanned=false;banHide();banned=new Map();adUsers=null;adCnt={};adStk=null;adUid=null;adUP=null;adUS=null;adQ='';document.getElementById('adQ').value='';adShowRow(false);
   mySk=[];skCache={};skP={};skNodes={};for(var su in skUrl)URL.revokeObjectURL(skUrl[su]);skUrl={};skUP={};skSheet.hidden=true;if(!skEd.hidden)skEdClose();
   profile={name:'',user:'',bio:'',avatar:'',cover:'',phone:'',birth:'',region:''};tpApply();
-  if(!u){closeOverlays();lgPw.value='';lgSet('in');render();renderBio();return}
+  guest=false;guestUI(false);
+  if(!u){closeOverlays();lgPw.value='';var gs=false;try{gs=localStorage.getItem('chunvis-invitado')==='1'}catch(x){}
+    if(gs)guestStart();else{lgSet('in');render();renderBio()}return}
+  try{localStorage.removeItem('chunvis-invitado')}catch(x){}
   if(lgMode!=='up'||!signingUp)lgSet('boot');
   subs.push(F.onSnapshot(F.doc(db,'users',u.uid),function(s){
     if(!s.exists()){if(signingUp)return;lgName.value=lgName.value||'';lgSet('setup');return}
     var d=s.data();profile.tipo=d.tipo||'visualizador';tpApply();profile.name=d.name||'';profile.user=d.user||'';profile.bio=d.bio||'';profile.avatar=d.avatar||'';profile.parish=d.parish||'';profile.pbar=d.barrio||'';
     userCache[u.uid]={name:profile.name,user:profile.user,avatar:profile.avatar,tipo:profile.tipo};
     if(!appIn)enterApp();else{renderProfile();fillAuthorsMe()}},function(e){fsErr(e);lgSet('net')}))}
+/* ===== Modo invitado: ver la app sin cuenta =====
+   Se ven Publicaciones, Fauna, Flora, Productos, Lugares y los perfiles. Para guardar, escribir o publicar hay que entrar. */
+var guest=false;
+function guestUI(on){var m=document.querySelector('main'),t=document.querySelector('#tabs [data-v="profile"]'),g=document.getElementById('lgGuest');
+  if(on)m.setAttribute('data-guest','1');else m.removeAttribute('data-guest');
+  if(t){t.querySelector('.tl').textContent=on?'Entrar':'Perfil';t.setAttribute('aria-label',on?'Entrar o crear cuenta':'Perfil');t.title=on?'Entrar o crear cuenta':'Perfil'}
+  if(g)g.textContent=on?'Seguir viendo sin cuenta':'Ver la app sin cuenta'}
+function guestStart(){if(!F||!db)return;try{localStorage.setItem('chunvis-invitado','1')}catch(x){}
+  closeOverlays();login.hidden=true;document.documentElement.classList.remove('logged-out');lgMsg('');
+  if(guest)return;guest=true;appIn=true;guestUI(true);var q=F.query,c=F.collection;
+  subs.push(F.onSnapshot(q(c(db,'posts'),F.orderBy('createdAt','desc'),F.limit(FEED_MAX)),function(s){feedMap=new Map();s.docs.forEach(function(d){feedMap.set(d.id,norm(d))});
+    feedReady=true;syncLists();render();renderBio()},function(e){feedReady=true;render();renderBio();fsErr(e)}));
+  lmSet('foto');setView('list');navH();render();renderBio()}
+function guestLogin(){closeOverlays();lgPw.value='';lgSet('in')}
+function guestAsk(){askSheet('Para guardar, enviar mensajes o publicar necesitas una cuenta.','Iniciar sesión o crear cuenta',guestLogin);asGo.classList.remove('dg')}
+document.getElementById('lgGuest').addEventListener('click',guestStart);
+// Lo que necesita cuenta: se intercepta antes de que llegue a su botón
+document.addEventListener('click',function(e){if(!guest)return;var t=e.target;if(!t.closest)return;
+  if(t.closest('#tabs [data-v="profile"]')){e.preventDefault();e.stopPropagation();guestLogin();return}
+  if(t.closest('[data-act="fav"],[data-act="msg"],[data-prsave],[data-prchat],[data-prmsg],[data-fpub],[data-shpub],#pfMsgBtn,#pfMenuBtn,#pfEditBtn,#tabs [data-v="pub"],[data-plreg]')){e.preventDefault();e.stopPropagation();guestAsk()}},true);
 function enterApp(){appIn=true;signingUp=null;var uid=me.uid,q=F.query,c=F.collection;
   F.getDoc(F.doc(db,'users',uid,'private','info')).then(function(s){var d=s.exists()?s.data():{};profile.phone=d.phone||'';profile.birth=d.birth||'';profile.region=d.region||'';profile.barrio=d.barrio||'';profile.regNo=('region' in d)&&!d.region;cfgRender();
     if(d.region&&(profile.parish!==d.region||profile.pbar!==(d.barrio||'')))F.setDoc(F.doc(db,'users',uid),{parish:d.region,barrio:d.barrio||''},{merge:true}).then(function(){profile.parish=d.region;profile.pbar=d.barrio||''}).catch(function(){})}).catch(function(){});
