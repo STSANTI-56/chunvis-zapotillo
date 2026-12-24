@@ -556,7 +556,7 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMsgBtn,main[data-guest
   <section class="composer on phs" id="composer">
     <div class="pub-kind" role="radiogroup" aria-label="Tipo de publicación"><button type="button" role="radio" data-pk="foto">Panorama</button><button type="button" role="radio" data-pk="fauna">Fauna</button><button type="button" role="radio" data-pk="flora">Flora</button></div>
     <div class="media-row"><div class="thumbs" id="thumbs"></div>
-    <label class="drop" id="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir fotos<small>Hasta 4 · JPG, PNG o WebP</small><input type="file" id="file" accept="image/*" multiple></label></div>
+    <label class="drop" id="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir fotos<small>Hasta 12 · JPG, PNG o WebP</small><input type="file" id="file" accept="image/*" multiple></label></div>
     <input type="hidden" id="place" value="">
     <div class="loc-opts" id="locBox">
       <div class="ff" data-k="parish"><label class="req" id="parishLbl">Parroquia - obligatorio *</label><button type="button" class="ddbtn blank" id="parishBtn" aria-haspopup="listbox" aria-labelledby="parishLbl"></button><svg class="chev" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11 14l5 5 5-5" style="fill:currentColor"/></svg><div class="dlist" role="listbox" id="parishList" data-title="Parroquia" aria-label="Parroquia" hidden></div></div>
@@ -841,7 +841,7 @@ function cfgOk(){try{return typeof firebaseConfig==='object'&&!!firebaseConfig&&
 function tms(v){return v&&v.toMillis?v.toMillis():(typeof v==='number'?v:Date.now())}
 function getPost(id){return feedMap.get(id)||mineMap.get(id)||extraMap.get(id)||uvMap.get(id)||null}
 // Convierte un documento de Firestore en el objeto que usa la app
-function norm(d){var x=d.data({serverTimestamps:'estimate'})||{},p={id:d.id,uid:x.uid||'',th:x.th||'',fmt:+x.fmt||0,n:Math.min(4,Math.max(1,Math.floor(+x.n)||1)),t:tms(x.createdAt),aN:+x.aN||0,audioDur:+x.aDur||0,aType:x.aType||''};
+function norm(d){var x=d.data({serverTimestamps:'estimate'})||{},p={id:d.id,uid:x.uid||'',th:x.th||'',fmt:+x.fmt||0,n:Math.min(12,Math.max(1,Math.floor(+x.n)||1)),t:tms(x.createdAt),aN:+x.aN||0,audioDur:+x.aDur||0,aType:x.aType||''};
   p.audio=p.aN>0;p.img=mediaDone[p.id]||'';
   if(x.kind==='foto'){p.caption=x.caption||'';p.place=x.place||''}
   else{p.bio=true;p.type=x.kind==='fauna'?'fauna':'flora';p.name=x.name||'';p.sci=x.sci||'';p.tags=x.tags||[];p.hab=x.hab||'';p.pel=x.pel||[]}
@@ -920,7 +920,7 @@ async function savePost(m,imgs,au){var ref=F.doc(F.collection(db,'posts')),id=re
   if(au){var u8=new Uint8Array(await au.blob.arrayBuffer());for(var o=0;o<u8.length;o+=AU_PART)parts.push(u8.slice(o,o+AU_PART))}
   try{
   await F.setDoc(F.doc(db,'media',id),{uid:me.uid,img:img});
-  for(var k=1;k<imgs.length;k++){var mid=id+'_'+(k+1);await F.setDoc(F.doc(db,'media',mid),{uid:me.uid,img:imgs[k]});up.push(mid);mediaDone[mid]=imgs[k]}
+  for(var k=1;k<imgs.length;k++){if(imgs.length>4)toast('Subiendo foto '+(k+1)+' de '+imgs.length+'…');var mid=id+'_'+(k+1);await F.setDoc(F.doc(db,'media',mid),{uid:me.uid,img:imgs[k]});up.push(mid);mediaDone[mid]=imgs[k]}
   if(imgs.length>1)m.n=imgs.length;
   for(var i=0;i<parts.length;i++){if(parts.length>1)toast('Subiendo audio '+(i+1)+' de '+parts.length+'…');await F.setDoc(F.doc(db,'media',id,'audio',String(i)),{b:F.Bytes.fromUint8Array(parts[i])})}
   m.uid=me.uid;m.aN=parts.length;if(au){m.aDur=Math.round(au.dur||0);m.aType=au.type||'audio/mpeg'}m.createdAt=F.serverTimestamp();
@@ -986,9 +986,10 @@ function phGal(p,cl,alt){var n=p.n||1,h='<img class="'+cl+imgAttr(p)+' decoding=
   for(var k=2;k<=n;k++){var mid=p.id+'_'+k,src=mediaDone[mid];h+='<img class="'+cl+(src?'':' lz')+'" src="'+(src||PH_NONE)+'" decoding="async" alt="'+esc(alt)+' ('+k+' de '+n+')"'+slideAttrs(p)+' data-id="'+esc(mid)+'">'}
   return '<div class="mg-gal"><div class="mg-trk" data-gal="'+esc(p.id)+'">'+h+'</div><span class="pr-cnt">1/'+n+'</span></div>'}
 function galCnt(t){var c=t.parentNode.querySelector('.pr-cnt'),n=t.children.length;if(c&&t.clientWidth)c.textContent=(Math.min(n-1,Math.max(0,Math.round(t.scrollLeft/t.clientWidth)))+1)+'/'+n}
-document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('mg-trk'))galCnt(t)},true);
-// Al tocar la foto se van cargando las demás de esa publicación
-document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.mg-trk');if(t)Array.prototype.forEach.call(t.querySelectorAll('img.lz:not(.ok)'),lzLoad)});
+document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('mg-trk')){galCnt(t);galNear(t)}},true);
+// Se descargan solo la foto que se ve y la siguiente, para no gastar datos de más
+function galNear(t){var i=t.clientWidth?Math.round(t.scrollLeft/t.clientWidth):0;[i,i+1].forEach(function(k){var x=t.children[k];if(x&&x.matches('img.lz:not(.ok)'))lzLoad(x)})}
+document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.mg-trk');if(t)galNear(t)});
 function postCard(p){
     return '<article class="post'+(p.audio?' has-au':'')+'"><div class="bio-ph">'+phGal(p,'ph',p.caption||'Foto publicada')+sideCol(p)+'</div>'+
     '<div class="meta">'+auBtn(p)+(p.caption?'<p>'+esc(p.caption)+'</p>':'')+
@@ -1004,26 +1005,27 @@ function cropPhoto(src,f,px,py){return new Promise(function(res){if(!f){res(null
     var z=Math.min(cw,ch),n=Math.min(240,z),t=document.createElement('canvas');t.width=t.height=n;t.getContext('2d').drawImage(c,(cw-z)/2,(ch-z)/2,z,z,0,0,n,n);
     res([big,enc(t,.72)])};im.onerror=function(){res(null)};im.src=src})}
 function bestFmt(src,only){return new Promise(function(res){var im=new Image();im.onload=function(){var r=im.naturalWidth/im.naturalHeight,o=r>1?'h':'v',L=only||FM[o],b=L[0];L.forEach(function(f){if(Math.abs(Math.log(r/f[0]))<Math.abs(Math.log(r/b[0])))b=f});res([o,b[0]])};im.onerror=function(){res(only?['h',only[0][0]]:['v',3/4])};im.src=src})}
-/* ===== Fotos de la publicación: hasta 4, igual que en Productos =====
+/* ===== Fotos de la publicación: Panorama hasta 12, Fauna y Flora hasta 4 =====
    Cada foto: img/th (como se ve ahora), src/th0 (sin recortar), f (archivo), ed (ajuste) y fm (tamaño del recorte). */
-var PH_MAX=4,phL=[],phTok=0,phBusy=0,phRepI=-1,phRep=document.getElementById('phRep');
+function phMax(m){return (m||document.querySelector('main').getAttribute('data-pm'))==='foto'?12:4}
+var phL=[],phTok=0,phBusy=0,phRepI=-1,phRep=document.getElementById('phRep');
 function phFmt(){return document.querySelector('main').getAttribute('data-pm')==='foto'?(fmtV||4/3):4/3}
 function phNew(f){return shrink(f).then(function(r){return {img:r[0],th:r[1],src:r[0],th0:r[1],f:f}})}
 function phDraw(){pending=phL;bioImg=phL.length?'1':'';
-  [[thumbs,mediaRow,'file'],[bioThumbs,bioMedia,'bioFile']].forEach(function(b){
+  [[thumbs,mediaRow,'file',phMax('foto')],[bioThumbs,bioMedia,'bioFile',phMax('fauna')]].forEach(function(b){
     b[0].innerHTML=phL.map(function(x,i){return '<span class="sh-ph"><label for="phRep" class="th-chg" data-phi="'+i+'" title="Cambiar foto"><img src="'+x.th+'" alt="Foto '+(i+1)+' (tócala para cambiarla)"></label>'+(i?'':'<small>Portada</small>')+
       '<button type="button" class="sh-ed" data-phe="'+i+'" aria-label="Ajustar foto '+(i+1)+'">'+SH_ED+'</button><button type="button" class="sh-x" data-phx="'+i+'" aria-label="Quitar foto '+(i+1)+'">'+SH_X+'</button></span>'}).join('')+
-      (phL.length&&phL.length<PH_MAX?'<label for="'+b[2]+'" class="sh-add" title="Agregar foto">'+SH_PLUS+'<span>'+phL.length+'/'+PH_MAX+'</span></label>':'');
+      (phL.length&&phL.length<b[3]?'<label for="'+b[2]+'" class="sh-add" title="Agregar foto">'+SH_PLUS+'<span>'+phL.length+'/'+b[3]+'</span></label>':'');
     b[1].classList.toggle('has-images',phL.length>0)});
   lockComposer();bioLock()}
 // El tamaño de Panorama lo decide la portada, hasta que se elija otro en el lápiz
 async function phAuto(){if(!phL.length){fmtV=0;fmtU=false;return}if(fmtU)return;var a=phL[0],b=await bestFmt(a.src);if(phL[0]===a&&!fmtU){fmtO=b[0];fmtV=b[1]}}
 function phUncut(x){x.img=x.src;x.th=x.th0;delete x.ed;delete x.fm}
 async function phAdd(list){var arr=Array.prototype.slice.call(list).filter(function(f){return f.type.indexOf('image/')===0}),tok=phTok;
-  if(!arr.length){toast('Elige un archivo de imagen.');return}var room=PH_MAX-phL.length;
-  if(arr.length>room){toast('Máximo '+PH_MAX+' fotos por publicación.');arr=arr.slice(0,Math.max(0,room))}
+  if(!arr.length){toast('Elige un archivo de imagen.');return}var max=phMax(),room=max-phL.length;
+  if(arr.length>room){toast('Máximo '+max+' fotos en '+({foto:'Panorama',fauna:'Fauna',flora:'Flora'}[document.querySelector('main').getAttribute('data-pm')]||'esta publicación')+'.');arr=arr.slice(0,Math.max(0,room))}
   phBusy++;try{for(var i=0;i<arr.length;i++){var x=null;try{x=await phNew(arr[i])}catch(e){}
-    if(tok!==phTok)return;if(!x){toast('No se pudo leer una foto.');continue}if(phL.length<PH_MAX){phL.push(x);phDraw()}}
+    if(tok!==phTok)return;if(!x){toast('No se pudo leer una foto.');continue}if(phL.length<max){phL.push(x);phDraw()}}
     await phAuto()}finally{phBusy--}}
 function phClear(){phTok++;phL=[];fmtV=0;fmtU=false;file.value='';bioFile.value='';phDraw()}
 // Fotos listas para publicar: las que no se ajustaron se recortan al centro
@@ -1406,7 +1408,8 @@ bioFile.addEventListener('change',function(){phAdd(bioFile.files);bioFile.value=
 ['dragleave','drop'].forEach(function(e){bioDrop.addEventListener(e,function(ev){ev.preventDefault();bioDrop.classList.remove('over')})});
 bioDrop.addEventListener('drop',function(ev){phAdd(ev.dataTransfer.files)});
 function bioClear(){phClear();bioG='';bioU=[];bioH='';bioP=[];bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');if(auBio)auBio.clear();closeDD();bioDraw()}
-function pubKind(m){var cur=document.querySelector('main').getAttribute('data-pm');if(m===cur)return;closeDD();locClose();
+function pubKind(m){var cur=document.querySelector('main').getAttribute('data-pm');if(m===cur)return;
+  if(phL.length>phMax(m)){toast('En Fauna y Flora van hasta '+phMax(m)+' fotos. Quita '+(phL.length-phMax(m))+' para cambiar.');return}closeDD();locClose();
   var nm=bioName.value,sc=bioSci.value;
   if(m==='foto'){bioForm.hidden=true;pmSet('foto')}
   else{bioOpen(m);if(cur!=='foto'){bioName.value=nm;bioSci.value=sc;bioNameLbl.classList.toggle('req',!nm.trim());bioSciLbl.classList.toggle('req',!sc.trim())}bioPubState()}
@@ -1416,6 +1419,7 @@ document.getElementById('bioCancel').addEventListener('click',function(){var k=b
 document.getElementById('bioSave').addEventListener('click',function(){if(tpStop('foto'))return;
   var name=bioName.value.trim();
   if(!bioImg){toast('Primero elige una foto.');bioFile.click();return}
+  if(phL.length>phMax(bioT)){toast('En Fauna y Flora van hasta '+phMax(bioT)+' fotos. Quita '+(phL.length-phMax(bioT))+'.');return}
   if(phBusy){toast('Espera un momento, se están preparando las fotos.');return}
   if(!name){toast('Escribe el nombre común.');bioName.focus();return}
   if(!bioSci.value.trim()){toast('Escribe el nombre científico.');bioSci.focus();return}
