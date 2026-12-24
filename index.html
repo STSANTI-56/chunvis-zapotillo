@@ -468,6 +468,8 @@ main:not([data-view="admin"]) #admin{display:none}
 img.lz:not(.ok){filter:blur(10px)}img.lz{transition:filter .3s}
 .who{font-weight:700}.by .who{color:#fff}.bio-list .bio-meta .who,.feed .by .who{color:inherit}
 .lg-brand{display:flex;justify-content:center;margin:6px 0 14px}.lg-brand .iso{width:64px;height:54px}.lg-brand .word{width:124px;height:31px}
+/* Siluetas de las publicaciones que están por llegar */
+.skl{opacity:0;animation:sklin .2s .25s forwards}@keyframes sklin{to{opacity:1}}.skl .sh-row{cursor:default}.skl i{display:block;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,var(--bg));animation:sklp 1.4s ease-in-out infinite}.skl .im{flex:none;width:96px;height:96px;border-radius:0}.skl .l1{width:60%;height:16px}.skl .l2{width:80%;height:12px;margin-top:12px}@keyframes sklp{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.skl i{animation:none}}
 /* Barra de carga en listas, chats, stickers y botones */
 .ldb{display:block;position:relative;flex:none;width:96px;height:3px;margin:12px auto;border-radius:3px;background:var(--line);overflow:hidden}
 .ldb::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;border-radius:3px;background:var(--accent);animation:lgbar 1.3s ease-in-out infinite}
@@ -931,6 +933,17 @@ async function savePost(m,imgs,au){var ref=F.doc(F.collection(db,'posts')),id=re
     throw e}}
 // Barra de carga (el mismo estilo de la pantalla de inicio)
 var LDB='<span class="ldb" role="status" aria-label="Cargando"></span>';
+// Siluetas mientras Firebase termina de responder. Lo guardado en el teléfono se ve primero; las siluetas van debajo.
+var netW={},netT={};
+function skl(n){var r='<div class="sh-row"><i class="im"></i><span class="tx"><i class="l1"></i><i class="l2"></i></span></div>',h='';while(n--)h+=r;return '<div class="skl" role="status" aria-label="Cargando publicaciones">'+h+'</div>'}
+function netWait(k){return !!netW[k]&&navigator.onLine!==false}
+function netDraw(k){if(k==='feed')fotoRender();else if(shopCat===k)shopRender()}
+// Si la conexión está muy lenta, dejan de verse a los 20 segundos (las publicaciones igual aparecen al llegar)
+function netStart(k){netW[k]=true;clearTimeout(netT[k]);netT[k]=setTimeout(function(){if(netW[k]){netW[k]=false;netDraw(k)}},20000)}
+function netEnd(k){clearTimeout(netT[k]);netW[k]=false}
+// Devuelve true si solo cambió el estado de la conexión y no hay nada nuevo que dibujar
+function netSnap(k,s,ready){var was=netW[k];if(!s.metadata.fromCache)netEnd(k);return !!ready&&was===netW[k]&&!s.docChanges().length}
+['online','offline'].forEach(function(v){window.addEventListener(v,function(){if(netW.feed)fotoRender();if(netW[shopCat])shopRender()})});
 function busy(btn,on,txt){clearTimeout(btn._slow);if(on){btn.setAttribute('aria-busy','true');btn.disabled=true;btn.dataset.html=btn.innerHTML;btn.textContent=txt||'Un momento…';
     if(txt==='Publicando…')btn._slow=setTimeout(function(){if(!navigator.onLine)toast('Sin internet: se publicará sola cuando vuelva la conexión.');else toast('Sigue publicando… la conexión está lenta.')},9000)}
   else{btn.removeAttribute('aria-busy');if(btn.dataset.html){btn.innerHTML=btn.dataset.html;delete btn.dataset.html}btn.disabled=false}}
@@ -1455,8 +1468,9 @@ function fotoRow(p){var u=userCache[p.uid],who='<span class="whon" data-uid="'+e
   var pl=(p.place||'').split(' · '),t=p.caption||pl[pl.length-1]||'Foto';
   return '<div class="sh-row fo-row" data-fid="'+esc(p.id)+'"><img src="'+(p.th||p.img)+'" alt=""><span class="tx"><b>'+esc(t)+'</b><small>'+IC_PIN+'<span>'+(pl[pl.length-1]?esc(pl[pl.length-1])+' · ':'')+who+'</span></small></span></div>'}
 function fotoRender(){if(!fotoList||lm==='tienda')return;var L=fotoItems(),w=lm==='foto'?'fotos de panorama':lm==='fauna'?'fauna':'flora',h;
-  if(!L.length)h='<div class="sh-e">'+(me&&!feedReady?LDB:'Todavía no hay '+w+'.')+'</div>';
-  else h=L.map(fotoRow).join('');
+  var nw=netWait('feed');
+  if(!L.length)h=nw||((me||guest)&&!feedReady)?skl(3):'<div class="sh-e">Todavía no hay '+w+'.</div>';
+  else h=L.map(fotoRow).join('')+(nw?skl(2):'');
   var y=fotoList.scrollTop;fotoList.innerHTML=h;fotoList.scrollTop=y;fillAuthors()}
 // Abre la publicación con el mismo estilo de «Mi fauna»: tarjetas con la foto y los datos debajo
 function fotoFull(id){ppOpen(id,{pub:true,f:lm})}
@@ -1484,19 +1498,21 @@ function prodInfo(id){var p=shopMap.get(id);if(p)return p;if(prodGone[id])return
   if(!prodP[id]&&F)prodP[id]=F.getDoc(F.doc(db,'products',id)).then(function(s){if(s.exists()){shopMap.set(id,normProd(s))}else prodGone[id]=true;if(curView()==='chat')chRender();if(curView()==='msgs')msRender()}).catch(function(){delete prodP[id]});
   return null}
 function shopSub(cat){if(!F||(!me&&!guest))return;if(shopUnsub&&shopSubCat===cat)return;if(shopUnsub){shopUnsub();shopUnsub=null}shopSubCat=cat;
-  if(!shopReg){shopReg=true;subs.push(function(){if(shopUnsub)shopUnsub();shopUnsub=null;shopSubCat=null;shopCache={};shopMap=new Map();shopReg=false})}
-  shopUnsub=F.onSnapshot(F.query(F.collection(db,'products'),cat==='Otros'?F.where('cat','in',['Otros','Animales']):F.where('cat','==',cat)),function(s){
+  if(!shopReg){shopReg=true;subs.push(function(){if(shopUnsub)shopUnsub();shopUnsub=null;shopSubCat=null;SHOP_CATS.forEach(function(c){netEnd(c);delete netW[c]});shopCache={};shopMap=new Map();shopReg=false})}
+  if(netW[cat]===undefined||netW[cat])netStart(cat);
+  shopUnsub=F.onSnapshot(F.query(F.collection(db,'products'),cat==='Otros'?F.where('cat','in',['Otros','Animales']):F.where('cat','==',cat)),{includeMetadataChanges:true},function(s){if(netSnap(cat,s,shopCache[cat]))return;
     shopCache[cat]=s.docs.map(normProd).sort(function(a,b){return b.t-a.t});shopCache[cat].forEach(function(p){shopMap.set(p.id,p)});
-    if(shopCat===cat)shopRender()},function(e){if(!shopCache[cat])shopCache[cat]=[];if(shopCat===cat)shopRender();fsErr(e)})}
+    if(shopCat===cat)shopRender()},function(e){netEnd(cat);if(!shopCache[cat])shopCache[cat]=[];if(shopCat===cat)shopRender();fsErr(e)})}
 function shopShow(){shopRender();shopSub(shopCat)}
 function shopRow(p){var own=me&&p.uid===me.uid,u=userCache[p.uid];
   return '<div class="sh-row" data-prod="'+esc(p.id)+'"><img src="'+p.th+'" alt=""><span class="tx"><b>'+fmtPrice(p.price)+'</b><span class="nm">'+esc(p.name)+'</span>'+
     '<small>'+IC_PIN+'<span>'+esc(p.barrio||p.parish||'')+' · <span class="whon" data-uid="'+esc(p.uid)+'">'+(u?'@'+esc(u.user||'usuario'):'…')+'</span></span></small></span>'+
     (own?'<span class="sh-tag">Tú</span>':me?'<button type="button" class="sh-msg" data-prmsg="'+esc(p.id)+'" aria-label="Enviar mensaje">'+IC_CHAT+'</button>':'')+'</div>'}
 function shopRender(){var L=shopCache[shopCat],h='<div class="sh-cats" role="radiogroup" aria-label="Categoría">'+SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(c===shopCat)+'" data-cat="'+esc(c)+'">'+esc(catName(c))+'</button>'}).join('')+'</div>';
-  if(L===undefined)h+='<p class="sh-e">'+LDB+'</p>';
+  var nw=netWait(shopCat);
+  if(L===undefined||(!L.length&&nw))h+=skl(3);
   else if(!L.length)h+='<div class="sh-e">Todavía no hay productos en '+esc(catName(shopCat))+'.</div>';
-  else h+=L.map(shopRow).join('');
+  else h+=L.map(shopRow).join('')+(nw?skl(2):'');
   var y=shopList.scrollTop;shopList.innerHTML=h;shopList.scrollTop=y;fillAuthors()}
 shopList.addEventListener('click',function(e){var b;
   if((b=e.target.closest('[data-cat]'))){var c=b.getAttribute('data-cat');if(c===shopCat)return;shopCat=c;shopList.scrollTop=0;shopRender();shopSub(c);
@@ -2460,8 +2476,9 @@ function guestUI(on){var m=document.querySelector('main'),t=document.querySelect
 function guestStart(){if(!F||!db)return;try{localStorage.setItem('chunvis-invitado','1')}catch(x){}
   closeOverlays();login.hidden=true;document.documentElement.classList.remove('logged-out');lgMsg('');
   if(guest)return;guest=true;appIn=true;guestUI(true);var q=F.query,c=F.collection;
-  subs.push(F.onSnapshot(q(c(db,'posts'),F.orderBy('createdAt','desc'),F.limit(FEED_MAX)),function(s){feedMap=new Map();s.docs.forEach(function(d){feedMap.set(d.id,norm(d))});
-    feedReady=true;syncLists();render();renderBio()},function(e){feedReady=true;render();renderBio();fsErr(e)}));
+  netStart('feed');subs.push(function(){netEnd('feed')});
+  subs.push(F.onSnapshot(q(c(db,'posts'),F.orderBy('createdAt','desc'),F.limit(FEED_MAX)),{includeMetadataChanges:true},function(s){if(netSnap('feed',s,feedReady))return;feedMap=new Map();s.docs.forEach(function(d){feedMap.set(d.id,norm(d))});
+    feedReady=true;syncLists();render();renderBio()},function(e){netEnd('feed');feedReady=true;render();renderBio();fsErr(e)}));
   lmSet('foto');setView('list');navH();render();renderBio()}
 function guestLogin(){closeOverlays();lgPw.value='';lgSet('in')}
 function guestAsk(){askSheet('Para guardar, enviar mensajes o publicar necesitas una cuenta.','Iniciar sesión o crear cuenta',guestLogin);asGo.classList.remove('dg')}
@@ -2475,8 +2492,9 @@ function enterApp(){appIn=true;signingUp=null;var uid=me.uid,q=F.query,c=F.colle
     if(d.region&&(profile.parish!==d.region||profile.pbar!==(d.barrio||'')))F.setDoc(F.doc(db,'users',uid),{parish:d.region,barrio:d.barrio||''},{merge:true}).then(function(){profile.parish=d.region;profile.pbar=d.barrio||''}).catch(function(){})}).catch(function(){});
   F.getDoc(F.doc(db,'media','cover_'+uid)).then(function(s){profile.cover=s.exists()?s.data().img||'':'';renderProfile()}).catch(function(){});
   F.getDoc(F.doc(db,'admins',uid)).then(function(s){isAdmin=s.exists();if(isAdmin){render();renderBio();adInit();if(!skPanel.hidden)skRender()}}).catch(function(){});
-  subs.push(F.onSnapshot(q(c(db,'posts'),F.orderBy('createdAt','desc'),F.limit(FEED_MAX)),function(s){feedMap=new Map();s.docs.forEach(function(d){feedMap.set(d.id,norm(d))});
-    feedReady=true;syncLists();render();renderBio()},fsErr));
+  netStart('feed');subs.push(function(){netEnd('feed')});
+  subs.push(F.onSnapshot(q(c(db,'posts'),F.orderBy('createdAt','desc'),F.limit(FEED_MAX)),{includeMetadataChanges:true},function(s){if(netSnap('feed',s,feedReady))return;feedMap=new Map();s.docs.forEach(function(d){feedMap.set(d.id,norm(d))});
+    feedReady=true;syncLists();render();renderBio()},function(e){netEnd('feed');feedReady=true;render();renderBio();fsErr(e)}));
   subs.push(F.onSnapshot(q(c(db,'products'),F.where('uid','==',uid)),function(s){myProds=s.docs.map(normProd).sort(function(a,b){return b.t-a.t});myProds.forEach(function(p){shopMap.set(p.id,p)});renderProfile()},function(){}));
   subs.push(function(){myProds=[];prodStack=[];prodCur=null});
   subs.push(F.onSnapshot(q(c(db,'psaves'),F.where('uid','==',uid)),function(s){myPSaves=new Map();s.docs.forEach(function(d){var x=d.data({serverTimestamps:'estimate'});myPSaves.set(x.pid,x.at&&x.at.toMillis?x.at.toMillis():Date.now())});psFetch();renderProfile();if(prodCur&&curView()==='prod')prodRender()},function(){}));
