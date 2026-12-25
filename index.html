@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-25-02';</script>
+<script>var APP_VER='2026-12-25-04';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -229,6 +229,18 @@ main[data-pm="flora"] #composer,main[data-pm="fauna"] #composer{display:none!imp
 .top-tabs button[aria-selected=true]{color:#fff}
 .top-tabs button::after{content:"";position:absolute;left:50%;bottom:5px;width:28px;height:3px;margin-left:-14px;border-radius:3px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transform:scaleX(0);transition:transform .22s}
 /* Publicaciones a pantalla completa (una por pantalla, como TikTok) */
+/* Música de las publicaciones: etiqueta sobre la foto, botón al publicar y buscador */
+.mus{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;min-height:0;max-width:calc(100% - 88px);height:40px;margin:0;padding:0 8px 0 5px;box-sizing:border-box;overflow:hidden;border:0;border-radius:8px;background:rgba(10,18,24,.74);color:#fff;font-family:inherit;font-size:var(--t-sm);font-weight:600;line-height:1;text-align:left;box-shadow:none;cursor:pointer}
+.mus>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}.mus:focus-visible,.mz-b:focus-visible,.mz-r button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mz-cv{position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;overflow:hidden;border-radius:6px;background:#3557c9;color:#fff}.mz-cv>.ic{width:50%;height:50%}.mz-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mz-pp{display:grid;place-items:center;flex:none;width:20px;height:20px}.mz-pp .ic{width:17px;height:17px}.mz-pp .ic+.ic,[data-mus].on .mz-pp .ic:first-child{display:none}[data-mus].on .mz-pp .ic+.ic{display:block}[data-mus].ld .mz-pp{animation:mzld 1s ease-in-out infinite alternate}@keyframes mzld{to{opacity:.3}}
+.mz-pb{display:none;height:3px;overflow:hidden;background:rgba(255,255,255,.22)}.mz-pb i{display:block;width:100%;height:100%;background:#7d9aff;transform:scaleX(0);transform-origin:0 50%}.mus .mz-pb{position:absolute;left:0;right:0;bottom:0}[data-mus].cur .mz-pb,.mz-r.cur .mz-pb{display:block}
+.mz-f{margin-top:18px}.nophoto .mz-f{opacity:.42;pointer-events:none}.mz-b{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0;padding:6px 10px 6px 7px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:none;box-shadow:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.mz-b .mz-cv{width:36px;height:36px}.mz-b .mz-cv.rd{border-radius:50%}.mz-t{flex:1;min-width:0;line-height:1.3}.mz-t b,.mz-t small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mz-t b{font-size:var(--t-sm);font-weight:600}.mz-t small{color:var(--muted);font-size:var(--t-xs);font-weight:400}.mz-b>.ic{flex:none;width:20px;height:20px;color:var(--accent)}
+.mz-one{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px}.mz-one .mz-b{flex:1;min-width:0;border:0}.mz-x{display:grid;place-items:center;flex:none;width:44px;min-height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--accent);cursor:pointer}.mz-x .ic{width:20px;height:20px}
+.mz-in{max-width:640px;margin:0 auto;padding:0 14px 24px}.mz-top{position:sticky;top:0;z-index:2;padding:env(safe-area-inset-top,0px) 0 8px;background:var(--bg)}.mz-h{display:flex;align-items:center;gap:6px;min-height:58px;margin-left:-8px}.mz-h h2{margin:0;font-size:var(--t-xl);font-weight:700}.mz-s{position:relative}.mz-s .ic{position:absolute;left:13px;top:50%;width:19px;height:19px;margin-top:-10px;color:var(--muted);pointer-events:none}.mz-s input{width:100%;height:46px;margin:0;padding:0 12px 0 42px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:var(--t-md)}.mz-s input:focus{border-color:var(--accent);outline:0}
+.mz-r{display:flex;align-items:center;gap:10px;min-height:66px;border-bottom:1px solid var(--line)}.mz-r button{box-shadow:none;font-family:inherit;cursor:pointer}.mz-p{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:58px;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left}.mz-p .mz-cv{width:46px;height:46px}.mz-p .mz-pp{position:absolute;inset:0;width:auto;height:auto;background:rgba(0,0,0,.36);color:#fff}.mz-p .mz-t b{font-size:var(--t-md)}.mz-p .mz-t small{font-size:var(--t-sm)}.mz-p .mz-pb{margin-top:5px;border-radius:2px;background:var(--line)}
+.mz-e{flex:none;min-height:36px;margin:0;padding:0 13px;border:1px solid var(--accent);border-radius:8px;background:none;color:var(--accent);font-size:var(--t-sm);font-weight:600}.mz-n{margin:0;padding:26px 12px;color:var(--muted);font-size:var(--t-sm);text-align:center}.mz-n button{display:block;margin:12px auto 0}
+@media (prefers-reduced-motion:reduce){[data-mus].ld .mz-pp{animation:none;opacity:.5}}
 /* Disco de audio (gira mientras suena) */
 .au{position:relative;float:right;width:42px;height:42px;margin:0 0 6px 10px;padding:0;border:0;border-radius:50%;background:none;pointer-events:auto;cursor:pointer;text-shadow:none}
 .au-v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid #333;background:repeating-radial-gradient(circle,#202020 0 1.5px,#0b0b0b 1.5px 3px);box-shadow:0 2px 8px rgba(0,0,0,.45);animation:auspin 4.5s linear infinite;animation-play-state:paused}
@@ -463,6 +475,7 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMapBtn,main[data-guest
     </div>
     <div class="fl"><label class="fl-t" for="caption">Descripción - opcional</label>
     <input type="text" id="caption" placeholder="" maxlength="300" aria-label="Descripción de la foto"></div>
+    <div class="mz-f"></div>
     <div class="row"><button type="button" id="cancel" aria-label="Cancelar" title="Cancelar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cancelar</button><button class="main" id="publish" aria-label="Publicar" title="Publicar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Publicar</button></div>
   </section>
   <div class="bio-form phs" id="bioForm" hidden>
@@ -553,6 +566,11 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMapBtn,main[data-guest
   </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<div class="ed" id="mzEd" role="dialog" aria-modal="true" aria-labelledby="mzTit" hidden><div class="mz-in">
+  <div class="mz-top"><div class="mz-h"><button type="button" class="pp-back" id="mzBack" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 id="mzTit">Elegir música</h2></div>
+  <div class="mz-s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="mzQ" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="Canción o artista" aria-label="Buscar canción o artista"></div></div>
+  <div id="mzL" aria-live="polite"></div></div>
+</div>
 <div class="ed" id="pfEditor" role="dialog" aria-modal="true" aria-labelledby="edTitle" hidden>
   <div class="ed-top"><button type="button" class="ed-x" id="edCancel" aria-label="Salir sin guardar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="edTitle">Editar perfil</h2><button type="button" class="ed-save" id="edSave">Guardar</button></div>
   <div class="ed-cover" id="edCover"><label class="ed-chip" for="edCvFile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Cambiar portada</label><input type="file" id="edCvFile" accept="image/*" class="vh"></div>
@@ -740,7 +758,7 @@ function tms(v){return v&&v.toMillis?v.toMillis():(typeof v==='number'?v:Date.no
 function getPost(id){return feedMap.get(id)||mineMap.get(id)||extraMap.get(id)||uvMap.get(id)||null}
 // Convierte un documento de Firestore en el objeto que usa la app
 function norm(d){var x=d.data({serverTimestamps:'estimate'})||{},p={id:d.id,uid:x.uid||'',th:x.th||'',fmt:+x.fmt||0,n:Math.min(12,Math.max(1,Math.floor(+x.n)||1)),t:tms(x.createdAt),aN:+x.aN||0,audioDur:+x.aDur||0,aType:x.aType||''};
-  p.audio=p.aN>0;p.img=mediaDone[p.id]||'';
+  p.audio=p.aN>0;p.img=mediaDone[p.id]||'';p.mus=x.kind==='foto'?musOf(x):null;
   if(x.kind==='foto'){p.caption=x.caption||'';p.place=x.place||''}
   else{p.bio=true;p.type=x.kind==='fauna'?'fauna':'flora';p.name=x.name||'';p.sci=x.sci||'';p.tags=x.tags||[];p.hab=x.hab||'';p.pel=x.pel||[]}
   return p}
@@ -762,7 +780,7 @@ function errMsg(e){var c=String((e&&e.code)||'');
   if(/operation-not-allowed|configuration-not-found/.test(c))return 'Falta activar el inicio de sesión con correo en Firebase.';
   if(/api-key|app-not-authorized|unauthorized-domain/.test(c))return 'La configuración de Firebase no es válida para esta página.';
   return 'Algo salió mal. Inténtalo de nuevo.'}
-function fsErr(e){try{console.warn('chunvis',e)}catch(x){}toast(e&&e.multi?'Firebase no permitió publicar varias fotos juntas. Hay que actualizar sus reglas.':errMsg(e))}
+function fsErr(e){try{console.warn('chunvis',e)}catch(x){}toast(e&&e.mus?'Firebase no permitió publicar con música. Hay que actualizar sus reglas.':e&&e.multi?'Firebase no permitió publicar varias fotos juntas. Hay que actualizar sus reglas.':errMsg(e))}
 // Perfiles de otras personas (para mostrar @usuario en cada publicación)
 function fetchUser(uid){if(userCache[uid])return Promise.resolve(userCache[uid]);if(userP[uid])return userP[uid];
   userTried[uid]=1;clearTimeout(userRe[uid]);
@@ -862,7 +880,7 @@ async function savePost(m,imgs){var ref=F.doc(F.collection(db,'posts')),id=ref.i
   mediaDone[id]=img;await F.setDoc(ref,m);return id
   }catch(e){ // Si no se pudo publicar, no se dejan fotos sueltas guardadas
     if(e&&e.code==='permission-denied'){for(var z=0;z<up.length;z++){try{await F.deleteDoc(F.doc(db,'media',up[z]))}catch(x){}delete mediaDone[up[z]]}
-      if(imgs.length>1)e.multi=true}
+      if(m.mId)e.mus=true;else if(imgs.length>1)e.multi=true}
     throw e}}
 // Barra de carga (el mismo estilo de la pantalla de inicio)
 var LDB='<span class="ldb" role="status" aria-label="Cargando"></span>';
@@ -931,7 +949,7 @@ document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.ta
 function ubiBtn(p){if(regionOf(p)==='otros')return '<span>'+esc(p.place)+'</span>';
   return '<button type="button" class="ubi" data-ubi="'+esc(p.id)+'" aria-label="Ver en el mapa: '+esc(p.place)+'"><i><svg class="ic wv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.9A4.1 4.1 0 0 0 7.9 11c0 .8.2 1.4.6 2.1l3 5.1a.6.6 0 0 0 1 0l3-5.1c.4-.7.6-1.3.6-2.1A4.1 4.1 0 0 0 12 6.9zm0 2a2 2 0 1 1 0 4.1 2 2 0 0 1 0-4.1z" fill="currentColor" stroke="none"/><path d="M6.2 7.5a5 5 0 0 0 0 7M17.8 7.5a5 5 0 0 1 0 7M3.8 5.9a7.4 7.4 0 0 0 0 10.2M20.2 5.9a7.4 7.4 0 0 1 0 10.2"/></svg></i><span>'+esc(p.place)+'</span></button>'}
 function postCard(p){
-    return '<article class="post'+(p.audio?' has-au':'')+'"><div class="bio-ph">'+phGal(p,'ph',p.caption||'Foto publicada')+sideCol(p)+'</div>'+
+    return '<article class="post'+(p.audio?' has-au':'')+'"><div class="bio-ph">'+phGal(p,'ph',p.caption||'Foto publicada')+sideCol(p)+musBtn(p)+'</div>'+
     '<div class="meta">'+auBtn(p)+(p.caption?'<p>'+esc(p.caption)+'</p>':'')+
     (p.place?'<div class="by">'+ubiBtn(p)+'</div>':'')+'</div></article>'}
 
@@ -967,7 +985,7 @@ async function phAdd(list){var arr=Array.prototype.slice.call(list).filter(funct
   phBusy++;try{for(var i=0;i<arr.length;i++){var x=null;try{x=await phNew(arr[i])}catch(e){}
     if(tok!==phTok)return;if(!x){toast('No se pudo leer una foto.');continue}if(phL.length<max){phL.push(x);phDraw()}}
     await phAuto()}finally{phBusy--}}
-function phClear(){phTok++;phL=[];fmtV=0;fmtU=false;file.value='';bioFile.value='';phDraw()}
+function phClear(){if(typeof musSet==='function')musSet(null);phTok++;phL=[];fmtV=0;fmtU=false;file.value='';bioFile.value='';phDraw()}
 // Fotos listas para publicar: las que no se ajustaron se recortan al centro
 async function phReady(f){var o=[];for(var i=0;i<phL.length;i++){var x=phL[i];if(x.fm&&Math.abs(x.fm-f)<.001){o.push([x.img,x.th]);continue}
     var c=await cropPhoto(x.src,f,.5,.5);o.push(c||[x.src,x.th0])}return o}
@@ -1007,11 +1025,11 @@ document.getElementById('publish').onclick=function(){if(tpStop('foto'))return;
   if(!nb){toast('Escribe el nombre del barrio.');otherNeighborhood.focus();return}
   placeEl.value=parish+' · '+nb;
   var btn=this;if(btn.getAttribute('aria-busy'))return;busy(btn,true,'Publicando…');
-  var m0={kind:'foto',th:'',fmt:phFmt(),caption:capEl.value.trim(),place:placeEl.value.trim(),parish:parish,barrio:nb};
+  var m0={kind:'foto',th:'',fmt:phFmt(),caption:capEl.value.trim(),place:placeEl.value.trim(),parish:parish,barrio:nb};musPut(m0);
   phReady(m0.fmt).then(function(L){m0.th=L[0][1];return savePost(m0,L.map(function(x){return x[0]}))}).then(function(){
     busy(btn,false);toast(m0.n>1?'Fotos publicadas':'Foto publicada');reset();lmSet('foto');setView('list');window.scrollTo(0,0)
   }).catch(function(e){busy(btn,false);pubState();fsErr(e)})};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(typeof asClose==='function')asClose();if(typeof edClose==='function'&&!document.getElementById('pfEditor').hidden)edClose();locClose();if(typeof closeDD==='function')closeDD()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!mzEd.hidden){mzClose();return}if(typeof asClose==='function')asClose();if(typeof edClose==='function'&&!document.getElementById('pfEditor').hidden)edClose();locClose();if(typeof closeDD==='function')closeDD()}});
 
 function setView(v){if(typeof navLater==='function')navLater();if(v!=='pub'&&typeof shEdit!=='undefined'&&shEdit)shReset();if(v==='prod'&&typeof prodRender==='function')setTimeout(prodRender,0);if(typeof auStop==='function')auStop();if(v!=='chat'&&typeof skHush==='function')skHush(true);document.querySelector('main').setAttribute('data-view',v);if(typeof drawP!=='undefined'&&drawP&&drawP[v]){if(v==='places')renderPlaces();else if(v==='profile')renderProfile();else if(v==='list'&&typeof fotoRender==='function')fotoRender()}if(v==='places'&&typeof satOpen==='function')satOpen();document.body.classList.toggle('in-prod',v==='prod');
   var vv=v==='prod'?'list':v==='pfposts'?(typeof ppSrc!=='undefined'&&ppSrc?'list':'profile'):v==='profile'&&typeof pfU!=='undefined'&&pfU?'list':v==='chat'?'msgs':v==='admin'||v==='places'&&(plFrom||!guest)?(plFrom&&plFrom.src?'list':'profile'):v;document.querySelectorAll('#tabs button').forEach(function(b){var on=b.getAttribute('data-v')===vv;b.setAttribute('aria-selected',on);b.classList.toggle('on',on)})}
@@ -1736,7 +1754,7 @@ function ppRender(){var L,f,ttl,sv=pfTab==='saved';
   else{f=pfF==='fotos'?(ppK||'foto'):pfF;L=pfList().filter(function(x){return pfType(x)===f});ttl=f==='foto'?(sv?'Fotos guardadas':'Mis fotos'):f==='fauna'?(sv?'Fauna guardada':'Mi fauna'):(sv?'Flora guardada':'Mi flora')}
   document.getElementById('ppTitle').textContent=ttl;
   ppList.className=(f==='foto'?'feed':'bio-list')+' pp-list';
-  var key=JSON.stringify([f,me?me.uid:'',isAdmin,L.map(function(p){return [p.id,p.uid,p.t,p.fmt,p.n,p.aN,p.audioDur,(p.th||'').length,p.caption,p.place,p.name,p.sci,p.tags,p.hab,p.pel,p.desc]})]);
+  var key=JSON.stringify([f,me?me.uid:'',isAdmin,L.map(function(p){return [p.id,p.uid,p.t,p.fmt,p.n,p.aN,p.audioDur,p.mus,(p.th||'').length,p.caption,p.place,p.name,p.sci,p.tags,p.hab,p.pel,p.desc]})]);
   if(key===ppKey&&ppList.firstChild){Array.prototype.forEach.call(ppList.querySelectorAll('.mg-trk'),galCnt);lzScan(ppList);fillAuthors();return}ppKey=key;
   var gx={};Array.prototype.forEach.call(ppList.querySelectorAll('.mg-trk'),function(t){if(t.scrollLeft)gx[t.getAttribute('data-gal')]=t.scrollLeft});
   ppList.innerHTML=L.length?L.map(f==='foto'?postCard:bioCard).join(''):'<p class="empty">No quedan publicaciones aquí.</p>';
@@ -2060,6 +2078,7 @@ function navWant(){if(guest&&!login.hidden)return ['glogin'];if((!me&&!guest)||!
   if(crEd&&!crEd.hidden)L.push('cred');
   if(!cfg.hidden)for(var i=0;i<Math.max(1,cfgStack.length);i++)L.push('cfg');
   if(!ef.hidden)L.push('ef');
+  if(!mzEd.hidden)L.push('music');
   if(document.querySelector('.ff.open'))L.push('dd');
   if(!lgSheet.hidden)L.push('ask');
   if(!document.getElementById('banMsg').hidden)L.push('ban');
@@ -2075,6 +2094,7 @@ function appBack(){var L=navWant(),t=L[L.length-1];if(!t)return;
   if(t==='shedit')return shEditCancel();
   if(t==='prod')return prodClose();
   if(t==='ef')return efClose();
+  if(t==='music')return mzClose();
   if(t==='cfg')return cfgBack();
   if(t==='pfed')return edClose();
   if(t==='cred')return crClose();
@@ -2363,7 +2383,7 @@ lgForm.addEventListener('submit',async function(e){e.preventDefault();lgCheck();
     else if(m==='setup'){await createProfile(me.uid,name,u)}
   }catch(er){signingUp=null;var msg=/permission/.test(er&&er.code)&&(m==='up'||m==='setup')?errMsg({code:'chunvis/user-taken'}):errMsg(er);
     if(m==='up'&&auth.currentUser)lgSet('setup',msg);else{busy(lgGo,false);lgBusyNow=false;lgGo.textContent=LG_B[lgMode]||'';lgMsg(msg);lgCheck()}}});
-function closeOverlays(){chBkDrop();cfgStack=[];cfg.hidden=true;pfEd.hidden=true;ef.hidden=true;if(!crEd.hidden)crClose();asClose();}
+function closeOverlays(){chBkDrop();cfgStack=[];cfg.hidden=true;pfEd.hidden=true;ef.hidden=true;if(!mzEd.hidden)mzClose();if(!crEd.hidden)crClose();asClose();}
 // Cada vez que cambia la sesión (entrar, salir, crear cuenta)
 function onUser(u){if(typeof navLater==='function')navLater();subs.forEach(function(f){try{f()}catch(x){}});subs=[];me=u;appIn=false;isAdmin=false;auStop();
   feedMap=new Map();mineMap=new Map();extraMap=new Map();mySaves=new Map();savesOnMine=[];feedReady=false;posts=[];bio=[];
@@ -2457,23 +2477,78 @@ var IC_PLAY='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 
 function fmtDur(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 var auEl=new Audio(),auCur='',auUrls={};
 function auMark(){var playing=!auEl.paused&&!auEl.ended;Array.prototype.forEach.call(document.querySelectorAll('.au'),function(b){var on=playing&&b.getAttribute('data-au')===auCur;
-  b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Pausar audio':'Reproducir audio')})}
-function auStop(){if(!auEl)return;auEl.pause();auCur='';auMark()}
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Pausar audio':'Reproducir audio')});musMark(playing)}
+function auStop(){if(!auEl)return;auEl.pause();auCur='';musLoad='';auMark()}
 function auForget(id){if(auCur===id)auStop();if(auUrls[id]){try{URL.revokeObjectURL(auUrls[id])}catch(e){}delete auUrls[id]}}
 function auBtn(p){if(!p.audio)return '';var on=!!auEl&&auCur===p.id&&!auEl.paused,s=p.th||p.img||'',ok=/^(data:image\/|blob:|https?:)[^()\s"']*$/.test(s);
   return '<button type="button" class="au'+(on?' on':'')+'" data-au="'+esc(p.id)+'" aria-pressed="'+on+'" aria-label="'+(on?'Pausar audio':'Reproducir audio')+'" title="Audio'+(p.audioDur?' · '+fmtDur(p.audioDur):'')+'">'+
     '<span class="au-v"><span class="au-d"'+(ok?' style="background-image:url('+s+')"':'')+'></span></span><span class="au-i">'+IC_PLAY+IC_PAUSE+'</span><i class="au-n"></i><i class="au-n"></i></button>'}
 function auToggle(id){var p=pfItem(id);if(!p||!p.audio)return;
   if(auCur===id&&!auEl.paused){auEl.pause();return}
-  if(auCur!==id){auEl.pause();auCur=id;var u=auUrls[id];
+  if(auCur!==id){auEl.pause();auCur=id;musLoad='';var u=auUrls[id];
     if(!u){toast('Cargando audio…');auLoad(p).then(function(url){if(!url){toast('No se pudo cargar el audio.');if(auCur===id)auStop();return}auUrls[id]=url;if(auCur!==id)return;auEl.src=url;auPlay()});return}
     auEl.src=u}
   auPlay()}
-function auPlay(){var pr=auEl.play();if(pr&&pr.catch)pr.catch(function(){toast('Toca el disco otra vez para escuchar.');auMark()})}
+function auPlay(){var pr=auEl.play();if(pr&&pr.catch)pr.catch(function(e){if(e&&e.name==='AbortError')return;toast(e&&e.name==='NotAllowedError'?'Toca otra vez para escuchar.':'No se pudo reproducir. Inténtalo de nuevo.');musLoad='';auMark()})}
 function auLoad(p){return F.getDocs(F.collection(db,'media',p.id,'audio')).then(function(s){
   var arr=s.docs.map(function(d){return [+d.id,d.data().b.toUint8Array()]}).sort(function(a,b){return a[0]-b[0]}).map(function(x){return x[1]});
   return arr.length?URL.createObjectURL(new Blob(arr,{type:p.aType||'audio/mpeg'})):''}).catch(function(){return ''})}
 ['play','pause','ended'].forEach(function(ev){auEl.addEventListener(ev,auMark)});
+/* Música, solo en Panorama: adelantos de 30 segundos de Deezer. En Firebase solo se guarda el número de la canción, su nombre, el artista y la portada */
+var IC_MUS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',mzEd=document.getElementById('mzEd'),mzQ=document.getElementById('mzQ'),mzL=document.getElementById('mzL'),
+  musSel=null,musLoad='',musUrl={},mzRes=[],mzT=0,mzTok=0,mzFrom=null,
+  // Sonido vacío: deja listo el reproductor mientras llega la canción (algunos teléfonos solo dejan sonar justo al tocar)
+  MUS_SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+function musOf(x){var id=Math.floor(+x.mId)||0;return id>0&&x.mT?{id:id,t:String(x.mT).slice(0,120),a:String(x.mA||'').slice(0,120),c:/^[0-9a-f]{32}$/.test(x.mC||'')?x.mC:''}:null}
+function musPut(m){if(!musSel)return;m.mId=musSel.id;m.mT=musSel.t;m.mA=musSel.a;m.mC=musSel.c}
+function musCv(m,cl){return '<span class="mz-cv'+(cl||'')+'">'+IC_MUS+(m&&m.c?'<img src="https://cdn-images.dzcdn.net/images/cover/'+m.c+'/120x120-000000-80-0-0.jpg" alt="" loading="lazy" decoding="async">':'')}
+var MUS_PP='<span class="mz-pp">'+IC_PLAY+IC_PAUSE+'</span>',MUS_PB='<span class="mz-pb"><i></i></span>';
+function musBtn(p){var m=p.mus;if(!m)return '';var k='mus:'+p.id,on=auCur===k&&!auEl.paused;
+  return '<button type="button" class="mus'+(auCur===k?' cur':'')+(on?' on':'')+'" data-mus="'+esc(k)+'" data-mt="'+m.id+'" title="'+esc(m.t+(m.a?' · '+m.a:'')+' (Deezer)')+'" aria-label="'+(on?'Pausar':'Escuchar')+' '+esc(m.t+(m.a?', de '+m.a:''))+'">'+musCv(m)+'</span><span>'+esc(m.t)+'</span>'+MUS_PP+MUS_PB+'</button>'}
+function musMark(playing){Array.prototype.forEach.call(document.querySelectorAll('[data-mus]'),function(b){var c=b.getAttribute('data-mus')===auCur,ld=c&&musLoad===auCur&&!!auCur,on=c&&playing&&!ld,w=b.closest('.mz-r');
+  b.classList.toggle('cur',c);b.classList.toggle('on',on);b.classList.toggle('ld',ld);if(w)w.classList.toggle('cur',c);b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/^(Pausar|Escuchar)/,on?'Pausar':'Escuchar'));if(!c||ld)musBar(b,0)})}
+function musBar(b,v){var i=b.querySelector('.mz-pb i');if(i)i.style.transform='scaleX('+v+')'}
+auEl.addEventListener('timeupdate',function(){if(!auCur||musLoad||!auEl.duration)return;Array.prototype.forEach.call(document.querySelectorAll('[data-mus].cur'),function(b){musBar(b,Math.min(1,auEl.currentTime/auEl.duration))})});
+// Pregunta a Deezer dentro de un marco aislado: su código nunca toca la app ni la cuenta
+function dzAsk(path){return new Promise(function(ok,no){var f=document.createElement('iframe'),t=setTimeout(function(){end(null)},12000),S='scr'+'ipt';
+  function end(d){clearTimeout(t);window.removeEventListener('message',on);f.remove();if(d&&d.error&&d.error.code===800)ok({});else if(d&&!d.error)ok(d);else no(new Error('deezer'))}
+  function on(e){if(e.source===f.contentWindow)end(e.data&&e.data.dz)}
+  window.addEventListener('message',on);f.setAttribute('sandbox','allow-scripts');f.style.display='none';f.setAttribute('aria-hidden','true');
+  f.srcdoc='<'+S+'>function cb(d){parent.postMessage({dz:d},"*")}</'+S+'><'+S+' src="https://api.deezer.com/'+esc(path+(path.indexOf('?')<0?'?':'&')+'output=jsonp&callback=cb')+'" onerror="cb(null)"></'+S+'>';
+  document.body.appendChild(f)})}
+// El enlace de cada adelanto vence a los pocos minutos: se guarda mientras sirve y luego se pide otro
+function musKeep(id,u){if(!/^https:\/\/[\w.-]+\.dzcdn\.net\//.test(u||''))return '';var m=/exp=(\d+)/.exec(u);musUrl[id]={u:u,x:m?m[1]*1000-60000:Date.now()+300000};return u}
+function musFetch(id){var c=musUrl[id];if(c&&c.x>Date.now())return Promise.resolve(c.u);return dzAsk('track/'+id).then(function(d){return musKeep(id,d.preview)})}
+function musPlay(k,id){if(auCur===k&&musLoad===k)return;if(auCur===k&&!auEl.paused){auEl.pause();return}
+  var c=musUrl[id],same=auCur===k&&auEl.src&&c&&c.x>Date.now();if(same){auPlay();return}
+  auEl.pause();auCur=k;if(c&&c.x>Date.now()){musLoad='';auEl.src=c.u;auMark();auPlay();return}
+  musLoad=k;auEl.src=MUS_SIL;var q=auEl.play();if(q&&q.catch)q.catch(function(){});auMark();
+  musFetch(id).then(function(u){if(auCur!==k)return;musLoad='';if(!u){auStop();toast('Esta canción ya no está disponible.');return}auEl.src=u;auMark();auPlay()},function(){if(auCur!==k)return;musLoad='';auStop();toast('No se pudo cargar la música. Revisa tu internet.')})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mus]');if(b)musPlay(b.getAttribute('data-mus'),+b.getAttribute('data-mt'))});
+// Al pasar a otra publicación, la música de la anterior se detiene
+var musSc=0;window.addEventListener('scroll',function(){if(musSc||!auCur||auEl.paused)return;musSc=requestAnimationFrame(function(){musSc=0;var b=document.querySelector('#ppList .mus.cur,#ppList .au.on');if(!b)return;var q=b.getBoundingClientRect();if(q.bottom<0||q.top>window.innerHeight)auStop()})},{passive:true});
+// Si una portada no carga, queda la nota musical
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.mz-cv'))t.remove()},true);
+// Botón «Agregar música» del formulario de Panorama
+function musSet(m){musSel=m;Array.prototype.forEach.call(document.querySelectorAll('.mz-f'),function(f){
+  f.innerHTML=m?'<div class="mz-one"><button type="button" class="mz-b" data-mzo aria-label="Cambiar música: '+esc(m.t)+'">'+musCv(m)+'</span><span class="mz-t"><b>'+esc(m.t)+'</b><small>'+esc(m.a)+'</small></span></button><button type="button" class="mz-x" data-mzx aria-label="Quitar música" title="Quitar música"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>':
+    '<button type="button" class="mz-b" data-mzo>'+musCv(null,' rd')+'</span><span class="mz-t"><b>Agregar música</b><small>Opcional</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'})}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('.mz-f')||t.closest('.nophoto'))return;if(t.closest('[data-mzx]')){musSet(null);return}if(t.closest('[data-mzo]'))mzOpen(t.closest('.mz-f'))});
+function mzOpen(f){mzFrom=f;auStop();mzQ.value='';mzRes=[];mzTok++;mzSay('Escribe el nombre de una canción o de un artista.');mzEd.hidden=false;mzEd.scrollTop=0;document.documentElement.style.overflow='hidden';mzQ.focus();navLater()}
+function mzClose(){if(mzEd.hidden)return;auStop();mzTok++;clearTimeout(mzT);mzEd.hidden=true;document.documentElement.style.overflow='';var b=mzFrom&&mzFrom.querySelector('[data-mzo]');if(b)b.focus({preventScroll:true});navLater()}
+function mzSay(t,again){mzL.innerHTML='<p class="mz-n">'+t+(again?'<button type="button" class="mz-e" data-mzre>Reintentar</button>':'')+'</p>'}
+function mzFind(){var q=mzQ.value.trim(),k=++mzTok;clearTimeout(mzT);if(q.length<2){mzRes=[];mzSay('Escribe el nombre de una canción o de un artista.');return}
+  if(!mzRes.length)mzSay(LDB);
+  dzAsk('search?limit=30&q='+encodeURIComponent(q)).then(function(d){if(k!==mzTok)return;auStop();
+    mzRes=(d.data||[]).filter(function(x){return x&&x.readable!==false&&x.id&&musKeep(x.id,x.preview)}).map(function(x){return musOf({mId:x.id,mT:x.title,mA:x.artist&&x.artist.name,mC:x.album&&x.album.md5_image||x.md5_image})}).filter(Boolean);
+    if(!mzRes.length){mzSay('No se encontraron canciones con «'+esc(q)+'».');return}
+    mzL.innerHTML=mzRes.map(function(m,i){return '<div class="mz-r"><button type="button" class="mz-p" data-mus="pick:'+m.id+'" data-mt="'+m.id+'" aria-label="Escuchar '+esc(m.t+(m.a?', de '+m.a:''))+'">'+musCv(m)+MUS_PP+'</span><span class="mz-t"><b>'+esc(m.t)+'</b><small>'+esc(m.a)+'</small>'+MUS_PB+'</span></button><button type="button" class="mz-e" data-mzi="'+i+'" aria-label="Elegir '+esc(m.t)+'">Elegir</button></div>'}).join('')+'<p class="mz-n">Canciones de Deezer · adelantos de 30 segundos</p>';mzEd.scrollTop=0
+  },function(){if(k!==mzTok)return;mzRes=[];mzSay('No se pudo buscar. Revisa tu internet.',true)})}
+mzQ.addEventListener('input',function(){mzTok++;clearTimeout(mzT);mzT=setTimeout(mzFind,450)});
+mzQ.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();mzFind();mzQ.blur()}});
+document.getElementById('mzBack').addEventListener('click',mzClose);
+mzL.addEventListener('click',function(e){if(e.target.closest('[data-mzre]')){mzFind();return}var b=e.target.closest('[data-mzi]');if(b){var m=mzRes[+b.getAttribute('data-mzi')];if(m){musSet(m);mzClose()}}});
+musSet(null);
 document.addEventListener('click',function(e){var b=e.target.closest('.au');if(!b)return;auToggle(b.getAttribute('data-au'))});
 document.addEventListener('visibilitychange',function(){if(document.hidden)auStop()});
 // Arranque: carga Firebase desde su servidor oficial y espera la sesión
