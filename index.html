@@ -49,12 +49,12 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 80px}
 .mapwrap{order:1;position:relative}.legend{order:2;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px}
 .map{display:block;width:100%;height:auto;max-height:80vh;font-family:inherit;user-select:none;-webkit-tap-highlight-color:transparent}
 .map .shade use{fill:color-mix(in srgb,var(--ink) 17%,var(--bg))}.map .glow{fill:#0b1418;opacity:.16}.map .topo{fill:none;stroke:color-mix(in srgb,var(--ink) 20%,var(--bg));stroke-width:calc(var(--u,1)*2.2px);stroke-linecap:round}
-/* Mapa satelital (Satélite / Relieve). Mientras no carga la foto se ve el dibujo de colores */
-.mapwrap{overflow:hidden}.map .dim{display:none;fill:#06100c;fill-opacity:.5;pointer-events:none}.map.sat .dim{display:block}.map .st image{pointer-events:none}.map .st .hs{mix-blend-mode:multiply}
+/* Mapa satelital. Mientras no carga la foto se ve el dibujo de colores */
+.mapwrap{overflow:hidden}.map .dim{display:none;fill:#06100c;fill-opacity:.5;pointer-events:none}.map.sat .dim{display:block}.map .st image{pointer-events:none}
 .map.sat .topo{display:none}.map.sat .reg path{fill-opacity:0;stroke:#fff}.map.sat .reg:hover path{filter:none}.map.sat .reg.on,.map.sat .loc.on{transform:none}.map.sat .reg:focus-visible path{stroke:var(--accent)}.map.sat .ctry{fill:#fff;opacity:.7}
-.mapsw{position:absolute;top:8px;right:8px;z-index:2;display:flex;padding:3px;border-radius:999px;background:rgba(15,26,32,.82)}.mapsw button{min-height:36px;margin:0;padding:6px 11px;border:0;border-radius:999px;background:none;box-shadow:none;color:#e8eef1;font:inherit;font-size:var(--t-xs);font-weight:700}.mapsw button[aria-pressed=true]{background:#e8eef1;color:#14232b}
+
 .mapwrap{touch-action:pan-y}.mapwrap.zm{touch-action:none;cursor:grab}.mapwrap.zm.drag{cursor:grabbing}
-.mapzb{position:absolute;top:60px;right:8px;z-index:2;display:grid;gap:6px}.mapzb button{display:flex;align-items:center;justify-content:center;width:42px;height:42px;min-height:0;margin:0;padding:0;border:0;border-radius:13px;background:rgba(15,26,32,.82);box-shadow:none;color:#fff}.mapzb button:disabled{opacity:.45}.mapzb .ic{width:20px;height:20px;stroke-width:2.6}
+.mapzb{position:absolute;top:8px;right:8px;z-index:2;display:grid;gap:6px}.mapzb button{display:flex;align-items:center;justify-content:center;width:42px;height:42px;min-height:0;margin:0;padding:0;border:0;border-radius:13px;background:rgba(15,26,32,.82);box-shadow:none;color:#fff}.mapzb button:disabled{opacity:.45}.mapzb .ic{width:20px;height:20px;stroke-width:2.6}
 .mapcr{position:absolute;right:6px;bottom:6px;z-index:1;padding:1px 7px;border-radius:6px;background:rgba(0,0,0,.5);color:#fff;font-size:10px;pointer-events:none}.mapcr[hidden]{display:none}.mapld{position:absolute;left:0;right:0;bottom:10px;pointer-events:none}.mapld[hidden]{display:none}
 .reg{cursor:pointer;outline:none;transition:opacity .2s,transform .2s}
 .reg path{stroke:#fff;stroke-width:calc(var(--u,1)*3px);stroke-linejoin:round;transition:stroke .2s,filter .2s}
@@ -1219,52 +1219,33 @@ function locSvg(u,vb){var s='';
     else L.forEach(function(p){t+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(p[3]?5*u:3.2*u)+'" fill="'+(p[3]?'var(--ink)':r.dc)+'" stroke-width="'+(1.3*u)+'"/>'});
     s+='<g class="loc'+(on?' on':'')+'" aria-hidden="true">'+t+'</g>'});
   return s}
-/* ===== Foto satelital y relieve (servicios de mapas de Esri) =====
+/* ===== Foto satelital (servicio de mapas de Esri) =====
    Las coordenadas del dibujo se pasan a longitud y latitud reales. Las imágenes se piden solo al abrir Lugares. */
-var satMode='sat',satC={},satT=0,satB=[-190,-250,1140,1500];
-try{if(localStorage.getItem('chunvis-mapa')==='rel')satMode='rel'}catch(e){}
-function satUrl(kind,b,w,h){if(kind==='rel'){var rk=Math.min(1,b[2]/.168/w);w=Math.max(64,Math.round(w*rk));h=Math.round(w/.76)}var X=function(x){return (-80.5090943+x*5.607522e-4).toFixed(6)},Y=function(y){return (-3.9569772-y*5.596517e-4).toFixed(6)};
-  return (kind==='rel'?'https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade':'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery')+
+var satC={},satT=0,satB=[-190,-250,1140,1500];
+function satUrl(b,w,h){var X=function(x){return (-80.5090943+x*5.607522e-4).toFixed(6)},Y=function(y){return (-3.9569772-y*5.596517e-4).toFixed(6)};
+  return 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery'+
     '/MapServer/export?bbox='+[X(b[0]),Y(b[1]+b[3]),X(b[0]+b[2]),Y(b[1])].join(',')+'&bboxSR=4326&imageSR=4326&size='+w+','+h+'&format=jpg&f=image'}
-function satImg(u,cors){return new Promise(function(ok,no){var i=new Image(),t=setTimeout(function(){no(new Error('lento'))},25000);if(cors)i.crossOrigin='anonymous';
+function satImg(u){return new Promise(function(ok,no){var i=new Image(),t=setTimeout(function(){no(new Error('lento'))},25000);
   i.onload=function(){clearTimeout(t);ok(i)};i.onerror=function(){clearTimeout(t);no(new Error('img'))};i.src=u})}
-// Une la foto con las sombras del relieve, con contraste parejo en cerros y llanos
-function satMix(a,b,w,h){var c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=w;c.height=h;
-  x.drawImage(b,0,0,w,h);var g=x.getImageData(0,0,w,h).data;x.drawImage(a,0,0,w,h);var im=x.getImageData(0,0,w,h),d=im.data,
-    q=Math.min(420,Math.round(48*Math.max(1,w/b.naturalWidth))),nx=Math.ceil(w/q),ny=Math.ceil(h/q),S=new Float32Array(nx*ny),Q=new Float32Array(nx*ny),N=new Float32Array(nx*ny),i,j,k,v;
-  for(j=0;j<h;j++)for(i=0;i<w;i++){v=g[(j*w+i)*4];k=(j/q|0)*nx+(i/q|0);S[k]+=v;Q[k]+=v*v;N[k]++}
-  for(k=0;k<N.length;k++){S[k]/=N[k];Q[k]=Math.sqrt(Math.max(0,Q[k]/N[k]-S[k]*S[k]))+7}
-  var T=new Float32Array(256);for(i=0;i<256;i++)T[i]=Math.min(1,Math.pow(i/255,.8)*1.12);
-  for(j=0;j<h;j++){var fy=Math.max(0,Math.min(ny-1,j/q-.5)),y0=fy|0,y1=Math.min(ny-1,y0+1),ty=fy-y0;
-    for(i=0;i<w;i++){var fx=Math.max(0,Math.min(nx-1,i/q-.5)),x0=fx|0,x1=Math.min(nx-1,x0+1),tx=fx-x0,
-        A=(1-tx)*(1-ty),B=tx*(1-ty),C=(1-tx)*ty,D=tx*ty,a0=y0*nx+x0,a1=y0*nx+x1,a2=y1*nx+x0,a3=y1*nx+x1,o=(j*w+i)*4,
-        m=S[a0]*A+S[a1]*B+S[a2]*C+S[a3]*D,e=Q[a0]*A+Q[a1]*B+Q[a2]*C+Q[a3]*D,z=Math.max(0,Math.min(1,.5+(g[o]-m)/e*.24));
-      for(k=0;k<3;k++){v=T[d[o+k]];d[o+k]=255*(z<.5?v*(.3+1.4*z):1-(1-v)*(1-(z-.5)*.75))}}}
-  x.putImageData(im,0,0);
-  return new Promise(function(ok,no){c.toBlob(function(bl){bl?ok(URL.createObjectURL(bl)):no(new Error('blob'))},'image/jpeg',.88)})}
-function satKey(b){return satMode+b.map(function(v){return v.toFixed(1)}).join()}
-function satGet(b){var k=satKey(b),c=satC[k];if(c)return c;c=satC[k]={b:b,s:0,m:satMode,t:++satT};
-  var w=b===satB?1368:1216,h=b===satB?1800:1600,A=satUrl('sat',b,w,h),R=satUrl('rel',b,w,h),J=satMode==='sat'?satImg(A).then(function(){c.u=[A]}):
-    Promise.all([satImg(A,true),satImg(R,true)]).then(function(m){return satMix(m[0],m[1],w,h)}).then(function(u){c.u=[u]})
-      .catch(function(){return Promise.all([satImg(A),satImg(R)]).then(function(){c.u=[A,R]})}).catch(function(){return satImg(A).then(function(){c.u=[A]})});
-  J.then(function(){c.s=1;satPaint()}).catch(function(){c.s=2;satPaint();if(b===satB&&curView()==='places')toast('No se pudo cargar la foto del mapa. Revisa tu internet.')});return c}
+function satKey(b){return b.map(function(v){return v.toFixed(1)}).join()}
+function satGet(b){var k=satKey(b),c=satC[k];if(c)return c;c=satC[k]={b:b,s:0,t:++satT};
+  var w=b===satB?1368:1216,h=b===satB?1800:1600,u=satUrl(b,w,h);
+  satImg(u).then(function(){c.u=u;c.s=1;satPaint()}).catch(function(){c.s=2;satPaint();if(b===satB&&curView()==='places')toast('No se pudo cargar la foto del mapa. Revisa tu internet.')});return c}
 function satPaint(){var svg=placesEl.querySelector('svg.map');if(!svg||document.querySelector('main').getAttribute('data-view')!=='places')return;
   var vb=mapView(),base=satGet(satB),L=[base],near=[],best=null;
-  for(var q in satC){var c0=satC[q];if(c0.m!==satMode||c0.b===satB||c0.s!==1)continue;var B=c0.b;
+  for(var q in satC){var c0=satC[q];if(c0.b===satB||c0.s!==1)continue;var B=c0.b;
     if(B[0]<vb[0]+vb[2]&&B[0]+B[2]>vb[0]&&B[1]<vb[1]+vb[3]&&B[1]+B[3]>vb[1])near.push(c0);
     if(B[0]<=vb[0]+.01&&B[1]<=vb[1]+.01&&B[0]+B[2]>=vb[0]+vb[2]-.01&&B[1]+B[3]>=vb[1]+vb[3]-.01&&B[2]<=vb[2]*2)best=c0}
   if(vb[2]<740&&!best){var e=.12;L.push(satGet([vb[0]-vb[2]*e,vb[1]-vb[3]*e,vb[2]*(1+2*e),vb[3]*(1+2*e)]))}
   // Las más cercanas van encima; se guardan pocas para no llenar la memoria del teléfono
   near.sort(function(a,b){return b.b[2]-a.b[2]});near=near.slice(-4);near.forEach(function(c){c.t=++satT;if(L.indexOf(c)<0)L.push(c)});L.sort(function(a,b){return b.b[2]-a.b[2]});
   var ks=Object.keys(satC).filter(function(k){return satC[k].s===1&&satC[k].b!==satB&&L.indexOf(satC[k])<0}).sort(function(a,b){return satC[a].t-satC[b].t});
-  while(ks.length>8){var kd=ks.shift();satC[kd].u.forEach(function(u){if(/^blob/.test(u))URL.revokeObjectURL(u)});delete satC[kd]}
-  var g=svg.querySelector('.st'),on=L.filter(function(c){return c.s===1}),k=satMode+on.map(function(c){return satKey(c.b)}).join('|');
-  if(g.getAttribute('data-k')!==k){g.setAttribute('data-k',k);g.innerHTML=on.map(function(c){return c.u.map(function(u,i){return '<image'+(i?' class="hs"':/^http/.test(u)?' filter="url(#luz)"':'')+' href="'+esc(u)+'" x="'+c.b[0]+'" y="'+c.b[1]+'" width="'+c.b[2]+'" height="'+c.b[3]+'" preserveAspectRatio="none"/>'}).join('')}).join('')}
+  while(ks.length>8){var kd=ks.shift();delete satC[kd]}
+  var g=svg.querySelector('.st'),on=L.filter(function(c){return c.s===1}),k=on.map(function(c){return satKey(c.b)}).join('|');
+  if(g.getAttribute('data-k')!==k){g.setAttribute('data-k',k);g.innerHTML=on.map(function(c){return '<image filter="url(#luz)" href="'+esc(c.u)+'" x="'+c.b[0]+'" y="'+c.b[1]+'" width="'+c.b[2]+'" height="'+c.b[3]+'" preserveAspectRatio="none"/>'}).join('')}
   svg.classList.toggle('sat',on.length>0);placesEl.querySelector('.mapcr').hidden=!on.length;placesEl.querySelector('.mapld').hidden=!L.some(function(c){return c.s===0})}
 // Al volver a Lugares se intenta otra vez lo que no cargó
 function satOpen(){for(var k in satC)if(satC[k].s===2)delete satC[k];satPaint()}
-placesEl.addEventListener('click',function(e){var b=e.target.closest('[data-mm]');if(!b)return;satMode=b.getAttribute('data-mm');try{localStorage.setItem('chunvis-mapa',satMode)}catch(x){}
-  Array.prototype.forEach.call(placesEl.querySelectorAll('[data-mm]'),function(q){q.setAttribute('aria-pressed',q===b)});satOpen()});
 function renderPlaces(){
   var by={otros:[]};RG.forEach(function(r){by[r.k]=[]});
   posts.slice().sort(function(a,b){return b.t-a.t}).forEach(function(p){by[regionOf(p)].push(p)});
@@ -1277,7 +1258,7 @@ function renderPlaces(){
   var lg=RG.slice().sort(function(a,b){return a.cab?-1:b.cab?1:a.n.localeCompare(b.n,'es')}).map(function(r){
     return '<button class="lg'+(sel===r.k?' on':'')+'" data-r="'+r.k+'"><i style="background:'+r.c+'"></i><span>'+r.n+'</span>'+(r.cab?'<small>Cabecera cantonal</small>':'')+'<b>'+by[r.k].length+'</b></button>'}).join('');
   if(by.otros.length)lg+='<button class="lg'+(sel==='otros'?' on':'')+'" data-r="otros"><i style="background:var(--line)"></i><span>Otros / sin lugar</span><b>'+by.otros.length+'</b></button>';
-  placesEl.innerHTML='<div class="atlas"><div class="mapwrap'+(vb[2]<750?' zm':'')+'">'+((sel&&sel!=='otros')||vbUser?'<button class="back" data-back><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Ver todo</button>':'')+'<svg class="map'+(sel?' sel':'')+'" viewBox="'+vbCur.join(' ')+'" style="--u:'+u.toFixed(4)+'" role="group" aria-label="Mapa de las parroquias de Zapotillo">'+DEFS+'<path class="topo" d="'+topo()+'" mask="url(#fade)"/><g class="st"></g><path class="dim" fill-rule="evenodd" d="M-900-900H1700V1900H-900Z'+RG.map(function(r){return r.dd}).join('')+'"/>'+rg+locSvg(u,vb)+'<text class="ctry" transform="translate(92,968) scale('+u.toFixed(4)+')">PERÚ</text>'+lb2+'</svg><div class="mapsw" role="group" aria-label="Tipo de mapa">'+[['sat','Satélite'],['rel','Relieve']].map(function(m){return '<button type="button" data-mm="'+m[0]+'" aria-pressed="'+(satMode===m[0])+'">'+m[1]+'</button>'}).join('')+'</div><div class="mapzb"><button type="button" data-mz="in" aria-label="Acercar"'+(vb[2]<=MZ_MIN+.01?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-mz="out" aria-label="Alejar"'+(vb[2]>=750?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div><span class="mapcr" hidden>Imágenes: Esri y colaboradores</span><div class="mapld" hidden>'+LDB+'</div></div>'+(sel&&sel!=='otros'?'<div class="pl-pp" id="plPP"></div>':'')+'</div>';
+  placesEl.innerHTML='<div class="atlas"><div class="mapwrap'+(vb[2]<750?' zm':'')+'">'+((sel&&sel!=='otros')||vbUser?'<button class="back" data-back><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Ver todo</button>':'')+'<svg class="map'+(sel?' sel':'')+'" viewBox="'+vbCur.join(' ')+'" style="--u:'+u.toFixed(4)+'" role="group" aria-label="Mapa de las parroquias de Zapotillo">'+DEFS+'<path class="topo" d="'+topo()+'" mask="url(#fade)"/><g class="st"></g><path class="dim" fill-rule="evenodd" d="M-900-900H1700V1900H-900Z'+RG.map(function(r){return r.dd}).join('')+'"/>'+rg+locSvg(u,vb)+'<text class="ctry" transform="translate(92,968) scale('+u.toFixed(4)+')">PERÚ</text>'+lb2+'</svg><div class="mapzb"><button type="button" data-mz="in" aria-label="Acercar"'+(vb[2]<=MZ_MIN+.01?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-mz="out" aria-label="Alejar"'+(vb[2]>=750?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div><span class="mapcr" hidden>Imágenes: Esri y colaboradores</span><div class="mapld" hidden>'+LDB+'</div></div>'+(sel&&sel!=='otros'?'<div class="pl-pp" id="plPP"></div>':'')+'</div>';
   animVB(placesEl.querySelector('svg.map'),vb);satPaint();plShow()}
 /* Personas de cada parroquia (debajo del mapa): según la parroquia que eligieron en ☰ › Región de la cuenta */
 var plUsers={},plReq={},IC_PIN='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
