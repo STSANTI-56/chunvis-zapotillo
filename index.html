@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-25-08';</script>
+<script>var APP_VER='2026-12-25-10';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -50,17 +50,17 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 80px}
 .map{display:block;width:100%;height:auto;max-height:80vh;font-family:inherit;user-select:none;-webkit-tap-highlight-color:transparent}
 .map .topo{fill:none;stroke:color-mix(in srgb,var(--ink) 20%,var(--bg));stroke-width:calc(var(--u,1)*2.2px);stroke-linecap:round}
 /* Mapa satelital. Mientras no carga la foto se ve el dibujo de colores */
-.mapwrap{overflow:hidden}.map .dim{display:none;fill:#06100c;fill-opacity:.5;pointer-events:none}.map.sat .dim{display:block}.map .st image{pointer-events:none}
-.map.sat .topo{display:none}.map.sat .reg path{fill-opacity:0;stroke:#fff}.map.sat .reg:hover path{filter:none}.map.sat .reg.on,.map.sat .loc.on{transform:none}.map.sat .reg:focus-visible path{stroke:var(--accent)}.map.sat .ctry{fill:#fff;opacity:.7}
+.mapwrap{overflow:hidden}.map .dim{display:none;fill:var(--bg);pointer-events:none}.map.sat .dim{display:block}.map .st image{pointer-events:none}
+.map.sat .topo{display:none}.map.sat .reg path{fill-opacity:0;stroke:#fff}.map.sat .reg:hover path{filter:none}.map.sat .reg.on,.map.sat .loc.on{transform:none}.map.sat .reg:focus-visible path{stroke:var(--accent)}
 .mapwrap{touch-action:pan-y}.mapwrap.zm{touch-action:none;cursor:grab}.mapwrap.zm.drag{cursor:grabbing}
-.mapzb{position:absolute;top:8px;right:8px;z-index:2;display:grid;gap:6px}.mapzb button{display:flex;align-items:center;justify-content:center;width:42px;height:42px;min-height:0;margin:0;padding:0;border:0;border-radius:13px;background:rgba(15,26,32,.82);box-shadow:none;color:#fff}.mapzb button:disabled{opacity:.45}.mapzb .ic{width:20px;height:20px;stroke-width:2.6}
+.mapzb{position:absolute;top:8px;right:8px;z-index:2;display:grid;gap:6px}.mapzb button{display:flex;align-items:center;justify-content:center;width:42px;height:42px;min-height:0;margin:0;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:rgba(15,26,32,.82);box-shadow:none;color:#fff}.mapzb button:disabled{opacity:.45}.mapzb .ic{width:20px;height:20px;stroke-width:2.6}
 .mapcr{position:absolute;right:6px;bottom:6px;z-index:1;padding:1px 7px;border-radius:6px;background:rgba(0,0,0,.5);color:#fff;font-size:10px;pointer-events:none}.mapcr[hidden]{display:none}.mapld{position:absolute;left:0;right:0;bottom:10px;pointer-events:none}.mapld[hidden]{display:none}
 .reg{cursor:pointer;outline:none;transition:opacity .2s,transform .2s}
 .reg path{stroke:#fff;stroke-width:calc(var(--u,1)*3px);stroke-linejoin:round;transition:stroke .2s,filter .2s}
 .reg:hover path{filter:brightness(1.06)}
 .reg:focus-visible path,.reg.on path{stroke:var(--accent)}
 .map.sel .reg:not(.on){opacity:.55}.reg.on,.loc.on{transform:translateY(calc(var(--u,1)*-6px))}.reg.on path{stroke-width:calc(var(--u,1)*4px)}
-.chip{pointer-events:none}.loc{pointer-events:none;transition:opacity .2s,transform .2s}.map.sel .loc:not(.on){opacity:.45}.loc circle{stroke:#fff}.loc .cb{fill:var(--ink)}.loc text{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-linejoin:round}.loc text.cb{font-weight:700}@media (prefers-reduced-motion:no-preference){.loc.on text{animation:lin .35s .3s both}@keyframes lin{from{opacity:0}to{opacity:1}}}.back{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:var(--t-sm)}.back .ic{width:18px;height:18px}.map .ctry{fill:var(--muted);font-weight:700;font-size:var(--t-xl);letter-spacing:6px;text-anchor:middle;opacity:.6}.chip rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}.chip text{fill:var(--ink);font-weight:700;font-size:var(--t-xl)}.chip .n{fill:var(--accent)}
+.chip{pointer-events:none}.map.sat .chip rect{fill:#0a1218;fill-opacity:.4;stroke:none;filter:none}.map.sat .chip text{fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.75);stroke-width:3px;stroke-linejoin:round}.loc{pointer-events:none;transition:opacity .2s,transform .2s}.map.sel .loc:not(.on){opacity:.45}.loc circle{stroke:#fff}.loc .cb{fill:var(--ink)}.loc text{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-linejoin:round}.loc text.cb{font-weight:700}@media (prefers-reduced-motion:no-preference){.loc.on text{animation:lin .35s .3s both}@keyframes lin{from{opacity:0}to{opacity:1}}}.back{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:var(--t-sm)}.back .ic{width:18px;height:18px}.map .chip rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}.chip text{fill:var(--ink);font-weight:700;font-size:var(--t-xl)}.chip .n{fill:var(--accent)}
 select#place{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
 main:not([data-view="pub"]) #composer{display:none!important}
 main:not([data-view="places"]) #places,main:not([data-view="places"]) #plTop,main[data-guest]:not([data-plf]) #plTop{display:none}
@@ -1109,24 +1109,26 @@ function locSvg(u,vb){var s='';
   return s}
 /* ===== Foto satelital (servicio de mapas de Esri) =====
    Las coordenadas del dibujo se pasan a longitud y latitud reales. Las imágenes se piden solo al abrir Lugares. */
-var satC={},satT=0,satB=[-190,-250,1140,1500];
+var satC={},satT=0,satB=[37,40,686,910]; // solo el cantón
 function satUrl(b,w,h){var X=function(x){return (-80.5090943+x*5.607522e-4).toFixed(6)},Y=function(y){return (-3.9569772-y*5.596517e-4).toFixed(6)};
   return 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery'+
     '/MapServer/export?bbox='+[X(b[0]),Y(b[1]+b[3]),X(b[0]+b[2]),Y(b[1])].join(',')+'&bboxSR=4326&imageSR=4326&size='+w+','+h+'&format=jpg&f=image'}
 function satImg(u){return new Promise(function(ok,no){var i=new Image(),t=setTimeout(function(){no(new Error('lento'))},25000);
   i.onload=function(){clearTimeout(t);ok(i)};i.onerror=function(){clearTimeout(t);no(new Error('img'))};i.src=u})}
 function satKey(b){return b.map(function(v){return v.toFixed(1)}).join()}
-function satGet(b){var k=satKey(b),c=satC[k];if(c)return c;c=satC[k]={b:b,s:0,t:++satT};
-  var w=b===satB?1368:1216,h=b===satB?1800:1600,u=satUrl(b,w,h);
+// Deja fuera de la foto lo que no es Zapotillo: así se descarga menos
+function satClip(b){var x=Math.max(b[0],satB[0]),y=Math.max(b[1],satB[1]),w=Math.min(b[0]+b[2],satB[0]+satB[2])-x,h=Math.min(b[1]+b[3],satB[1]+satB[3])-y;return w>1&&h>1?[x,y,w,h]:null}
+function satGet(b,k0){var k=satKey(b),c=satC[k];if(c)return c;c=satC[k]={b:b,s:0,t:++satT,z:k0||1.2};
+  var z=k0||1.2,w=Math.round(b[2]*z),h=Math.round(b[3]*z),u=satUrl(b,w,h);
   satImg(u).then(function(){c.u=u;c.s=1;satPaint()}).catch(function(){c.s=2;satPaint();if(b===satB&&curView()==='places')toast('No se pudo cargar la foto del mapa. Revisa tu internet.')});return c}
 function satPaint(){var svg=placesEl.querySelector('svg.map');if(!svg||document.querySelector('main').getAttribute('data-view')!=='places')return;
-  var vb=mapView(),base=satGet(satB),L=[base],near=[],best=null;
+  var vb=mapView(),base=satGet(satB),L=[base],near=[],best=null,cv=satClip(vb);
   for(var q in satC){var c0=satC[q];if(c0.b===satB||c0.s!==1)continue;var B=c0.b;
     if(B[0]<vb[0]+vb[2]&&B[0]+B[2]>vb[0]&&B[1]<vb[1]+vb[3]&&B[1]+B[3]>vb[1])near.push(c0);
-    if(B[0]<=vb[0]+.01&&B[1]<=vb[1]+.01&&B[0]+B[2]>=vb[0]+vb[2]-.01&&B[1]+B[3]>=vb[1]+vb[3]-.01&&B[2]<=vb[2]*2)best=c0}
-  if(vb[2]<740&&!best){var e=.12;L.push(satGet([vb[0]-vb[2]*e,vb[1]-vb[3]*e,vb[2]*(1+2*e),vb[3]*(1+2*e)]))}
+    if(cv&&B[0]<=cv[0]+.01&&B[1]<=cv[1]+.01&&B[0]+B[2]>=cv[0]+cv[2]-.01&&B[1]+B[3]>=cv[1]+cv[3]-.01&&c0.z>=1216/(vb[2]*1.24)*.6)best=c0}
+  if(vb[2]<740&&cv&&!best){var e=.12;L.push(satGet(satClip([vb[0]-vb[2]*e,vb[1]-vb[3]*e,vb[2]*(1+2*e),vb[3]*(1+2*e)]),1216/(vb[2]*1.24)))}
   // Las más cercanas van encima; se guardan pocas para no llenar la memoria del teléfono
-  near.sort(function(a,b){return b.b[2]-a.b[2]});near=near.slice(-4);near.forEach(function(c){c.t=++satT;if(L.indexOf(c)<0)L.push(c)});L.sort(function(a,b){return b.b[2]-a.b[2]});
+  near.sort(function(a,b){return a.z-b.z});near=near.slice(-4);near.forEach(function(c){c.t=++satT;if(L.indexOf(c)<0)L.push(c)});L.sort(function(a,b){return a.z-b.z});
   var ks=Object.keys(satC).filter(function(k){return satC[k].s===1&&satC[k].b!==satB&&L.indexOf(satC[k])<0}).sort(function(a,b){return satC[a].t-satC[b].t});
   while(ks.length>8){var kd=ks.shift();delete satC[kd]}
   var g=svg.querySelector('.st'),on=L.filter(function(c){return c.s===1}),k=on.map(function(c){return satKey(c.b)}).join('|');
@@ -1143,9 +1145,11 @@ function renderPlaces(){if(curView()!=='places'){drawP.places=1;return}drawP.pla
   RG.forEach(function(r){var n=by[r.k].length,on=sel===r.k;
     rg+='<g class="reg'+(on?' on':'')+'" data-r="'+r.k+'" tabindex="0" role="button" aria-pressed="'+on+'" aria-label="'+r.n+', '+n+(n===1?' foto':' fotos')+'"><path d="'+r.dd+'" fill="'+r.c+'"/></g>';
     if(zoom)return;
-    var w=r.n.length*13+46,x=-w/2,y=-18;
-    lb2+='<g class="chip" transform="translate('+r.lx+','+r.ly+') scale('+u.toFixed(4)+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="36" rx="18" filter="url(#cs)"/><circle cx="'+(x+19)+'" cy="0" r="7" fill="'+r.dc+'"/><text x="'+(x+34)+'" y="8">'+r.n+'</text></g>'});
-  placesEl.innerHTML='<div class="atlas"><div class="mapwrap'+(vb[2]<750?' zm':'')+'">'+((sel&&sel!=='otros')||vbUser?'<button class="back" data-back><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Ver todo</button>':'')+'<svg class="map'+(sel?' sel':'')+'" viewBox="'+vbCur.join(' ')+'" style="--u:'+u.toFixed(4)+'" role="group" aria-label="Mapa de las parroquias de Zapotillo">'+DEFS+'<path class="topo" d="'+topo()+'" mask="url(#fade)"/><g class="st"></g><path class="dim" fill-rule="evenodd" d="M-900-900H1700V1900H-900Z'+RG.map(function(r){return r.dd}).join('')+'"/>'+rg+locSvg(u,vb)+'<text class="ctry" transform="translate(92,968) scale('+u.toFixed(4)+')">PERÚ</text>'+lb2+(plPin?'<g class="upin" transform="translate('+plPin[0]+','+plPin[1]+') scale('+u.toFixed(5)+')"><path d="M0 0C-14-24-44-44-44-76a44 44 0 0 1 88 0C44-44 14-24 0 0z"/><circle cy="-76" r="16"/></g>':'')+'</svg><div class="mapzb"><button type="button" data-mz="in" aria-label="Acercar"'+(vb[2]<=MZ_MIN+.01?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-mz="out" aria-label="Alejar"'+(vb[2]>=750?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div><span class="mapcr" hidden>Imágenes: Esri y colaboradores</span><div class="mapld" hidden>'+LDB+'</div></div>'+(sel&&sel!=='otros'?'<div class="pl-pp" id="plPP"></div>':'')+'</div>';
+    var w=r.n.length*13+46,x=-w/2,y=-17;
+    lb2+='<g class="chip" transform="translate('+r.lx+','+r.ly+') scale('+u.toFixed(4)+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="34" rx="6" filter="url(#cs)"/><circle cx="'+(x+19)+'" cy="0" r="7" fill="'+r.dc+'"/><text x="'+(x+34)+'" y="8">'+r.n+'</text></g>'});
+  placesEl.innerHTML='<div class="atlas"><div class="mapwrap'+(vb[2]<750?' zm':'')+'">'+((sel&&sel!=='otros')||vbUser?'<button class="back" data-back><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Ver todo</button>':'')+'<svg class="map'+(sel?' sel':'')+'" viewBox="'+vbCur.join(' ')+'" style="--u:'+u.toFixed(4)+'" role="group" aria-label="Mapa de las parroquias de Zapotillo">'+DEFS+'<path class="topo" d="'+topo()+'" mask="url(#fade)"/><g class="st"></g><path class="dim" fill-rule="evenodd" d="M-900-900H1700V1900H-900Z'+RG.map(function(r){return r.dd}).join('')+'"/>'+rg+locSvg(u,vb)+''+lb2+(plPin?'<g class="upin" transform="translate('+plPin[0]+','+plPin[1]+') scale('+u.toFixed(5)+')"><path d="M0 0C-14-24-44-44-44-76a44 44 0 0 1 88 0C44-44 14-24 0 0z"/><circle cy="-76" r="16"/></g>':'')+'</svg><div class="mapzb"><button type="button" data-mz="in" aria-label="Acercar"'+(vb[2]<=MZ_MIN+.01?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-mz="out" aria-label="Alejar"'+(vb[2]>=750?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div><span class="mapcr" hidden>Imágenes: Esri y colaboradores</span><div class="mapld" hidden>'+LDB+'</div></div>'+(sel&&sel!=='otros'?'<div class="pl-pp" id="plPP"></div>':'')+'</div>';
+  // Cada cuadrito se ajusta al ancho real de su nombre
+  Array.prototype.forEach.call(placesEl.querySelectorAll('.chip'),function(c){var t=c.querySelector('text'),q=0;try{q=t.getBBox().width}catch(e){}if(!q)return;var w=q+44,b=c.querySelector('rect');b.setAttribute('width',w);b.setAttribute('x',-w/2);c.querySelector('circle').setAttribute('cx',-w/2+17);t.setAttribute('x',-w/2+31)});
   animVB(placesEl.querySelector('svg.map'),vb);satPaint();plShow()}
 /* Personas de cada parroquia (debajo del mapa): según la parroquia que eligieron en ☰ › Región de la cuenta */
 var plUsers={},plReq={},IC_PIN='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
@@ -1173,7 +1177,7 @@ function pick(t){var r=t.closest&&t.closest('[data-r]');if(r){var k=r.getAttribu
 (function(){var T={},G=null,moved=false,noClick=0;
   function svgEl(){return placesEl.querySelector('svg.map')}
   function show(v){var g=svgEl();if(!g)return;++vbTok;var u0=parseFloat(g.style.getPropertyValue('--u'))||1,u=v[2]/760,f=u/u0;vbCur=v;g.setAttribute('viewBox',v.map(function(n){return n.toFixed(3)}).join(' '));g.style.setProperty('--u',u.toFixed(5));
-    if(Math.abs(f-1)<.001)return;Array.prototype.forEach.call(g.querySelectorAll('.chip,.ctry,.upin'),function(c){c.setAttribute('transform',c.getAttribute('transform').replace(/scale\([^)]*\)/,'scale('+u.toFixed(5)+')'))});
+    if(Math.abs(f-1)<.001)return;Array.prototype.forEach.call(g.querySelectorAll('.chip,.upin'),function(c){c.setAttribute('transform',c.getAttribute('transform').replace(/scale\([^)]*\)/,'scale('+u.toFixed(5)+')'))});
     Array.prototype.forEach.call(g.querySelectorAll('.loc circle'),function(c){c.setAttribute('r',c.getAttribute('r')*f);c.setAttribute('stroke-width',c.getAttribute('stroke-width')*f)});
     Array.prototype.forEach.call(g.querySelectorAll('.loc text'),function(c){c.setAttribute('font-size',c.getAttribute('font-size')*f);c.setAttribute('stroke-width',c.getAttribute('stroke-width')*f)})}
   function pts(){return Object.keys(T).map(function(k){return T[k]})}
