@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-25-10';</script>
+<script>var APP_VER='2026-12-25-11';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -123,9 +123,6 @@ main[data-view="list"][data-fm="list"] .top-tabs{background:var(--bg)}main[data-
 .sd-tx{min-width:0;line-height:1.3}.sd-tx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--t-md);font-weight:600}.sd-tx b .shm{--o:0px;display:block;width:110px;height:13px;margin:4px 0;border-radius:4px}.sd-tx small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:var(--t-sm);font-variant-numeric:tabular-nums}.sd-tx small .ic{flex:none;width:15px;height:15px;color:var(--accent)}
 .sd-b{position:relative;display:grid;place-items:center;flex:none;width:42px;height:44px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--ink);cursor:pointer}.sd-b .ic{width:23px;height:23px}.sd-b.on{color:var(--accent)}.sd-b.on .ic{fill:currentColor}.sd-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.sd-av:focus-visible,.sd-b:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 #pfGrid.pf-lst{display:block}#pfGrid.pf-lst .empty{padding:36px 20px}#profile .pf-chips button[aria-checked=true] .ic.nf{fill:none;stroke-width:2.4}
-#prBody{position:relative}.pr-acts{position:absolute;right:-6px;top:12px;z-index:3;display:flex;gap:10px}
-.pr-ab{display:flex;align-items:center;justify-content:center;width:42px;height:42px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:rgba(10,16,20,.6);box-shadow:none;color:#fff;cursor:pointer}
-.pr-ab .ic{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8}.pr-ab.on .ic{fill:#ffd54f;stroke:#ffd54f}
 #prodView .pr-top{gap:8px;padding:6px 14px 12px}
 #prodView .pr-top #prBack{width:38px;height:38px;border:1px solid var(--line);border-radius:0;background:var(--bg)}#prodView .pr-top #prBack .ic{width:20px;height:20px;stroke-width:2}
 .pr-cats{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.pr-cats::-webkit-scrollbar{display:none}
@@ -414,13 +411,14 @@ button[aria-busy=true]{--bb:currentColor;background-image:linear-gradient(var(--
 .pr-bd{margin:0 -16px;padding:12px 16px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
 .pr-price{font-size:var(--t-xl);font-weight:400}
 .pr-name{font-size:var(--t-md)}
+#prBody .ph-h{margin:0 -16px;background:var(--surface);border-top:1px solid var(--line)}
+.pr-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pr-row .pr-price{flex:none}.pr-row .pr-pl,.pr-row .ubi{min-width:0}
+.pr-msg{display:flex;align-items:stretch;width:100%;min-height:48px;margin:12px 0 0;padding:0;overflow:hidden;border:1px solid #3557c9;border-radius:8px;background:rgba(80,120,255,.12);box-shadow:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pr-msg span{flex:1;min-width:0;align-self:center;padding:6px 12px;font-size:12.5px;line-height:1.35}
+.pr-msg b{display:flex;align-items:center;flex:none;gap:8px;padding:0 14px;background:#3557c9;color:#fff;font-size:14.5px;font-weight:600;white-space:nowrap}.pr-msg .ic{flex:none;width:19px;height:19px}
+@media (max-width:345px){.pr-msg span{padding:6px 8px;font-size:12px}.pr-msg b{padding:0 10px;gap:6px;font-size:13.5px}}
+.pr-msg:active b{background:#2b49ad}.pr-msg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pr-note{text-align:left;margin-top:8px}
-.pr-acts{right:-8px;top:12px;align-items:center;gap:10px}
-.pr-ab{width:40px;height:40px;background:rgba(0,0,0,.45)}
-.pr-ab .ic{width:21px;height:21px}
-.pr-av{display:block;width:40px;height:40px;min-height:0;margin:0;padding:0;border:1.5px solid #fff;border-radius:50%;overflow:hidden;background:#33414a;box-shadow:0 2px 8px rgba(0,0,0,.45);color:#cfd8dc;cursor:pointer}
-.pr-av img{display:block;width:100%;height:100%;object-fit:cover}
-.pr-av .ic{width:100%;height:100%;padding:8px;stroke:#cfd8dc}
 /* Botón para eliminar el chat, a la derecha del nombre */
 .ch-nm{flex:1;min-width:0}.ch-del{margin-left:auto;flex:none}.ch-del .ic{width:22px;height:22px}
 /* Modo invitado: sin botón Publicar ni botones de tu cuenta */
@@ -918,8 +916,9 @@ var IC={mark:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7
 var IC_CAL='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5.5h11A2.5 2.5 0 0 1 20 8v1.6H4V8a2.5 2.5 0 0 1 2.5-2.5zM4 11.2h16v6.3a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z" fill="currentColor" stroke="none"/><path d="M8.5 3.5v4M15.5 3.5v4"/></svg>';
 function fecha(t){var d=new Date(t);return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
 function sdName(uid){var u=userCache[uid];return u?esc(u.name||'@'+(u.user||'usuario')):userWait(uid)?SHM:'Usuario'}
-function postHead(p){var own=!!me&&p.uid===me.uid,sv=mySaves.has(p.id),u=userCache[p.uid],id=esc(p.id);
-  return '<div class="ph-h"><button type="button" class="sd-av" data-sdu="'+esc(p.uid)+'"><span class="sd-im">'+(u&&u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER)+'</span><span class="sd-tx"><b>'+sdName(p.uid)+'</b><small>'+IC_CAL+fecha(p.t)+'</small></span></button>'+
+function sdWho(p){var u=userCache[p.uid];return '<button type="button" class="sd-av" data-sdu="'+esc(p.uid)+'"><span class="sd-im">'+(u&&u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER)+'</span><span class="sd-tx"><b>'+sdName(p.uid)+'</b><small>'+IC_CAL+fecha(p.t)+'</small></span></button>'}
+function postHead(p){var own=!!me&&p.uid===me.uid,sv=mySaves.has(p.id),id=esc(p.id);
+  return '<div class="ph-h">'+sdWho(p)+
     (own||isAdmin?'<button type="button" class="sd-b" data-act="del" data-id="'+id+'" title="Eliminar">'+IC.trash+'<span>Eliminar</span></button>':'')+
     (!own&&me&&p.uid?'<button type="button" class="sd-b" data-act="msg" data-id="'+id+'" title="Mensaje">'+IC_CHAT+'<span>Mensaje</span></button>':'')+
     '<button type="button" class="sd-b'+(sv?' on':'')+'" data-act="fav" data-id="'+id+'" aria-pressed="'+sv+'" title="Guardar">'+IC.mark+'<span>'+(sv?'Guardado':'Guardar')+'</span></button></div>'}
@@ -947,8 +946,8 @@ document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&
 function galNear(t){var i=t.clientWidth?Math.round(t.scrollLeft/t.clientWidth):0;[i,i+1].forEach(function(k){var x=t.children[k];if(x&&x.matches('img.lz:not(.ok)')&&!mFail[x.getAttribute('data-id')])lzLoad(x)});if(t.children[0])phOv(t.children[0])}
 document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.mg-trk');if(t)galNear(t)});
 // Botón con la parroquia y el barrio: abre Lugares ya acercado a ese sitio
-function ubiBtn(p){if(regionOf(p)==='otros')return '<span>'+esc(p.place)+'</span>';
-  return '<button type="button" class="ubi" data-ubi="'+esc(p.id)+'" aria-label="Ver en el mapa: '+esc(p.place)+'"><i><svg class="ic wv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.9A4.1 4.1 0 0 0 7.9 11c0 .8.2 1.4.6 2.1l3 5.1a.6.6 0 0 0 1 0l3-5.1c.4-.7.6-1.3.6-2.1A4.1 4.1 0 0 0 12 6.9zm0 2a2 2 0 1 1 0 4.1 2 2 0 0 1 0-4.1z" fill="currentColor" stroke="none"/><path d="M6.2 7.5a5 5 0 0 0 0 7M17.8 7.5a5 5 0 0 1 0 7M3.8 5.9a7.4 7.4 0 0 0 0 10.2M20.2 5.9a7.4 7.4 0 0 1 0 10.2"/></svg></i><span>'+esc(p.place)+'</span></button>'}
+function ubiBtn(p,tx){if(regionOf(p)==='otros')return '<span>'+esc(tx||p.place)+'</span>';
+  return '<button type="button" class="ubi" data-ubi="'+esc(p.id)+'" aria-label="Ver en el mapa: '+esc(p.place)+'"><i><svg class="ic wv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.9A4.1 4.1 0 0 0 7.9 11c0 .8.2 1.4.6 2.1l3 5.1a.6.6 0 0 0 1 0l3-5.1c.4-.7.6-1.3.6-2.1A4.1 4.1 0 0 0 12 6.9zm0 2a2 2 0 1 1 0 4.1 2 2 0 0 1 0-4.1z" fill="currentColor" stroke="none"/><path d="M6.2 7.5a5 5 0 0 0 0 7M17.8 7.5a5 5 0 0 1 0 7M3.8 5.9a7.4 7.4 0 0 0 0 10.2M20.2 5.9a7.4 7.4 0 0 1 0 10.2"/></svg></i><span>'+esc(tx||p.place)+'</span></button>'}
 function postCard(p){
     return '<article class="post'+(p.audio?' has-au':'')+'">'+postHead(p)+'<div class="bio-ph">'+phGal(p,'ph',p.caption||'Foto publicada')+musBtn(p)+'</div>'+
     '<div class="meta">'+auBtn(p)+(p.caption?'<p>'+esc(p.caption)+'</p>':'')+
@@ -1033,7 +1032,7 @@ document.getElementById('publish').onclick=function(){if(tpStop('foto'))return;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!mzEd.hidden){mzClose();return}if(typeof asClose==='function')asClose();if(typeof edClose==='function'&&!document.getElementById('pfEditor').hidden)edClose();locClose();if(typeof closeDD==='function')closeDD()}});
 
 function setView(v){if(typeof navLater==='function')navLater();if(v!=='pub'&&typeof shEdit!=='undefined'&&shEdit)shReset();if(v==='prod'&&typeof prodRender==='function')setTimeout(prodRender,0);if(typeof auStop==='function')auStop();musLast='';if(v!=='chat'&&typeof skHush==='function')skHush(true);document.querySelector('main').setAttribute('data-view',v);if(typeof drawP!=='undefined'&&drawP&&drawP[v]){if(v==='places')renderPlaces();else if(v==='profile')renderProfile();else if(v==='list'&&typeof fotoRender==='function')fotoRender()}if(v==='places'&&typeof satOpen==='function')satOpen();document.body.classList.toggle('in-prod',v==='prod');
-  var vv=v==='prod'?'list':v==='pfposts'?(typeof ppSrc!=='undefined'&&ppSrc?'list':'profile'):v==='profile'&&typeof pfU!=='undefined'&&pfU?'list':v==='chat'?'msgs':v==='admin'||v==='places'&&(plFrom||!guest)?(plFrom&&plFrom.src?'list':'profile'):v;document.querySelectorAll('#tabs button').forEach(function(b){var on=b.getAttribute('data-v')===vv;b.setAttribute('aria-selected',on);b.classList.toggle('on',on)})}
+  var vv=v==='prod'?'list':v==='pfposts'?(typeof ppSrc!=='undefined'&&ppSrc?'list':'profile'):v==='profile'&&typeof pfU!=='undefined'&&pfU?'list':v==='chat'?'msgs':v==='admin'||v==='places'&&(plFrom||!guest)?(plFrom&&(plFrom.src||plFrom.prod)?'list':'profile'):v;document.querySelectorAll('#tabs button').forEach(function(b){var on=b.getAttribute('data-v')===vv;b.setAttribute('aria-selected',on);b.classList.toggle('on',on)})}
 document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=b.getAttribute('data-v');if(v==='pub'){if(banStop())return;var k=tpKind();if(!k){tpStop('foto');return}pubOpen(k);return}plDrop();if(pfU){pfU=null;ppSrc=null;uvReq=++uvSeq}
   if(v==='list'){var was=document.querySelector('main').getAttribute('data-view')==='list';setView('list');window.scrollTo(0,0);if(was){var lc=lm==='tienda'?shopList:fotoList;try{lc.scrollTo({top:0,behavior:'smooth'})}catch(x){lc.scrollTop=0}}return}if(v==='msgs'){msOpen();return}if(v==='profile')renderProfile();setView(v)});
 var placesEl=document.getElementById('places');
@@ -1424,7 +1423,7 @@ function prodPics(p,again){if(!F)return;if(!p.imgs)p.imgs=[];
   for(var k=0;k<(p.n||1);k++)(function(k){var mid=k?p.id+'_'+(k+1):p.id;if((k?p.imgs[k]:p.img)||(mFail[mid]&&!again))return;
     mediaGet(mid).then(function(src){if(!src)return;if(k)p.imgs[k]=src;else p.img=src})})(k)}
 var IC_PEN='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>';
-function prodRender(){var p=prodCur,el=document.getElementById('prBody');if(!p){el.innerHTML='';return}var own=me&&p.uid===me.uid,u=userCache[p.uid]||{},nm=u.user?'@'+u.user:'esta persona';
+function prodRender(){var p=prodCur,el=document.getElementById('prBody');if(!p){el.innerHTML='';return}var own=me&&p.uid===me.uid,ub;
   if(!userCache[p.uid])fetchUser(p.uid).then(function(){if(prodCur===p&&curView()==='prod')prodRender()});
   var pc=document.getElementById('prCats');pc.innerHTML=SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(c===p.cat)+'" data-prc="'+esc(c)+'">'+esc(catName(c))+'</button>'}).join('');
   var on=pc.querySelector('[aria-checked=true]');pc.scrollLeft=on?Math.max(0,on.offsetLeft-pc.offsetLeft-60):0;
@@ -1432,18 +1431,16 @@ function prodRender(){var p=prodCur,el=document.getElementById('prBody');if(!p){
   for(var k=0;k<n;k++){var md=k?p.id+'_'+(k+1):p.id,full=(k?p.imgs&&p.imgs[k]:p.img)||mediaDone[md],sr=full||(k?PH_NONE:p.th||PH_NONE);pics+='<img class="pr-img'+(full?'':' lz')+'" data-id="'+esc(md)+'" data-k="'+k+'" src="'+sr+'" alt="'+(n>1?'Foto '+(k+1)+' de '+n:'')+'">'}
   el.setAttribute('data-pid',p.id);
   var tt=document.getElementById('prTitle');tt.className='pub-title';tt.textContent=p.cat?catName(p.cat):'Producto';
-  // Botones arriba a la derecha, como en «Mi fauna»: perfil, mensaje y guardar (en tus productos: editar, eliminar y guardar)
-  el.innerHTML='<div class="pr-acts">'+
-    (!own?'<button type="button" class="pr-av" data-pruser="'+esc(p.uid)+'" aria-label="Perfil de '+esc(nm)+'" title="Perfil de '+esc(nm)+'">'+(u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER)+'</button>':'')+
-    (!own&&me?'<button type="button" class="pr-ab" data-prchat aria-label="Enviar mensaje a '+esc(nm)+'" title="Mensaje">'+IC_CHAT+'</button>':'')+
-    (own?'<button type="button" class="pr-ab" data-predit aria-label="Editar producto" title="Editar">'+IC_PEN+'</button>':'')+
-    (own||isAdmin?'<button type="button" class="pr-ab" data-prdel aria-label="Eliminar producto" title="Eliminar">'+IC.trash+'</button>':'')+
-    '<button type="button" class="pr-ab'+(sv?' on':'')+'" data-prsave aria-pressed="'+sv+'" aria-label="'+(sv?'Quitar de guardados':'Guardar')+'" title="'+(sv?'Guardado':'Guardar')+'">'+IC.mark+'</button></div>'+
+  // Franja igual que en las fotos: quién lo vende, la fecha y los botones
+  ub=ubiBtn(p,p.barrio||p.parish);if(ub.indexOf('<button'))ub='<div class="pr-pl">'+IC_PIN+ub+'</div>';
+  el.innerHTML='<div class="ph-h">'+sdWho(p)+
+    (own?'<button type="button" class="sd-b" data-predit title="Editar">'+IC_PEN+'<span>Editar</span></button>':'')+
+    (own||isAdmin?'<button type="button" class="sd-b" data-prdel title="Eliminar">'+IC.trash+'<span>Eliminar</span></button>':'')+
+    '<button type="button" class="sd-b'+(sv?' on':'')+'" data-prsave aria-pressed="'+sv+'" title="Guardar">'+IC.mark+'<span>'+(sv?'Guardado':'Guardar')+'</span></button></div>'+
     '<div class="pr-gal"><div class="pr-trk">'+pics+'</div>'+(n>1?'<span class="pr-cnt" aria-hidden="true">1/'+n+'</span>':'')+'</div>'+
-    '<div class="pr-bd"><div class="pr-price">'+fmtPrice(p.price)+'</div><div class="pr-name">'+esc(p.name)+'</div>'+
-    '<div class="pr-pl">'+IC_PIN+'<span>'+esc([p.parish,p.barrio].filter(Boolean).join(' · '))+'</span></div>'+
+    '<div class="pr-bd"><div class="pr-row"><div class="pr-price">'+fmtPrice(p.price)+'</div>'+ub+'</div><div class="pr-name">'+esc(p.name)+'</div>'+
     (p.desc?'<p class="pr-ds">'+esc(p.desc)+'</p>':'')+
-    (own?'':'<p class="pr-note">El pago y la entrega se acuerdan por mensaje.</p>')+'</div>';
+    (own?'':me?'<button type="button" class="pr-msg" data-prchat><span>El pago y la entrega se acuerdan por mensaje</span><b>'+IC_CHAT+'Enviar mensaje</b></button>':'<p class="pr-note">El pago y la entrega se acuerdan por mensaje.</p>')+'</div>';
   var tk=el.querySelector('.pr-trk');if(tk&&ox){tk.scrollLeft=ox;prCount(tk)}if(tk&&tk.children[0])phOv(tk.children[0]);if(n>1)prodPics(p)}
 function prCount(tk){var c=tk.parentNode.querySelector('.pr-cnt');if(!c)return;var n=tk.children.length,i=Math.round(tk.scrollLeft/Math.max(1,tk.clientWidth));c.textContent=Math.min(n,Math.max(1,i+1))+'/'+n;phOv(tk.children[0])}
 document.getElementById('prBody').addEventListener('scroll',function(e){if(e.target.classList&&e.target.classList.contains('pr-trk'))prCount(e.target)},true);
@@ -1453,11 +1450,10 @@ function prodClose(){var L=prodStack.pop()||{prev:'list',y:0},v=L.prev&&L.prev!=
 document.getElementById('prBack').addEventListener('click',prodClose);
 document.getElementById('prCats').addEventListener('click',function(e){var b=e.target.closest('[data-prc]');if(!b)return;var c=b.getAttribute('data-prc');
   prodStack=[];prodCur=null;shopCat=c;shopList.scrollTop=0;lmSet('tienda');setView('list');shopRender();shopSub(c);window.scrollTo(0,0)});
-document.getElementById('prodView').addEventListener('click',function(e){var p=prodCur,b;if(!p)return;
+document.getElementById('prodView').addEventListener('click',function(e){var p=prodCur;if(!p)return;
   if(e.target.closest('[data-prsave]')){togglePSave(p);return}
   if(e.target.closest('[data-predit]')){prEdit(p);return}
   if(e.target.closest('[data-prdel]')){askSheet('¿Eliminar este producto?\nNo se puede deshacer.','Eliminar',function(){deleteProduct(p).then(function(ok){if(ok&&prodCur===p)prodClose()})});return}
-  if((b=e.target.closest('[data-pruser]'))){openUser(b.getAttribute('data-pruser'));return}
   if(e.target.closest('[data-prchat]'))chatOpen(p.uid,'prod_'+p.id)});
 document.getElementById('chBody').addEventListener('click',function(e){var c=e.target.closest('.ch-post[data-prid]');if(c)prodOpen(c.getAttribute('data-prid'))});
 // Guardar productos (psaves/{producto}_{persona})
@@ -1805,15 +1801,18 @@ function msRender(){var L=chatAll().filter(chatShown).sort(function(a,b){return 
 document.getElementById('pfMapBtn').addEventListener('click',function(){plDrop();setView('places');window.scrollTo(0,0)});
 function plDrop(){if(!plFrom)return;plFrom=null;plPin=null;sel=null;vbUser=null;document.querySelector('main').removeAttribute('data-plf');document.getElementById('plBack').setAttribute('aria-label','Volver al perfil');renderPlaces()}
 // Abre el mapa en el lugar de la publicación y recuerda dónde estaba para volver
-function ubiOpen(id,btn){var p=getPost(id);if(!p||!p.place)return;var k=regionOf(p);if(k==='otros')return;
+function ubiOpen(id,btn){var pr=curView()==='prod'&&prodCur&&prodCur.id===id?prodCur:null,p=pr||getPost(id);if(!p||!p.place)return;var k=regionOf(p);if(k==='otros')return;
   var br=p.place.split(' · ').slice(1).join(' · ').trim(),L=LOC[k]||[],n=nrm(br||p.place.split(' · ')[0]),q=L.filter(function(x){return nrm(x[2])===n})[0],art=btn.closest('article');
   if(typeof auStop==='function')auStop();
   plFrom={id:id,lv:navWant(),src:ppSrc,u:pfU,k:ppK,y:ppY,prev:uvPrev,uy:uvY,req:uvReq,top:art?art.getBoundingClientRect().top:0};
+  if(pr){var tk=document.querySelector('#prBody .pr-trk');plFrom.prod={y:window.scrollY,x:tk?tk.scrollLeft:0,u:uvSnap()}}
   sel=k;plPin=q?[q[0],q[1]]:null;vbUser=q?mapClamp(q[0]-55,q[1]-55/.76,110):null;
-  document.querySelector('main').setAttribute('data-plf','');document.getElementById('plBack').setAttribute('aria-label','Volver a la publicación');
+  document.querySelector('main').setAttribute('data-plf','');document.getElementById('plBack').setAttribute('aria-label',pr?'Volver al producto':'Volver a la publicación');
   setView('places');renderPlaces();window.scrollTo(0,0);if(!q&&br)toast('«'+br+'» no está en el mapa. Te muestro '+plName(k)+'.')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ubi]');if(b)ubiOpen(b.getAttribute('data-ubi'),b)});
-function plClose(){var f=plFrom;if(f){plDrop();uvPrev=f.prev;uvY=f.uy;ppY=f.y;
+function plClose(){var f=plFrom;if(f){plDrop();
+    if(f.prod){uvPut(f.prod.u);setView('prod');var tk=document.querySelector('#prBody .pr-trk');if(tk){tk.scrollLeft=f.prod.x;prCount(tk)}window.scrollTo(0,f.prod.y);return}
+    uvPrev=f.prev;uvY=f.uy;ppY=f.y;
     // Si desde el mapa se abrió a otra persona, se vuelve a cargar el perfil de antes
     if(f.src&&!f.src.pub&&uvReq!==f.req){setView(f.prev);openUser(f.src.uid);return}
     ppSrc=f.src;pfU=f.u;ppK=f.k;setView('pfposts');ppRender();
@@ -1844,9 +1843,11 @@ if(window.visualViewport){visualViewport.addEventListener('resize',function(){vv
 var chBk=null;
 function chProfile(){if(!chatU||curView()!=='chat')return;var o=chatU;chIn.blur();skPanelSet(false);
   if(chatPrev==='profile'&&pfU===o){chClose();return} // ya venías de su perfil
-  chBk={pfU:pfU,ppSrc:ppSrc,ppK:ppK,prev:uvPrev,y:uvY,tab:uvTab,f:uvF,posts:uvPosts,prods:uvProds,psaved:uvPSaved,saved:uvSaved,saves:uvSaves,cover:uvCover,map:uvMap,req:uvReq,stack:prodStack.slice(),prod:prodCur};
+  chBk=uvSnap();
   pfU=null;ppSrc=null;openUser(o)}
-function chBkBack(){var b=chBk;if(!b)return;chBk=null;pfU=b.pfU;ppSrc=b.ppSrc;ppK=b.ppK;uvPrev=b.prev;uvY=b.y;uvTab=b.tab;uvF=b.f;uvPosts=b.posts;uvProds=b.prods;uvPSaved=b.psaved;uvSaved=b.saved;uvSaves=b.saves;uvCover=b.cover;uvMap=b.map;uvReq=b.req;prodStack=b.stack;prodCur=b.prod}
+function uvSnap(){return {pfU:pfU,ppSrc:ppSrc,ppK:ppK,prev:uvPrev,y:uvY,tab:uvTab,f:uvF,posts:uvPosts,prods:uvProds,psaved:uvPSaved,saved:uvSaved,saves:uvSaves,cover:uvCover,map:uvMap,req:uvReq,stack:prodStack.slice(),prod:prodCur}}
+function uvPut(b){pfU=b.pfU;ppSrc=b.ppSrc;ppK=b.ppK;uvPrev=b.prev;uvY=b.y;uvTab=b.tab;uvF=b.f;uvPosts=b.posts;uvProds=b.prods;uvPSaved=b.psaved;uvSaved=b.saved;uvSaves=b.saves;uvCover=b.cover;uvMap=b.map;uvReq=b.req;prodStack=b.stack;prodCur=b.prod}
+function chBkBack(){var b=chBk;if(!b)return;chBk=null;uvPut(b)}
 // Si desde ese perfil te vas a otra parte, el chat se cierra del todo
 function chBkDrop(){if(!chBk)return;chBk=null;if(uvPrev==='chat')uvPrev='list';if(chatUnsub){chatUnsub();chatUnsub=null}chatU=null;chatPid=null;chatMsgs=null;chBody.innerHTML='';skNodes={}}
 document.getElementById('chWho').addEventListener('click',chProfile);
