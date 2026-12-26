@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-25-12';</script>
+<script>var APP_VER='2026-12-25-14';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -476,7 +476,7 @@ main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMapBtn,main[data-guest
   <section class="composer on phs" id="composer">
     <div class="pub-kind" role="radiogroup" aria-label="Tipo de publicación"><button type="button" role="radio" data-pk="foto">Panorama</button><button type="button" role="radio" data-pk="fauna">Fauna</button><button type="button" role="radio" data-pk="flora">Flora</button></div>
     <div class="media-row"><div class="thumbs" id="thumbs"></div>
-    <label class="drop" id="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir fotos o un video<small>Hasta 12 · del video, 3 segundos</small><input type="file" id="file" accept="image/*,video/*" multiple></label></div>
+    <label class="drop" id="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Elegir fotos o videos<small>Hasta 12 · máximo 4 videos</small><input type="file" id="file" accept="image/*,video/*" multiple></label></div>
     <input type="hidden" id="place" value="">
     <div class="loc-opts" id="locBox">
       <div class="ff" data-k="parish"><label class="req" id="parishLbl">Parroquia - obligatorio *</label><button type="button" class="ddbtn blank" id="parishBtn" aria-haspopup="listbox" aria-labelledby="parishLbl"></button><svg class="chev" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11 14l5 5 5-5" style="fill:currentColor"/></svg><div class="dlist" role="listbox" id="parishList" data-title="Parroquia" aria-label="Parroquia" hidden></div></div>
@@ -1022,13 +1022,14 @@ function phDraw(){pending=phL;bioImg=phL.length?'1':'';
 async function phAuto(){if(!phL.length){fmtV=0;fmtU=false;return}if(fmtU)return;var a=phL[0],b=await bestFmt(a.src);if(phL[0]===a&&!fmtU){fmtO=b[0];fmtV=b[1]}}
 function phUncut(x){x.img=x.src;x.th=x.th0;delete x.ed;delete x.fm}
 function phPano(){return document.querySelector('main').getAttribute('data-pm')==='foto'}
+var CL_MAX=4;
+function phVids(no){return phL.filter(function(x){return x.clip&&x!==no}).length}
 function isVid(f){return f.type.indexOf('video/')===0}
 async function phAdd(list){var all=Array.prototype.slice.call(list),vids=phPano()?all.filter(isVid):[],arr=all.filter(function(f){return f.type.indexOf('image/')===0}),tok=phTok;
   if(!arr.length&&!vids.length){toast(phPano()?'Elige una foto o un video.':'Elige un archivo de imagen.');return}
-  if(vids.length&&(vids.length>1||phL.some(function(x){return x.clip})))toast('Solo se puede un video por publicación.');
-  if(phL.some(function(x){return x.clip}))vids=[];if(vids.length){vids=[vids[0]];arr=arr.concat(vids)}var max=phMax(),room=max-phL.length;
+  var vr=CL_MAX-phVids();if(vids.length>vr){toast('Máximo '+CL_MAX+' videos por publicación.');vids=vids.slice(0,Math.max(0,vr))}arr=arr.concat(vids);if(!arr.length)return;var max=phMax(),room=max-phL.length;
   if(arr.length>room){toast('Máximo '+max+' fotos en '+({foto:'Panorama',fauna:'Fauna',flora:'Flora'}[document.querySelector('main').getAttribute('data-pm')]||'esta publicación')+'.');arr=arr.slice(0,Math.max(0,room))}
-  phBusy++;try{for(var i=0;i<arr.length;i++){var x=null;if(isVid(arr[i])){await phAuto();x=await clOpen(arr[i],0);if(tok!==phTok)return;if(!x)continue}
+  var vq=arr.filter(isVid).length,vn=0;phBusy++;try{for(var i=0;i<arr.length;i++){var x=null;if(isVid(arr[i])){await phAuto();x=await clOpen(arr[i],0,vq>1?'Video '+(++vn)+' de '+vq:'');if(tok!==phTok)return;if(!x)continue}
     else try{x=await phNew(arr[i])}catch(e){}
     if(tok!==phTok)return;if(!x){toast('No se pudo leer una foto.');continue}if(phL.length<max){phL.push(x);phDraw()}}
     await phAuto()}finally{phBusy--}}
@@ -1037,7 +1038,7 @@ function phClear(){if(typeof clClose==='function'&&CL)clClose();if(typeof musSet
 async function phReady(f){var o=[];for(var i=0;i<phL.length;i++){var x=phL[i];if(x.clip){o.push([x.img,x.th0]);continue}if(x.fm&&Math.abs(x.fm-f)<.001){o.push([x.img,x.th]);continue}
     var c=await cropPhoto(x.src,f,.5,.5);o.push(c||[x.src,x.th0])}return o}
 phRep.addEventListener('change',async function(){var f=phRep.files[0],a=phL[phRepI];phRep.value='';if(!f||!a)return;var vd=phPano()&&isVid(f);if(!vd&&f.type.indexOf('image/')!==0){toast('Elige un archivo de imagen.');return}
-  if(vd&&phL.some(function(o){return o.clip&&o!==a})){toast('Solo se puede un video por publicación.');return}
+  if(vd&&phVids(a)>=CL_MAX){toast('Máximo '+CL_MAX+' videos por publicación.');return}
   var x;phBusy++;try{x=await (vd?clOpen(f,0):phNew(f));if(!x)return}catch(e){toast('No se pudo leer la foto.');return}finally{phBusy--}var i=phL.indexOf(a);if(i<0)return;phL[i]=x;phDraw();phAuto()});
 var CR_POST={get:function(){return phL},ratio:phFmt,ratios:function(){return document.querySelector('main').getAttribute('data-pm')==='foto'?FM[fmtO]:null},
   done:function(i,x,f){x.fm=f;x.th0=phL[i].th0;phL[i]=x;if(document.querySelector('main').getAttribute('data-pm')==='foto'&&Math.abs(f-fmtV)>.001){fmtV=f;fmtU=true;phL.forEach(function(o){if(o.fm&&Math.abs(o.fm-f)>.001)phUncut(o)})}phDraw()}};
@@ -1054,7 +1055,7 @@ function clSay(t,p){clLd.hidden=!t;clLd.classList.toggle('w',p==null);clLd.first
 function clWait(el,ev,ms){return new Promise(function(res,rej){var t=setTimeout(function(){off();rej(new Error('t'))},ms);function ok(){off();res()}function no(){off();rej(new Error('v'))}function off(){clearTimeout(t);el.removeEventListener(ev,ok);el.removeEventListener('error',no)}el.addEventListener(ev,ok);el.addEventListener('error',no)})}
 async function clSeek(v,t,ms){if(Math.abs(v.currentTime-t)<.01&&v.readyState>1&&!v.seeking)return;var w=clWait(v,'seeked',ms||4000);v.currentTime=t;await w}
 // Abre el video y devuelve lo elegido (o nada si se cancela)
-function clOpen(f,a){return new Promise(function(res){var tok=++clTok,url=URL.createObjectURL(f);CL={f:f,url:url,a:a||0,d:CL_D,dur:0,res:res,want:true,drag:null,rec:false};
+function clOpen(f,a,nt){return new Promise(function(res){clEd.querySelector('.ed-t').textContent=nt||'Elegir 3 segundos';var tok=++clTok,url=URL.createObjectURL(f);CL={f:f,url:url,a:a||0,d:CL_D,dur:0,res:res,want:true,drag:null,rec:false};
   clOkB.disabled=true;clOkB.textContent='Listo';document.getElementById('clFr').innerHTML='';document.getElementById('clT').textContent='';document.getElementById('clD').textContent='';clW.hidden=true;clBtn();clSay('Abriendo el video…');
   clEd.hidden=false;navLater();clV.muted=true;clV.src=url;clV.load();
   (async function(){if(clV.readyState<1)await clWait(clV,'loadedmetadata',15000);
@@ -2644,7 +2645,12 @@ function musSeek(){var c=musLoad?null:musCut();if(c&&auEl.readyState>0&&(auEl.cu
 ['loadedmetadata','playing'].forEach(function(v){auEl.addEventListener(v,musSeek)});
 function musBar(b,v){var i=b.querySelector('.mz-pb i');if(i)i.style.transform='scaleX('+v+')'}
 auEl.addEventListener('timeupdate',function(){if(!auCur||musLoad||!auEl.duration)return;var c=musCut(),t=auEl.currentTime,a=c?c.s:0,z=c?c.e:auEl.duration;
-  if(c&&!auEl.paused&&t>=z){if(mzTrim)try{auEl.currentTime=a}catch(x){}else auEl.pause()}mzHead(t);Array.prototype.forEach.call(document.querySelectorAll('[data-mus].cur'),function(b){musBar(b,Math.max(0,Math.min(1,(t-a)/(z-a))))})});
+  if(c&&!auEl.paused&&t>=z){if(mzTrim)try{auEl.currentTime=a}catch(x){}else if(auCur.indexOf('mus:')===0)musLoop();else auEl.pause()}mzHead(t);Array.prototype.forEach.call(document.querySelectorAll('[data-mus].cur'),function(b){musBar(b,Math.max(0,Math.min(1,(t-a)/(z-a))))})});
+// La canción de una publicación se repite sola mientras se está viendo. Si su enlace ya venció, se pide otro.
+function musLoop(){var k=auCur,p=getPost(k.slice(4)),m=p&&p.mus,c;if(!m){auStop();return}musQuiet=true;c=musUrl[m.id];
+  if(!c||c.x<=Date.now()){auEl.pause();auCur='';musPlay(k,m.id);return}
+  try{auEl.currentTime=m.e?m.s:0}catch(x){}if(auEl.paused||auEl.ended)auPlay()}
+auEl.addEventListener('ended',function(){if(!musLoad&&auCur.indexOf('mus:')===0)musLoop()});
 // Pregunta a Deezer dentro de un marco aislado: su código nunca toca la app ni la cuenta
 function dzAsk(path){return new Promise(function(ok,no){var f=document.createElement('iframe'),t=setTimeout(function(){end(null)},12000),S='scr'+'ipt';
   function end(d){clearTimeout(t);window.removeEventListener('message',on);f.remove();if(d&&d.error&&d.error.code===800)ok({});else if(d&&!d.error)ok(d);else no(new Error('deezer'))}
@@ -2757,7 +2763,9 @@ mzL.addEventListener('click',function(e){if(e.target.closest('[data-mzre]')){mzF
 mzBar.addEventListener('click',function(e){if(e.target.closest('[data-mzs]')){mzTrim=!mzTrim;mzBarDraw();auMark();mzHead(auEl.currentTime);if(mzTrim&&auEl.paused&&!musLoad)mzCutPlay();var q=mzBar.querySelector('[data-mzs]');if(q)q.focus({preventScroll:true});return}if(e.target.closest('[data-mzok]')&&mzCur){musSet(mzCur);mzClose()}});
 musSet(null);
 document.addEventListener('click',function(e){var b=e.target.closest('.au');if(!b)return;auToggle(b.getAttribute('data-au'))});
-document.addEventListener('visibilitychange',function(){if(document.hidden)auStop()});
+// Con el teléfono bloqueado o en otra aplicación se calla, y al volver sigue la canción que se estaba viendo
+var musHid=false;
+document.addEventListener('visibilitychange',function(){if(document.hidden){musHid=auCur.indexOf('mus:')===0&&!auEl.paused;auStop()}else if(musHid){musHid=false;musLast='';musSoon()}});
 // Arranque: carga Firebase desde su servidor oficial y espera la sesión
 (function(){lgSet('boot');if(!cfgOk()){lgSet('cfg');return}
   var U='https://www.gstatic.com/firebasejs/'+FBV+'/';
