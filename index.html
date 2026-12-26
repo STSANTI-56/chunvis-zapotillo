@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-26-3';</script>
+<script>var APP_VER='2026-12-26-4';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -216,7 +216,7 @@ main[data-pm="flora"] #composer,main[data-pm="fauna"] #composer{display:none!imp
 .top-tabs button::after{content:"";position:absolute;left:50%;bottom:5px;width:28px;height:3px;margin-left:-14px;border-radius:3px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transform:scaleX(0);transition:transform .22s}
 /* Publicaciones a pantalla completa (una por pantalla, como TikTok) */
 /* Música de las publicaciones: etiqueta sobre la foto, botón al publicar y buscador */
-.mus{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;min-height:0;max-width:calc(100% - 88px);height:40px;margin:0;padding:0 8px 0 5px;box-sizing:border-box;overflow:hidden;border:0;border-radius:8px;background:rgba(10,18,24,.74);color:#fff;font-family:inherit;font-size:var(--t-sm);font-weight:600;line-height:1;text-align:left;box-shadow:none;cursor:pointer}
+.mus{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;min-height:0;max-width:calc(100% - 114px);height:40px;margin:0;padding:0 8px 0 5px;box-sizing:border-box;overflow:hidden;border:0;border-radius:8px;background:rgba(10,18,24,.74);color:#fff;font-family:inherit;font-size:var(--t-sm);font-weight:600;line-height:1;text-align:left;box-shadow:none;cursor:pointer}
 .mus>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}.mus:focus-visible,.mz-b:focus-visible,.mz-r button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mz-cv{position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;overflow:hidden;border-radius:6px;background:#3557c9;color:#fff}.mz-cv>.ic{width:50%;height:50%}.mz-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mz-pp{display:grid;place-items:center;flex:none;width:20px;height:20px}.mz-pp .ic{width:17px;height:17px}.mz-pp .ic+.ic,[data-mus].on .mz-pp .ic:first-child{display:none}[data-mus].on .mz-pp .ic+.ic{display:block}[data-mus].ld .mz-pp{animation:mzld 1s ease-in-out infinite alternate}@keyframes mzld{to{opacity:.3}}
@@ -499,7 +499,9 @@ main[data-poe] .pub-kind{display:none}main[data-poe] .media-row{margin-top:20px}
 .sh-ph .cl-i{position:absolute;left:50%;top:46%;display:grid;place-items:center;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}.cl-i .ic{width:22px;height:22px}
 /* Icono de clip: va delante del contador, solo mientras se ve un clip */
 .bio-ph.clp .pr-cnt::before,.bio-ph.clp1::after{content:'';position:absolute;width:23px;height:23px;border-radius:50%;background:rgba(0,0,0,.6) var(--clv) center/17px no-repeat;pointer-events:none}.bio-ph.clp .pr-cnt::before{right:calc(100% + 6px);top:50%;transform:translateY(-50%)}.bio-ph.clp1::after{right:10px;bottom:10px}
-.bio-ph.clp .mus{max-width:calc(100% - 114px)}
+/* Nombre de la canción: si no cabe, se desliza despacio */
+.mus-n.mq{margin-left:-8px;text-overflow:clip!important;-webkit-mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 12px),transparent);mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 12px),transparent)}
+.mus-n i{font-style:normal}.mus-n.mq>span{display:inline-block;padding-left:8px;white-space:nowrap;animation:musmq var(--mt,12s) linear infinite}.mus-n.mq i+i{padding-left:var(--mg,36px)}@keyframes musmq{0%,14%{transform:none}100%{transform:translateX(var(--mx))}}
 #shopForm .sh-wait{margin:0;padding:26px 0;color:var(--muted);font-size:var(--t-sm)}
 #shopForm .sh-cat-lbl{margin:4px 0 -4px;color:var(--muted);font-size:var(--t-sm);font-weight:600}#shopForm .sh-cat-lbl.req{color:var(--danger)}
 #shDrop.dis{opacity:.5;cursor:default;border-color:var(--muted)}#shDrop.dis input{pointer-events:none}#shDrop.dis .ic{color:var(--muted)}
@@ -1119,7 +1121,7 @@ document.getElementById('pvBtn').addEventListener('click',async function(){var b
   musPut(x);b.setAttribute('aria-busy','true');try{L=await phReady(f)}catch(e){L=null}finally{b.removeAttribute('aria-busy')}
   if(tok!==pvTok||curView()!=='pub'||!phL.length)return;if(!L){toast('No se pudo abrir la vista previa.');return}
   x.th=L[0][1];x.n=L.length;L.forEach(function(q,i){mediaDone[PV_ID+(i?'_'+(i+1):'')]=q[0]});pvP=norm({id:PV_ID,data:function(){return x}});
-  auStop();pvList.innerHTML=postCard(pvP);pvEd.hidden=false;document.documentElement.style.overflow='hidden';pvList.scrollTop=0;navLater();sdFill();
+  auStop();pvList.innerHTML=postCard(pvP);pvEd.hidden=false;document.documentElement.style.overflow='hidden';pvList.scrollTop=0;musFit();navLater();sdFill();
   // Solo se mira: eliminar, guardar, el perfil y el mapa no hacen nada todavía
   Array.prototype.forEach.call(pvList.querySelectorAll('.sd-av,.sd-b,.ubi'),function(q){q.tabIndex=-1;q.setAttribute('aria-disabled','true')});
   Array.prototype.forEach.call(pvList.querySelectorAll('video.clv'),clWatch);document.getElementById('pvX').focus({preventScroll:true});
@@ -2129,10 +2131,10 @@ function ppRender(){var L,f,ttl,sv=pfTab==='saved';
   document.getElementById('ppTitle').textContent=ttl;
   ppList.className=(f==='foto'?'feed':'bio-list')+' pp-list';
   var key=JSON.stringify([f,me?me.uid:'',isAdmin,L.map(function(p){return [p.id,p.uid,p.t,p.ed,p.fmt,p.n,p.aN,p.audioDur,p.mus,(p.th||'').length,p.caption,p.place,p.name,p.sci,p.tags,p.hab,p.pel,p.desc]})]);
-  if(key===ppKey&&ppList.firstChild){Array.prototype.forEach.call(ppList.querySelectorAll('.mg-trk'),galCnt);lzScan(ppList);fillAuthors();musSoon();return}ppKey=key;
+  if(key===ppKey&&ppList.firstChild){Array.prototype.forEach.call(ppList.querySelectorAll('.mg-trk'),galCnt);musFit();lzScan(ppList);fillAuthors();musSoon();return}ppKey=key;
   var gx={};Array.prototype.forEach.call(ppList.querySelectorAll('.mg-trk'),function(t){if(t.scrollLeft)gx[t.getAttribute('data-gal')]=t.scrollLeft});
   ppList.innerHTML=L.length?L.map(f==='foto'?postCard:bioCard).join(''):'<p class="empty">No quedan publicaciones aquí.</p>';
-  Array.prototype.forEach.call(ppList.querySelectorAll('.mg-trk'),function(t){var x=gx[t.getAttribute('data-gal')];if(x){t.scrollLeft=x;galCnt(t)}});clScan();lzScan(ppList);fillAuthors();musSoon()}
+  Array.prototype.forEach.call(ppList.querySelectorAll('.mg-trk'),function(t){var x=gx[t.getAttribute('data-gal')];if(x){t.scrollLeft=x;galCnt(t)}});clScan();musFit();lzScan(ppList);fillAuthors();musSoon()}
 function ppOpen(id,src){var q0=getPost(id);ppK=q0?pfType(q0):'';ppSrc=src||null;if(!src)pfU=null;ppY=window.scrollY;setView('pfposts');ppRender();
   var im=ppList.querySelector('[data-id="'+id+'"]'),art=im&&im.closest('article');
   if(art)art.scrollIntoView({block:'start'});else window.scrollTo(0,0);musNow()}
@@ -2894,7 +2896,11 @@ function musPut(m){if(!musSel)return;m.mId=musSel.id;m.mT=musSel.t;m.mA=musSel.a
 function musCv(m,cl){return '<span class="mz-cv'+(cl||'')+'">'+IC_MUS+(m&&m.c?'<img src="https://cdn-images.dzcdn.net/images/cover/'+m.c+'/120x120-000000-80-0-0.jpg" alt="" loading="lazy" decoding="async">':'')}
 var MUS_PP='<span class="mz-pp">'+IC_PLAY+IC_PAUSE+'</span>',MUS_PB='<span class="mz-pb"><i></i></span>';
 function musBtn(p){var m=p.mus;if(!m)return '';var k='mus:'+p.id,on=auCur===k&&!auEl.paused;
-  return '<button type="button" class="mus'+(auCur===k?' cur':'')+(on?' on':'')+'" data-mus="'+esc(k)+'" data-mt="'+m.id+'" title="'+esc(m.t+(m.a?' · '+m.a:'')+' (Deezer)')+'" aria-label="'+(on?'Pausar':'Escuchar')+' '+esc(m.t+(m.a?', de '+m.a:''))+'">'+musCv(m)+'</span><span>'+esc(m.t)+'</span>'+MUS_PP+MUS_PB+'</button>'}
+  return '<button type="button" class="mus'+(auCur===k?' cur':'')+(on?' on':'')+'" data-mus="'+esc(k)+'" data-mt="'+m.id+'" title="'+esc(m.t+(m.a?' · '+m.a:'')+' (Deezer)')+'" aria-label="'+(on?'Pausar':'Escuchar')+' '+esc(m.t+(m.a?', de '+m.a:''))+'">'+musCv(m)+'</span><span class="mus-n"><span><i>'+esc(m.t)+'</i></span></span>'+MUS_PP+MUS_PB+'</button>'}
+function musFit(){var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.mus-n'),function(n){var k=n.firstChild,a=k.firstChild,W=n.clientWidth;if(!W||n._w===W)return;n.classList.remove('mq');while(k.children.length>1)k.lastChild.remove();n.removeAttribute('style');W=n._w=n.clientWidth;
+    var w=a.getBoundingClientRect().width;if(still||w<=W+1)return;var c=a.cloneNode(true);c.setAttribute('aria-hidden','true');k.appendChild(c);n.style.setProperty('--mx',-(w+36)+'px');n.style.setProperty('--mt',Math.max(7,(w+36)/28/.86).toFixed(1)+'s');n.classList.add('mq');n._w=n.clientWidth})}
+window.addEventListener('resize',musFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){musFit()});
 function musMark(playing){Array.prototype.forEach.call(document.querySelectorAll('[data-mus]'),function(b){var c=b.getAttribute('data-mus')===auCur,ld=c&&musLoad===auCur&&!!auCur,on=c&&playing&&!ld,w=b.closest('.mz-r');
   b.classList.toggle('cur',c);b.classList.toggle('on',on);b.classList.toggle('ld',ld);if(w)w.classList.toggle('cur',c);b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/^(Pausar|Escuchar)/,on?'Pausar':'Escuchar'));if(!c||ld)musBar(b,0)})}
 function musCut(){var k=auCur,m=null;if(k.indexOf('mus:')===0){var p=getPost(k.slice(4));m=p&&p.mus}else if(mzCur&&k==='pick:'+mzCur.id)m=mzCur;return m&&m.e?m:null}
