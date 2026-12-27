@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-27-15';</script>
+<script>var APP_VER='2026-12-27-16';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -77,11 +77,11 @@ main:not([data-view="places"]) #places,main:not([data-view="places"]) #plTop,mai
 /* Globito del punto y su menú */
 .atlas{position:relative}.gl,.gl-m{position:absolute;z-index:4}.gl[hidden],.gl-m[hidden]{display:none}
 /* El pin se estira y se convierte en la nota; .gl es un punto de tamaño cero en la punta del pin */
-.gl{width:0;height:0;color:#14232b;pointer-events:none}.gl-c{position:absolute;bottom:10px;left:-18px;width:37px;height:36px;box-sizing:border-box;overflow:hidden;border:1.5px solid var(--c);border-radius:10px;background:#fff;pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.22);transition:left .24s cubic-bezier(.3,.8,.3,1) .12s,width .24s cubic-bezier(.3,.8,.3,1) .12s,height .18s ease,background .2s}
-.gl.on .gl-c{left:var(--l);width:var(--w);height:var(--h);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);box-shadow:0 4px 14px rgba(0,0,0,.4);transition:left .3s cubic-bezier(.3,.8,.3,1),width .3s cubic-bezier(.3,.8,.3,1),height .26s cubic-bezier(.3,.8,.3,1) .2s,background .3s}.gl.on.sol .gl-c{background:rgba(255,255,255,.9)}
-.gl-p{position:absolute;left:-7px;top:-12px;width:14px;height:12px;z-index:1;overflow:visible}.gl-p path{fill:#fff;transition:fill .3s}.gl.on .gl-p path{fill:rgba(255,255,255,.75)}.gl-p .e{fill:none!important;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.gl::before{content:"";position:absolute;left:-7px;top:-2px;width:14px;height:4px;border-radius:50%;background:rgba(0,0,0,.28)}
-.gl.dn .gl-c{bottom:auto;top:10px}.gl.dn .gl-p{top:0;transform:scaleY(-1)}
-.gl-k{position:absolute;left:5px;top:4.5px;width:24px;height:24px;transition:left .24s cubic-bezier(.3,.8,.3,1) .12s,top .18s ease}.gl-k svg{display:block;width:100%;height:100%}.gl-k .bd{display:none}.gl.on .gl-k{left:4px;top:31px;transition:left .3s cubic-bezier(.3,.8,.3,1),top .26s cubic-bezier(.3,.8,.3,1) .2s}
+.gl{width:0;height:0;color:#14232b;pointer-events:none}.gl-c{position:absolute;bottom:calc(var(--s,.8)*10px - .75px);left:calc(var(--s,.8)*-17px - .75px);width:calc(var(--s,.8)*34px + 1.5px);height:calc(var(--s,.8)*33px + 1.5px);box-sizing:border-box;overflow:hidden;border:1.5px solid var(--c);border-radius:8px;background:#fff;pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.22);transition:left .24s cubic-bezier(.3,.8,.3,1) .12s,width .24s cubic-bezier(.3,.8,.3,1) .12s,height .18s ease,background .2s}
+.gl.on .gl-c{bottom:7.3px;left:var(--l);width:var(--w);height:var(--h);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);box-shadow:0 4px 14px rgba(0,0,0,.4);transition:left .3s cubic-bezier(.3,.8,.3,1),width .3s cubic-bezier(.3,.8,.3,1),height .26s cubic-bezier(.3,.8,.3,1) .2s,background .3s}.gl.on.sol .gl-c{background:rgba(255,255,255,.9)}
+.gl-p{position:absolute;left:-5.5px;top:-9.5px;width:11px;height:9.5px;z-index:1;overflow:visible}.gl-p path{fill:#fff;transition:fill .3s}.gl.on .gl-p path{fill:rgba(255,255,255,.75)}.gl-p .e{fill:none!important;stroke:var(--c);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gl.dn .gl-c{bottom:auto;top:7.3px}.gl.dn .gl-p{top:0;transform:scaleY(-1)}
+.gl-k{position:absolute;left:.9px;top:.5px;width:calc(var(--s,.8)*30px);height:calc(var(--s,.8)*30px);transition:left .24s cubic-bezier(.3,.8,.3,1) .12s,top .18s ease}.gl.on .gl-k{width:24px;height:24px}.gl-k svg{display:block;width:100%;height:100%}.gl-k .bd{display:none}.gl.on .gl-k{left:4px;top:31px;transition:width .3s,height .3s,left .3s cubic-bezier(.3,.8,.3,1),top .26s cubic-bezier(.3,.8,.3,1) .2s}
 .gl-in{position:absolute;left:0;top:0;width:max-content;min-width:204px;max-width:var(--mx,217px);opacity:0;visibility:hidden;transition:opacity .1s,visibility 0s .1s}.gl.on .gl-in{opacity:1;visibility:visible;transition:opacity .2s .34s,visibility 0s}
 .gl-h{position:relative;display:flex;align-items:center;gap:6px;min-height:57px;box-sizing:border-box;padding:3px 3px 3px 34px}.gl-t{flex:1;min-width:0;color:var(--c)}.gl-t b{display:block;font-size:12.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.gl-t p{margin:1px 0 0;font-size:11.5px;line-height:1.3;white-space:pre-line;overflow-wrap:anywhere}
 .gl button{position:relative;display:grid;place-items:center;min-height:0;margin:0;padding:0;border:0;background:rgba(20,35,43,.24);box-shadow:none;color:#14232b;font:inherit;cursor:pointer}.gl-h button{align-self:flex-start;flex:none;width:24px;height:24px;border-radius:50%}.gl-h button::after,.gl-b button::after{content:"";position:absolute;inset:-9px}.gl .gl-h button[data-glx]{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:0;background:none}.gl-h [data-glx]::after{display:none}.gl-h [data-glx] i{position:absolute;left:3px;top:3px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(20,35,43,.24)}.gl-t{pointer-events:none;position:relative}.gl-h button[data-glm]{z-index:1}.gl-h .ic{width:15px;height:15px;stroke-width:2.4}.gl-h button[aria-expanded=true]{background:rgba(20,35,43,.42)}
@@ -1664,13 +1664,13 @@ var pinM=new Map(),pinT=0,pnD=null,pnBusy=false,pnSh=document.getElementById('pn
 function canPin(){return !!me&&!iBanned&&(isAdmin||verS.has(me.uid))}
 // Dibujo del punto; la punta queda en 20,46
 function pnG(k,mini){var n=PN_L[k],i=n||PN_I[k],a=' stroke-linecap="round" stroke-linejoin="round"';
-  return (mini?'':'<ellipse cx="20" cy="47" rx="6" ry="1.8" opacity=".28"/>')+'<path class="bd" d="'+(mini?'M12 3h16a9 9 0 0 1 9 9v15a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9z':'M12 3h16a9 9 0 0 1 9 9v15a9 9 0 0 1-9 9h-3.5L20 46l-4.500-10H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9z')+'" fill="#fff" stroke="'+i[1]+'" stroke-width="2.4"/>'+
+  return '<path class="bd" d="'+(mini?'M12 3h16a9 9 0 0 1 9 9v15a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9z':'M12 3h16a9 9 0 0 1 9 9v15a9 9 0 0 1-9 9h-3.5L20 46l-4.500-10H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9z')+'" fill="#fff" stroke="'+i[1]+'" stroke-width="'+(mini?2.4:1.9)+'"/>'+
     (n?n[3]===3?'<g clip-path="url(#pnCl)"><g transform="translate(5.6 5) scale(1.2)">'+n[2]+'</g></g>':'<g transform="translate(6.2 5.7) scale(1.15)"'+(n[3]===1?' fill="none" stroke="'+i[1]+'" stroke-width="1.9"'+a:'')+'>'+n[2]+'</g>'
       :'<path d="'+i[2]+'" transform="translate(7.4 6.9) scale(1.05)" fill="'+(i[3]?i[1]:'none')+'" stroke="'+i[1]+'" stroke-width="2.7"'+a+'/>')}
 function pnSvg(k){return '<svg viewBox="0 0 40 50" aria-hidden="true">'+pnG(k)+'</svg>'}
 /* Tamaño según el acercamiento (u = ancho visible / 760): de lejos son chiquitos y sin punta, de cerca crecen.
    Los que chocan con otro se ven como un puntito de su color. */
-var PN_BIG=2.3,PN_TIP=.035,pnL=[];
+var PN_BIG=1.85,PN_TIP=.035,pnL=[];
 function pnK(u){return u*(u>.06?1.5-.2*Math.min(1,(u-.06)/.94):1.5+(PN_BIG-1.5)*Math.min(1,Math.log(.06/u)/Math.log(.06/.0185)))}
 function pnLay(u){var L=[],K=[],D=[],s=pnK(u),tip=u<=PN_TIP,r=13*u;
   pinM.forEach(function(p){if(!(pnD&&pnD.eid===p.id)&&!(mvL&&mvL.pin===p))L.push(p)});
@@ -1686,12 +1686,12 @@ function pnLay(u){var L=[],K=[],D=[],s=pnK(u),tip=u<=PN_TIP,r=13*u;
 function pnTr(o){return 'translate('+o.x.toFixed(3)+','+o.y.toFixed(3)+') scale('+o.s.toFixed(5)+')'}
 function pnSig(L){return L.map(function(o){return o.p.id+':'+o.st+(o.g?'g':'')}).join()}
 function pinsSvg(u){var L=pnLay(u),h='';
-  L.forEach(function(o){if(o.p.id&&o.st<2)h+='<circle class="mph" data-ph="'+esc(o.p.id)+'" r="'+(o.st?25:32)+'" transform="'+pnTr(o)+'"/>'});
+  L.forEach(function(o){if(o.p.id)h+='<circle class="mph" data-ph="'+esc(o.p.id)+'"'+(o.st>1?' cy="-24" r="28':' r="'+(o.st?25:32))+'" transform="'+pnTr(o)+'"/>'});
   return h+L.map(function(o){var p=o.p;return '<g class="mpin'+(o.g?' gon':'')+'"'+(p.id?' data-pin="'+esc(p.id)+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"':'')+' transform="'+pnTr(o)+'">'+
     (o.st?'<g transform="translate(-20,-'+(o.st>1?46:19.5)+')">'+pnG(p.ic,o.st<2)+'</g>':'<circle class="bd" r="13" fill="'+(PN_L[p.ic]||PN_I[p.ic])[1]+'" stroke="#fff" stroke-width="5"/>')+'</g>'}).join('')}
 // Al acercar con los dedos: solo se vuelve a dibujar si alguno cambió de forma
 function pnPut(u){var g=placesEl.querySelector('.pns');if(!g)return;var a=pnSig(pnL),L=pnLay(u);if(pnSig(L)!==a){g.innerHTML=pinsSvg(u);return}
-  var H=L.filter(function(o){return o.p.id&&o.st<2});Array.prototype.forEach.call(g.children,function(c,i){var o=i<H.length?H[i]:L[i-H.length];if(o)c.setAttribute('transform',pnTr(o))})}
+  var H=L.filter(function(o){return o.p.id});Array.prototype.forEach.call(g.children,function(c,i){var o=i<H.length?H[i]:L[i-H.length];if(o)c.setAttribute('transform',pnTr(o))})}
 function pinNorm(d){var x=d.data({serverTimestamps:'estimate'})||{};return typeof x.la!=='number'||typeof x.lo!=='number'?null:{id:d.id,uid:x.uid||'',ic:PN_L[x.ic]||PN_I[x.ic]?x.ic:'duda',name:x.name||'Punto',desc:x.desc||'',x:(x.lo+80.5090943)/5.607522e-4,y:(-3.9569772-x.la)/5.596517e-4,t:tms(x.at)}}
 function pinLoad(){if(!F||!db||!me&&!guest||Date.now()-pinT<300000)return;pinT=Date.now();
   try{F.getDocs(F.query(F.collection(db,'pins'),F.orderBy('at','desc'),F.limit(400))).then(function(s){pinM=new Map();s.docs.forEach(function(d){var q=pinNorm(d);if(q)pinM.set(d.id,q)});lgfDraw();if(curView()==='places')renderPlaces()})
@@ -1720,9 +1720,9 @@ function glClose(now){if(!glP){if(now&&glX)glOff();return}glX=glP.id;glP=null;gl
   if(now===true||glEl.hidden||curView()!=='places')glOff();else glXt=setTimeout(glOff,370);navLater()}
 function glOff(){clearTimeout(glXt);glX=null;if(!glP){glEl.hidden=true;pnPut(vbCur[2]/760)}}
 function glOpen(id){var p=pinM.get(id);if(!p)return;if(lgPk){lgPkSel(id);return}clearTimeout(glXt);glX=null;glP={id:id,menu:false};pnPut(vbCur[2]/760);
-  glEl.classList.remove('on');glEl.style.setProperty('--c',(PN_L[p.ic]||PN_I[p.ic])[1]);
+  glEl.innerHTML='';mpPaint();glEl.classList.remove('on');glEl.style.setProperty('--c',(PN_L[p.ic]||PN_I[p.ic])[1]);
   glEl.innerHTML='<div class="gl-c"><div class="gl-k"><svg viewBox="5 4.5 30 30" aria-hidden="true">'+pnG(p.ic,1)+'</svg></div><div class="gl-in"><div class="gl-h"><button type="button" data-glx aria-label="Cerrar la nota"><i>'+glIc('M20 12H5M11 5.5L4.5 12l6.5 6.5')+'</i></button><div class="gl-t"><b>'+esc(p.name)+'</b>'+(p.desc?'<p>'+esc(p.desc)+'</p>':'')+'</div><button type="button" data-glm aria-haspopup="menu" aria-expanded="false" aria-label="Más opciones">'+IC_DOTS+'</button></div>'+
-    '<div class="gl-b"><button type="button" data-glo="f">'+glIc('M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9h.1')+'Fotos</button><button type="button" data-glo="p">'+glIc('M5 8h14l1 12H4zM8.5 8V7a3.5 3.5 0 0 1 7 0v1')+'Productos</button></div></div></div><svg class="gl-p" viewBox="0 0 14 12" aria-hidden="true"><path d="M1 -1h12L7 11z"/><path class="e" d="M1.2 0L7 11l5.8-11"/></svg>';
+    '<div class="gl-b"><button type="button" data-glo="f">'+glIc('M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9h.1')+'Fotos</button><button type="button" data-glo="p">'+glIc('M5 8h14l1 12H4zM8.5 8V7a3.5 3.5 0 0 1 7 0v1')+'Productos</button></div></div></div><svg class="gl-p" viewBox="0 0 11 9.5" aria-hidden="true"><path d="M1.7 .7h7.6L5.5 8.6z"/><path class="e" d="M1.9 1.5L5.5 8.6l3.6-7.1"/></svg>';
   mpPaint();void glEl.offsetWidth;glEl.classList.add('on');navLater();if(p.uid&&!userCache[p.uid])fetchUser(p.uid).then(function(){if(glP&&glP.id===id&&glP.menu)glMenu(true)})}
 function glIc(d){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
 function glMenu(on){if(!glP)return;var p=pinM.get(glP.id);if(!p)return glClose();glP.menu=on;glEl.querySelector('[data-glm]').setAttribute('aria-expanded',on);if(!on){glM.hidden=true;navLater();return}
@@ -1733,8 +1733,8 @@ function glMenu(on){if(!glP)return;var p=pinM.get(glP.id);if(!p)return glClose()
 function glPos(k,x,y,W,H){var p=glP?pinM.get(glP.id):glX&&pinM.get(glX),at=placesEl.querySelector('.atlas'),w=at&&at.querySelector('.mapwrap');if(!p||!w||mvL||pnD){glEl.hidden=glM.hidden=true;return}
   if(glEl.parentNode!==at){at.appendChild(glEl);at.appendChild(glM)}
   var X=p.x*k+x,Y=p.y*k+y;if(X<0||Y<0||X>W||Y>H+6){glEl.hidden=glM.hidden=true;return}
-  glEl.hidden=false;var ox=w.offsetLeft,oy=w.offsetTop,n=glEl.querySelector('.gl-in'),st=glEl.style;st.setProperty('--mx',Math.min(p.desc.length>60?267:217,W-11)+'px');
-  var gw=n.offsetWidth+3,gh=n.offsetHeight+3,t=Y-10-gh,dn=t<-6,l=Math.max(X-gw+18,Math.min(X-18,Math.max(4,Math.min(W-gw-4,X-gw/2))));if(dn)t=Y+10;
+  glEl.hidden=false;var ox=w.offsetLeft,oy=w.offsetTop,n=glEl.querySelector('.gl-in'),st=glEl.style;if(!n){st.setProperty('--s',pnK(vbCur[2]/760)*760/vbCur[2]*W/760);return}st.setProperty('--mx',Math.min(p.desc.length>60?267:217,W-11)+'px');
+  var gw=n.offsetWidth+3,gh=n.offsetHeight+3,t=Y-7.3-gh,dn=t<-6,l=Math.max(X-gw+18,Math.min(X-18,Math.max(4,Math.min(W-gw-4,X-gw/2))));if(dn)t=Y+7.3;st.setProperty('--s',pnK(vbCur[2]/760)*760/vbCur[2]*W/760);
   // Sobre la foto satelital, otros pines o la parte oscura de afuera del cantón el vidrio es más blanco, para que se lea
   var out=!!w.querySelector('svg.map.ph');if(!out&&mpA&&mpG){mpG.save();mpG.setTransform(1,0,0,1,0,0);out=[[0,0],[1,0],[0,1],[1,1],[.5,0],[.5,1]].some(function(c){return !mpG.isPointInPath(mpA,(l+gw*c[0]-x)/k,(t+gh*c[1]-y)/k)});mpG.restore()}
   if(!out)out=pnL.some(function(o){var c=o.x*k+x,d=o.y*k+y,q=o.s*k*(o.st?18:13);return !o.g&&c+q>l&&c-q<l+gw&&d+(o.st>1?0:q)>t&&d-q*(o.st>1?2.5:1)<t+gh});
