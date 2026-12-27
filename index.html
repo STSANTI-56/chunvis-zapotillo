@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-26-22';</script>
+<script>var APP_VER='2026-12-26-23';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -59,7 +59,8 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 80px}
 main:not([data-view="pub"]) #composer{display:none!important}
 main:not([data-view="places"]) #places,main:not([data-view="places"]) #plTop,main[data-guest]:not([data-plf]) #plTop{display:none}
 /* Botón de ubicación en las publicaciones y marcador azul en el mapa */
-.ubi{position:relative;display:inline-flex;align-items:center;gap:7px;max-width:100%;height:32px;margin:0;padding:0 11px 0 4px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font-family:inherit;font-size:var(--t-sm);font-weight:600;line-height:1;text-shadow:none;cursor:pointer;pointer-events:auto}.ubi::after{content:"";position:absolute;inset:-7px 0}.ubi i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#3557c9;color:#fff}.ubi .ic{width:18px;height:18px;stroke-width:1.8}.ubi span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}.ubi:active{background:var(--line)}.ubi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ubi{position:relative;display:inline-flex;align-items:center;gap:7px;max-width:100%;height:32px;margin:0;padding:0 11px 0 4px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font-family:inherit;font-size:var(--t-sm);font-weight:600;line-height:1;text-shadow:none;cursor:pointer;pointer-events:auto}.ubi::after{content:"";position:absolute;inset:-7px 0}.ubi i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#3557c9;color:#fff}.ubi .ic{width:18px;height:18px;stroke-width:1.8}.ubi span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}.ubi:active{background:var(--line)}.ubw{display:flex;flex:1;min-width:0}.ubw:empty{display:none}.bio-lu{margin-top:10px}.ubi.lu{display:flex;width:100%;padding-right:8px}.ubi .lt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-style:normal;font-size:12px;line-height:30px}.ubi .lt u{text-decoration:none}.ubi .lt b{font-weight:600}.ubi .lt small{color:var(--muted);font-size:12px;font-weight:400}.ubi .lt s{margin:0 4px;color:var(--muted);text-decoration:none}.ubi .lt s.g{display:inline-block;width:26px;margin:0}.ubi .lf{flex:none;width:17px;height:17px;color:var(--muted);stroke-width:2}
+.ubi.run .lt{padding-left:8px;margin-left:-8px;text-overflow:clip;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px calc(100% - 14px),transparent)}.ubi.run .lt u{display:inline-block;animation:luRun var(--lu,10s) ease-in-out infinite paused}.ubi.run.on .lt u{animation-play-state:running}@keyframes luRun{0%,30%{transform:none}100%{transform:translateX(-50%)}}.ubi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Insignia de verificado y puntos del mapa */
 .vf{display:inline-block;width:1.05em;height:1.05em;margin-left:.3em;vertical-align:-.17em;flex:none}.vw{white-space:nowrap}.ad-wide.vr{border-color:#3557c9;background:#3557c9;color:#fff}
 .mpin,.mph{cursor:pointer;outline:none}.mph{fill:transparent}.mpin:focus-visible .bd{stroke-width:5}
@@ -1077,7 +1078,22 @@ document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&
 function galNear(t){var i=t.clientWidth?Math.round(t.scrollLeft/t.clientWidth):0;[i,i+1].forEach(function(k){var x=t.children[k];if(x&&x.matches('img.lz:not(.ok)')&&!mFail[x.getAttribute('data-id')])lzLoad(x)});if(t.children[0])phOv(t.children[0])}
 document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.mg-trk');if(t)galNear(t)});
 // Botón con la parroquia y el barrio: abre Lugares ya acercado a ese sitio
-function ubiBtn(p,tx){if(regionOf(p)==='otros')return '<span>'+esc(tx||p.place)+'</span>';
+function ubiBtn(p,tx){return p.pin?'<span class="ubw" data-lup="'+esc(p.pin)+'" data-lpo="'+esc(p.id)+'" data-lpt="'+esc(tx||'')+'">'+ubiIn(p,tx)+'</span>':ubiOld(p,tx)}
+// Con un lugar del mapa elegido: nombre del lugar, parroquia y barrio en una línea. Si no entra, el texto corre
+function ubiIn(p,tx){var l=pinGet(p.pin);if(!l)return p.place?ubiOld(p,tx):'';var q=(p.place||lgRg(l)).split(' · ').filter(Boolean);
+  return '<button type="button" class="ubi lu" data-ubi="'+esc(p.id)+'" aria-label="Ver en el mapa: '+esc([l.name].concat(q).join(', '))+'"><i>'+IC_WV+'</i><em class="lt"><u><b>'+esc(l.name)+'</b>'+q.map(function(x){return '<s>·</s><small>'+esc(x)+'</small>'}).join('')+'</u></em><svg class="ic lf" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'}
+// Lugares sueltos: solo se piden los que salen en las publicaciones, una vez cada uno
+var pinC=new Map();
+function pinGet(id){var p=pinM.get(id);if(p)return p;if(pinC.has(id))return pinC.get(id);if(!F||!db)return null;pinC.set(id,null);
+  F.getDoc(F.doc(db,'pins',id)).then(function(d){var q=d.exists()&&pinNorm(d);if(!q)return;q.id=id;pinC.set(id,q);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lup]'),function(w){if(w.getAttribute('data-lup')!==id)return;var o=w.getAttribute('data-lpo'),x=getPost(o)||(prodCur&&prodCur.id===o?prodCur:shopMap.get(o));if(x)w.innerHTML=ubiIn(x,w.getAttribute('data-lpt'))})}).catch(function(){pinC.delete(id)});return null}
+// El texto corre solo si no entra y mientras se ve en la pantalla
+(function(){if(!window.IntersectionObserver||!window.MutationObserver)return;var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,t=0;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var b=e.target;if(!b.isConnected){io.unobserve(b);return}if(e.isIntersecting&&!still&&!b.classList.contains('run')){var l=b.querySelector('.lt'),u=l.firstChild,w=u.getBoundingClientRect().width;
+      if(w>l.clientWidth+1){u.innerHTML+='<s class="g"></s>'+u.innerHTML+'<s class="g"></s>';b.style.setProperty('--lu',Math.max(8,(w+26)/27).toFixed(1)+'s');b.classList.add('run')}}
+    b.classList.toggle('on',e.isIntersecting)})});
+  new MutationObserver(function(){if(!t)t=requestAnimationFrame(function(){t=0;Array.prototype.forEach.call(document.querySelectorAll('.ubi.lu:not([data-io])'),function(b){b.setAttribute('data-io','');io.observe(b)})})}).observe(document.body,{childList:true,subtree:true})})();
+function ubiOld(p,tx){if(regionOf(p)==='otros')return '<span>'+esc(tx||p.place)+'</span>';
   return '<button type="button" class="ubi" data-ubi="'+esc(p.id)+'" aria-label="Ver en el mapa: '+esc(p.place)+'"><i><svg class="ic wv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.9A4.1 4.1 0 0 0 7.9 11c0 .8.2 1.4.6 2.1l3 5.1a.6.6 0 0 0 1 0l3-5.1c.4-.7.6-1.3.6-2.1A4.1 4.1 0 0 0 12 6.9zm0 2a2 2 0 1 1 0 4.1 2 2 0 0 1 0-4.1z" fill="currentColor" stroke="none"/><path d="M6.2 7.5a5 5 0 0 0 0 7M17.8 7.5a5 5 0 0 1 0 7M3.8 5.9a7.4 7.4 0 0 0 0 10.2M20.2 5.9a7.4 7.4 0 0 1 0 10.2"/></svg></i><span>'+esc(tx||p.place)+'</span></button>'}
 function postCard(p){
     return '<article class="post'+(p.audio?' has-au':'')+'">'+postHead(p)+'<div class="bio-ph">'+phGal(p,'ph',p.caption||'Foto publicada')+musBtn(p)+'</div>'+
@@ -1140,7 +1156,7 @@ var PV_ID='__previa',pvP=null,pvTok=0,pvEd=document.getElementById('pvEd'),pvLis
 document.getElementById('pvBtn').addEventListener('click',async function(){var b=this,tok=++pvTok;if(!phL.length||b.getAttribute('aria-busy'))return;
   if(phBusy){toast('Espera un momento, se están preparando las fotos.');return}
   var f=phFmt(),nb=barrioVal==='__other__'?otherNeighborhood.value.trim():barrioVal,x={kind:'foto',uid:me.uid,fmt:f,caption:capEl.value.trim(),place:[parishVal,parishVal&&nb].filter(Boolean).join(' · '),createdAt:poE?poE.p.t:Date.now()},L;
-  musPut(x);b.setAttribute('aria-busy','true');try{L=await phReady(f)}catch(e){L=null}finally{b.removeAttribute('aria-busy')}
+  if(pinSel)x.pin=pinSel;musPut(x);b.setAttribute('aria-busy','true');try{L=await phReady(f)}catch(e){L=null}finally{b.removeAttribute('aria-busy')}
   if(tok!==pvTok||curView()!=='pub'||!phL.length)return;if(!L){toast('No se pudo abrir la vista previa.');return}
   x.th=L[0][1];x.n=L.length;L.forEach(function(q,i){mediaDone[PV_ID+(i?'_'+(i+1):'')]=q[0]});pvP=norm({id:PV_ID,data:function(){return x}});
   auStop();pvList.innerHTML=postCard(pvP);pvEd.hidden=false;document.documentElement.style.overflow='hidden';pvList.scrollTop=0;musFit();navLater();sdFill();
@@ -1651,9 +1667,9 @@ function pinsSvg(u){var L=pnLay(u),h='';
 // Al acercar con los dedos: solo se vuelve a dibujar si alguno cambió de forma
 function pnPut(u){var g=placesEl.querySelector('.pns');if(!g)return;var a=pnSig(pnL),L=pnLay(u);if(pnSig(L)!==a){g.innerHTML=pinsSvg(u);return}
   var H=L.filter(function(o){return o.p.id&&o.st<2});Array.prototype.forEach.call(g.children,function(c,i){var o=i<H.length?H[i]:L[i-H.length];if(o)c.setAttribute('transform',pnTr(o))})}
+function pinNorm(d){var x=d.data({serverTimestamps:'estimate'})||{};return typeof x.la!=='number'||typeof x.lo!=='number'?null:{id:d.id,uid:x.uid||'',ic:PN_L[x.ic]||PN_I[x.ic]?x.ic:'duda',name:x.name||'Punto',desc:x.desc||'',x:(x.lo+80.5090943)/5.607522e-4,y:(-3.9569772-x.la)/5.596517e-4,t:tms(x.at)}}
 function pinLoad(){if(!F||!db||!me&&!guest||Date.now()-pinT<60000)return;pinT=Date.now();
-  try{F.getDocs(F.query(F.collection(db,'pins'),F.orderBy('at','desc'),F.limit(400))).then(function(s){pinM=new Map();s.docs.forEach(function(d){var x=d.data({serverTimestamps:'estimate'})||{};if(typeof x.la!=='number'||typeof x.lo!=='number')return;
-      pinM.set(d.id,{id:d.id,uid:x.uid||'',ic:PN_L[x.ic]||PN_I[x.ic]?x.ic:'duda',name:x.name||'Punto',desc:x.desc||'',x:(x.lo+80.5090943)/5.607522e-4,y:(-3.9569772-x.la)/5.596517e-4,t:tms(x.at)})});lgfDraw();if(curView()==='places')renderPlaces()})
+  try{F.getDocs(F.query(F.collection(db,'pins'),F.orderBy('at','desc'),F.limit(400))).then(function(s){pinM=new Map();s.docs.forEach(function(d){var q=pinNorm(d);if(q)pinM.set(d.id,q)});lgfDraw();if(curView()==='places')renderPlaces()})
     .catch(function(e){try{console.warn('chunvis pins',e)}catch(x){}})}catch(e){}}
 function pnClose(){if(pnSh.hidden)return;pnSh.hidden=true;pnSh.classList.remove('mv');pnC.setAttribute('aria-modal','true');pnC.innerHTML='';pnBusy=false;if(pnD||mvL){pnD=mvL=null;if(vbUser)vbUser=mapClamp(vbUser[0],vbUser[1],vbUser[2]);renderPlaces()}navLater()}
 function pnShow(){pnSh.hidden=false;navLater()}
@@ -1860,7 +1876,7 @@ function bioMulF(k,lbl,ico,opts,val,ph){
 function bioCard(p){
     return '<article class="bio-card'+(p.audio?' has-au':'')+'">'+postHead(p)+'<div class="bio-ph">'+phGal(p,'bph',p.name)+'</div><div class="bio-body">'+auBtn(p)+'<div class="bio-head"><div><h3 class="bio-name">'+esc(p.name)+'</h3>'+(p.sci?'<p class="bio-sci">'+esc(p.sci)+'</p>':'')+'</div></div>'+
     ((p.tags&&p.tags.length)||p.hab||(p.pel&&p.pel.length)?'<div class="bio-tags">'+(p.tags||[]).filter(function(t){return t!=='Ninguno'}).concat(p.hab?[p.hab]:[]).map(function(t){var ic=p.type==='flora'?useIcon(t,'uin'):(t===p.hab?habIcon(t):'');return '<span'+(ic?' class="ut"':'')+'>'+ic+esc(t)+'</span>'}).join('')+(p.pel||[]).filter(function(t){return t!=='Ninguno'}).map(function(t){var ic=dangerIcon(t,'uin');return '<span class="dg'+(ic?' ut':'')+'">'+ic+esc(t)+'</span>'}).join('')+'</div>':'')+
-    (p.desc?'<p class="bio-desc">'+esc(p.desc)+'</p>':'')+'</div></article>'}
+    (p.desc?'<p class="bio-desc">'+esc(p.desc)+'</p>':'')+(p.pin?ubiBtn(p).replace('class="ubw"','class="ubw bio-lu"'):'')+'</div></article>'}
 function bioReset(){pinSet('');phClear();bioT='flora';bioG='';bioU=[];bioH='';bioP=[];bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');bioForm.hidden=true;pmSet('foto');bioDraw()}
 var pubLastK='foto';
 function pmSet(m){document.querySelector('main').setAttribute('data-pm',m);if(m!=='tienda')pubLastK=m;Array.prototype.forEach.call(document.querySelectorAll('.pub-kind [data-pk]'),function(b){b.setAttribute('aria-checked',b.getAttribute('data-pk')===m)});document.getElementById('pubTitle').textContent=m==='fauna'?'Publicar fauna':m==='flora'?'Publicar flora':m==='tienda'?'Publicar producto':'Publicar foto';}
@@ -2000,7 +2016,7 @@ var IC_PEN='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2
 function prodHTML(p){var own=me&&p.uid===me.uid,ub,sv=myPSaves.has(p.id),n=p.n||1,pics='';
   for(var k=0;k<n;k++){var md=k?p.id+'_'+(k+1):p.id,full=(k?p.imgs&&p.imgs[k]:p.img)||mediaDone[md],sr=full||(k?PH_NONE:p.th||PH_NONE);pics+='<img class="pr-img'+(full?'':' lz')+'" data-id="'+esc(md)+'" data-k="'+k+'" src="'+sr+'" alt="'+(n>1?'Foto '+(k+1)+' de '+n:'')+'">'}
   // Franja igual que en las fotos: quién lo vende, la fecha y los botones
-  ub=ubiBtn(p,p.barrio||p.parish);if(ub.indexOf('<button'))ub='<div class="pr-pl">'+IC_PIN+ub+'</div>';
+  ub=ubiBtn(p,p.barrio||p.parish);if(ub.indexOf('<button')<0)ub='<div class="pr-pl">'+IC_PIN+ub+'</div>';
   return '<div class="ph-h">'+sdWho(p)+
     (own?'<button type="button" class="sd-b" data-predit title="Editar">'+IC_PEN+'<span>Editar</span></button>':'')+
     (own||isAdmin?'<button type="button" class="sd-b" data-prdel title="Eliminar">'+IC.trash+'<span>Eliminar</span></button>':'')+
@@ -2461,14 +2477,14 @@ function msRender(){var L=chatAll().filter(chatShown).sort(function(a,b){return 
 document.getElementById('pfMapBtn').addEventListener('click',function(){plDrop();setView('places');window.scrollTo(0,0)});
 function plDrop(){if(!plFrom)return;plFrom=null;plPin=null;sel=null;vbUser=null;document.querySelector('main').removeAttribute('data-plf');document.getElementById('plBack').setAttribute('aria-label','Volver al perfil');renderPlaces()}
 // Abre el mapa en el lugar de la publicación y recuerda dónde estaba para volver
-function ubiOpen(id,btn){var pr=curView()==='prod'&&prodCur&&prodCur.id===id?prodCur:null,p=pr||getPost(id)||(ppSrc&&ppSrc.pin?shopMap.get(id):null);if(!p||!p.place)return;var k=regionOf(p);if(k==='otros')return;
-  var br=p.place.split(' · ').slice(1).join(' · ').trim(),L=LOC[k]||[],n=nrm(br||p.place.split(' · ')[0]),q=L.filter(function(x){return nrm(x[2])===n})[0],art=btn.closest('article');
+function ubiOpen(id,btn){var pr=curView()==='prod'&&prodCur&&prodCur.id===id?prodCur:null,p=pr||getPost(id)||(ppSrc&&ppSrc.pin?shopMap.get(id):null);if(!p)return;var lu=p.pin&&pinGet(p.pin),k=lu?(RG.filter(function(q){return q.n===lgRg(lu)})[0]||{k:null}).k:regionOf(p);if(!lu&&(!p.place||k==='otros'))return;
+  var br=lu?'':p.place.split(' · ').slice(1).join(' · ').trim(),L=lu?[]:LOC[k]||[],n=lu?'':nrm(br||p.place.split(' · ')[0]),q=L.filter(function(x){return nrm(x[2])===n})[0],art=btn.closest('article');
   if(typeof auStop==='function')auStop();
   plFrom={id:id,lv:navWant(),src:ppSrc,u:pfU,k:ppK,y:ppY,prev:uvPrev,pin:uvPin,uy:uvY,req:uvReq,top:art?art.getBoundingClientRect().top:0};
   if(pr){var tk=document.querySelector('#prBody .pr-trk');plFrom.prod={y:window.scrollY,x:tk?tk.scrollLeft:0,u:uvSnap()}}
-  sel=k;plPin=q?[q[0],q[1]]:null;vbUser=q?mapClamp(q[0]-55,q[1]-55/.76,110):null;
+  sel=k;plPin=q?[q[0],q[1]]:null;vbUser=lu?mapClamp(lu.x-9,lu.y-11,18):q?mapClamp(q[0]-55,q[1]-55/.76,110):null;if(lu){if(!pinM.has(lu.id))pinM.set(lu.id,lu);plFrom.gl=lu.id}
   document.querySelector('main').setAttribute('data-plf','');document.getElementById('plBack').setAttribute('aria-label',pr?'Volver al producto':'Volver a la publicación');
-  setView('places');renderPlaces();window.scrollTo(0,0);if(!q&&br)toast('«'+br+'» no está en el mapa. Te muestro '+plName(k)+'.')}
+  setView('places');renderPlaces();window.scrollTo(0,0);if(lu)glOpen(lu.id);if(!q&&br)toast('«'+br+'» no está en el mapa. Te muestro '+plName(k)+'.')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ubi]');if(b)ubiOpen(b.getAttribute('data-ubi'),b)});
 function plClose(){if(lgPk)return lgPkEnd();var f=plFrom;if(f){plDrop();
     if(f.prod){uvPut(f.prod.u);setView('prod');var tk=document.querySelector('#prBody .pr-trk');if(tk){tk.scrollLeft=f.prod.x;prCount(tk)}window.scrollTo(0,f.prod.y);return}
@@ -2757,7 +2773,7 @@ function navWant(){if(guest&&!login.hidden)return ['glogin'];if((!me&&!guest)||!
   if(document.querySelector('.ff.open'))L.push('dd');
   if(!txIn.hidden)L.push('txin');
   if(!poMn.hidden)L.push('pomenu');
-  if(glP&&v==='places'){L.push('globo');if(glP.menu)L.push('globom')}
+  if(glP&&v==='places'){if(!(plFrom&&plFrom.gl===glP.id))L.push('globo');if(glP.menu)L.push('globom')}
   if(!pnSh.hidden)L.push('pin');
   if(!lgSheet.hidden)L.push('ask');
   if(!document.getElementById('banMsg').hidden)L.push('ban');
