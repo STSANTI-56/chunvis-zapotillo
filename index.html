@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-27-09';</script>
+<script>var APP_VER='2026-12-27-12';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -134,6 +134,7 @@ main[data-view="list"][data-fm="list"] .top-tabs{background:var(--bg)}main[data-
 .fo-p .tx{display:flex;flex-direction:column;gap:5px}.fo-w{display:flex;align-items:center;gap:6px;min-width:0}.fo-w .sd-im{width:22px;height:22px;box-shadow:none}.fo-w .sd-im img{width:100%;height:100%}.fo-w .sd-im .ic{padding:4px}.sh-row .fo-w b{flex:1;min-width:0;font-size:13px;font-weight:400;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fo-d{color:var(--muted);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fo-u{flex:none;overflow:hidden;font-size:12px}.fo-u .ubi{width:100%;min-height:0;height:26px;padding:0;border:0;gap:6px}.fo-u .ubi>i{width:20px;height:20px;margin:0}.fo-u .ubi>i .ic{width:15px;height:15px}.fo-u .lf{display:none}.fo-u .ubi .lt{line-height:26px}.sh-row .fo-u .lt b{display:inline;font-size:12px}.fo-u .ubi .lt small{display:inline;color:var(--ink)}
 .fo-b .tx{gap:3px}.fo-t{font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fo-b .fo-u .ubi{height:24px}.fo-b .fo-u .ubi .lt{line-height:24px}.fo-b .sci{font-size:12px!important}.fo-e{color:#15803d;font-size:13px;line-height:1.3}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fo-e{color:#4ade80}}:root[data-theme="dark"] .fo-e{color:#4ade80}
+.fo-p{align-items:flex-start}.fo-p .tx{padding-top:2px}.fo-2{font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .fo-row .sci{display:block;color:var(--muted);font-size:var(--t-sm);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Franja de cada publicación: quién la publicó, la fecha y los botones */
 .ph-h{display:flex;align-items:center;gap:4px;min-height:58px;padding:0 6px 0 9px}.sd-av{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:58px;margin:0;padding:0 4px 0 5px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -1092,7 +1093,7 @@ function luH(p,q,nm){
 var pinC=new Map();
 function pinGet(id){var p=pinM.get(id);if(p)return p;if(pinC.has(id))return pinC.get(id);if(!F||!db)return null;pinC.set(id,null);
   F.getDoc(F.doc(db,'pins',id)).then(function(d){var q=d.exists()&&pinNorm(d);if(!q)return;q.id=id;pinC.set(id,q);
-    Array.prototype.forEach.call(document.querySelectorAll('[data-lup]'),function(w){if(w.getAttribute('data-lup')!==id)return;var o=w.getAttribute('data-lpo'),x=getPost(o)||(prodCur&&prodCur.id===o?prodCur:shopMap.get(o));if(x)w.innerHTML=ubiIn(x,w.getAttribute('data-lpt'))})}).catch(function(){pinC.delete(id)});return null}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lup]'),function(w){if(w.getAttribute('data-lup')!==id)return;var o=w.getAttribute('data-lpo'),x=getPost(o)||(prodCur&&prodCur.id===o?prodCur:shopMap.get(o));if(x){var h=ubiIn(x,w.getAttribute('data-lpt'));w.innerHTML=w.classList.contains('fo-u')?foTx(h):h}})}).catch(function(){pinC.delete(id)});return null}
 // El texto corre solo si no entra y mientras se ve en la pantalla
 (function(){if(!window.IntersectionObserver||!window.MutationObserver)return;var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,t=0;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var b=e.target;if(!b.isConnected){io.unobserve(b);return}if(e.isIntersecting&&!still&&!b.classList.contains('run')){var l=b.querySelector('.lt'),u=l.firstChild,w=u.getBoundingClientRect().width;
@@ -1958,7 +1959,9 @@ function fotoItems(){return (lm==='foto'?posts:bio.filter(function(p){return p.t
 // Las filas de Panorama, Fauna, Flora y Productos comparten estas partes
 function foImg(p){return '<span class="fo-im"><img src="'+(p.th||p.img)+'" alt="" decoding="async">'+(p.n>1?'<span class="fo-n" role="img" aria-label="'+p.n+' fotos">'+IC_GAL+p.n+'</span>':'')+'</span>'}
 function foWho(p){var u=userCache[p.uid];return '<span class="fo-w" data-sdu="'+esc(p.uid)+'"><span class="sd-im">'+(u&&u.avatar?'<img src="'+u.avatar+'" alt="">':IC_USER)+'</span><b>'+sdName(p.uid)+'</b></span>'}
-function foPl(p){return p.pin?ubiBtn(p).replace('class="ubw"','class="ubw fo-u"'):p.place?'<span class="ubw fo-u">'+(regionOf(p)==='otros'?ubiOld(p):luH(p,p.place.split(' · ').filter(Boolean)))+'</span>':''}
+// En las listas el lugar es solo texto: al tocarlo se abre la publicación, no el mapa
+function foTx(h){return h.replace(/<button type="button" class="ubi( lu)?" data-ubi="[^"]*" aria-label="[^"]*">/,'<div class="ubi$1">').replace('</button>','</div>')}
+function foPl(p){return p.pin?foTx(ubiBtn(p)).replace('class="ubw"','class="ubw fo-u"'):p.place?'<span class="ubw fo-u">'+foTx(regionOf(p)==='otros'?ubiOld(p):luH(p,p.place.split(' · ').filter(Boolean)))+'</span>':''}
 function fotoRow(p){var cp=(p.caption||'').replace(/\s+/g,' ').trim(),a='<div class="sh-row fo-row fo-p'+(p.bio?' fo-b':'')+'" data-fid="'+esc(p.id)+'">'+foImg(p)+'<span class="tx">';
   // En Fauna y Flora va primero la especie y al final quién la publicó
   if(p.bio)return a+'<span class="fo-t">'+esc(p.name)+'</span>'+(p.sci?'<span class="sci">'+esc(p.sci)+'</span>':'')+foPl(p)+foWho(p)+'</span></div>';
@@ -1974,7 +1977,6 @@ function fotoRender(){if(!fotoList||lm==='tienda')return;if(curView()!=='list'){
 function fotoFull(id){ppOpen(id,{pub:true,f:lm})}
 fotoList.addEventListener('click',function(e){var b;
   if((b=e.target.closest('[data-fpub]'))){if(banStop()||tpStop('foto'))return;shopForm.hidden=true;if(lm==='foto'){bioForm.hidden=true;pmSet('foto')}else bioOpen(lm);setView('pub');window.scrollTo(0,0);return}
-  if(e.target.closest('.ubi[data-ubi]'))return;
   if((b=e.target.closest('[data-fid]')))fotoFull(b.getAttribute('data-fid'))});
 document.getElementById('fotoCats').addEventListener('click',function(e){
   var b=e.target.closest('[data-fc]');if(b)lmGo(b.getAttribute('data-fc'))});
@@ -2009,7 +2011,6 @@ function shopRender(){var L=shopCache[shopCat],h='<div class="sh-cats" role="rad
 shopList.addEventListener('click',function(e){var b;
   if((b=e.target.closest('[data-cat]'))){var c=b.getAttribute('data-cat');if(c===shopCat)return;shopCat=c;shopList.scrollTop=0;shopRender();shopSub(c);
     var on=shopList.querySelector('.sh-cats [aria-checked=true]');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});return}
-  if(e.target.closest('.ubi[data-ubi]'))return;
   if((b=e.target.closest('[data-shpub]'))){if(banStop()||tpStop('tienda'))return;shopForm.hidden=false;bioForm.hidden=true;shOpen();setView('pub');window.scrollTo(0,0);return}
   if((b=e.target.closest('[data-prod]')))prodOpen(b.getAttribute('data-prod'))});
 // Ver un producto
@@ -2292,14 +2293,11 @@ function pfFNorm(tab,f){return tab==='saved'?(f==='tienda'?'tienda':'fotos'):(f=
 function pfChipShow(){var on=pfFilter.querySelector('[aria-checked=true]');if(!on)return;var l=on.offsetLeft,r=l+on.offsetWidth,a=pfFilter.scrollLeft,w=pfFilter.clientWidth;
   if(r>a+w)pfFilter.scrollLeft=r-w+18;else if(l<a)pfFilter.scrollLeft=Math.max(0,l-18)}
 var PF_IMG='<svg class="ic nf" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 15.5l-5-5L5 19.5"/></svg>',PF_BAG='<svg class="ic nf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',pfCat='Comida',uvCat='Comida';
-// Fila del perfil, igual que en Publicaciones (en Guardados también dice de quién es)
-function pfRow(p,showUser){var id=esc(p.id);
-  var who=showUser?'<span class="whon" data-uid="'+esc(p.uid)+'">'+atName(p.uid)+'</span>':'';
-  if(p.prod)return '<div class="sh-row pf-row" data-prod="'+id+'"><img src="'+p.th+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"><span class="tx"><b>'+fmtPrice(p.price)+'</b><span class="nm">'+esc(p.name)+'</span><small>'+IC_PIN+'<span>'+esc(p.barrio||p.parish||'')+(who?' · '+who:'')+'</span></small></span></div>';
-  who=showUser?'<span class="whon" data-uid="'+esc(p.uid)+'">'+atName(p.uid)+'</span>':'';
-  if(p.bio)return '<div class="sh-row fo-row pf-row" data-pid="'+id+'"><img src="'+(p.th||p.img)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"><span class="tx"><b>'+esc(p.name)+'</b>'+(p.sci?'<span class="sci">'+esc(p.sci)+'</span>':'')+(who?'<small>'+IC_PIN+'<span>'+who+'</span></small>':'')+'</span></div>';
-  var pl=(p.place||'').split(' · '),b=pl[pl.length-1]||'',t=p.caption||b||'Foto';
-  return '<div class="sh-row fo-row pf-row" data-pid="'+id+'"><img src="'+(p.th||p.img)+'" alt="'+esc(t)+'" loading="lazy" decoding="async"><span class="tx"><b>'+esc(t)+'</b>'+(b||who?'<small>'+IC_PIN+'<span>'+esc(b)+(b&&who?' · ':'')+who+'</span></small>':'')+'</span></div>'}
+// Fila del perfil, con el estilo de Publicaciones (en Guardados también dice de quién es)
+function pfRow(p,showUser){if(showUser)return (p.prod?shopRow(p):fotoRow(p).replace(' data-fid=',' data-pid='));
+  // En un perfil no se repite el nombre: todo empieza desde arriba con la descripción, la especie o el producto
+  var t=p.prod||p.bio?p.name:(p.caption||'').replace(/\s+/g,' ').trim();
+  return '<div class="sh-row fo-row fo-p fo-b" '+(p.prod?'data-prod':'data-pid')+'="'+esc(p.id)+'">'+foImg(p)+'<span class="tx">'+(t?'<span class="fo-2">'+esc(t)+'</span>':'')+(p.prod?'<span class="fo-e">'+fmtPrice(p.price)+'</span>':p.bio&&p.sci?'<span class="sci">'+esc(p.sci)+'</span>':'')+foPl(p)+'</span></div>'}
 function pfChips(tab,f,cat,cnt){
   if(tab==='tienda')return SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(cat===c)+'" data-pc="'+esc(c)+'">'+PF_BAG+esc(catName(c))+' '+cnt(c)+'</button>'}).join('');
   return (tab==='saved'?[['fotos','Fotos'],['tienda','Productos']]:[['foto','Panorama'],['fauna','Fauna'],['flora','Flora']]).map(function(x){return '<button type="button" role="radio" aria-checked="'+(f===x[0])+'" data-pf="'+x[0]+'">'+(tab==='saved'?'<span class="pf-2ic">'+IC.mark+(x[0]==='tienda'?PF_BAG:PF_IMG)+'</span>':PF_IMG)+x[1]+' '+cnt(x[0])+'</button>'}).join('')}
@@ -2499,18 +2497,20 @@ function msRender(){var L=chatAll().filter(chatShown).sort(function(a,b){return 
 document.getElementById('pfMapBtn').addEventListener('click',function(){plDrop();setView('places');window.scrollTo(0,0)});
 function plDrop(){if(!plFrom)return;plFrom=null;plPin=null;sel=null;vbUser=null;document.querySelector('main').removeAttribute('data-plf');document.getElementById('plBack').setAttribute('aria-label','Volver al perfil');renderPlaces()}
 // Abre el mapa en el lugar de la publicación y recuerda dónde estaba para volver
-function ubiOpen(id,btn){var pr=curView()==='prod'&&prodCur&&prodCur.id===id?prodCur:null,p=pr||getPost(id)||(ppSrc&&ppSrc.pin||curView()==='list'?shopMap.get(id):null);if(!p)return;var lu=p.pin&&pinGet(p.pin),k=lu?(RG.filter(function(q){return q.n===lgRg(lu)})[0]||{k:null}).k:regionOf(p);if(!lu&&(!p.place||k==='otros'))return;
+function ubiOpen(id,btn){var pr=curView()==='prod'&&prodCur&&prodCur.id===id?prodCur:null,p=pr||getPost(id)||(ppSrc&&ppSrc.pin||curView()==='list'||curView()==='profile'?shopMap.get(id):null);if(!p)return;var lu=p.pin&&pinGet(p.pin),k=lu?(RG.filter(function(q){return q.n===lgRg(lu)})[0]||{k:null}).k:regionOf(p);if(!lu&&(!p.place||k==='otros'))return;
   var br=lu?'':p.place.split(' · ').slice(1).join(' · ').trim(),L=lu?[]:LOC[k]||[],n=lu?'':nrm(br||p.place.split(' · ')[0]),q=L.filter(function(x){return nrm(x[2])===n})[0],art=btn.closest('article');
   if(typeof auStop==='function')auStop();
   plFrom={id:id,lv:navWant(),src:ppSrc,u:pfU,k:ppK,y:ppY,prev:uvPrev,pin:uvPin,uy:uvY,req:uvReq,top:art?art.getBoundingClientRect().top:0};
+  if(curView()==='profile')plFrom.pf={y:window.scrollY,u:uvSnap()};
   if(curView()==='list')plFrom.list={y:window.scrollY,f:(lm==='tienda'?shopList:fotoList).scrollTop};
   if(pr){var tk=document.querySelector('#prBody .pr-trk');plFrom.prod={y:window.scrollY,x:tk?tk.scrollLeft:0,u:uvSnap()}}
   sel=k;plPin=q?[q[0],q[1]]:null;vbUser=lu?mapClamp(lu.x-9,lu.y-11,18):q?mapClamp(q[0]-55,q[1]-55/.76,110):null;if(lu){if(!pinM.has(lu.id))pinM.set(lu.id,lu);plFrom.gl=lu.id}
-  document.querySelector('main').setAttribute('data-plf','');document.getElementById('plBack').setAttribute('aria-label',pr?'Volver al producto':plFrom.list?'Volver a las publicaciones':'Volver a la publicación');
+  document.querySelector('main').setAttribute('data-plf','');document.getElementById('plBack').setAttribute('aria-label',pr?'Volver al producto':plFrom.pf?'Volver al perfil':plFrom.list?'Volver a las publicaciones':'Volver a la publicación');
   setView('places');renderPlaces();window.scrollTo(0,0);if(lu)glOpen(lu.id);if(!q&&br)toast('«'+br+'» no está en el mapa. Te muestro '+plName(k)+'.')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ubi]');if(b)ubiOpen(b.getAttribute('data-ubi'),b)});
 function plClose(){if(lgPk)return lgPkEnd();var f=plFrom;if(f){plDrop();
     if(f.list){setView('list');(lm==='tienda'?shopList:fotoList).scrollTop=f.list.f;window.scrollTo(0,f.list.y);return}
+    if(f.pf){uvPut(f.pf.u);setView('profile');renderProfile();window.scrollTo(0,f.pf.y);return}
     if(f.prod){uvPut(f.prod.u);setView('prod');var tk=document.querySelector('#prBody .pr-trk');if(tk){tk.scrollLeft=f.prod.x;prCount(tk)}window.scrollTo(0,f.prod.y);return}
     uvPrev=f.prev;uvPin=f.pin;uvY=f.uy;ppY=f.y;
     // Si desde el mapa se abrió a otra persona, se vuelve a cargar el perfil de antes
