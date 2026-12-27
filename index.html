@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-27-12';</script>
+<script>var APP_VER='2026-12-27-13';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -434,7 +434,15 @@ button[aria-busy=true]{--bb:currentColor;background-image:linear-gradient(var(--
 .ch-nm{flex:1;min-width:0}.ch-del{margin-left:auto;flex:none}.ch-del .ic{width:22px;height:22px}
 /* Modo invitado: sin botón Publicar ni botones de tu cuenta */
 main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMapBtn,main[data-guest] #pfMenuBtn,main[data-guest] #pfEditBtn,main[data-guest] #pfSaves{display:none!important}
-.lg-guest{margin-top:26px;color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#login .pw-list{margin:12px 12px 14px}
+/* Entrar: todo centrado y compacto; las flechas del botón se encienden hacia el texto */
+#login .lg-in{display:flex;flex-direction:column;justify-content:center;min-height:100%;box-sizing:border-box}#login .lg-in>*{flex:none}#login .lg-brand{margin:0 0 20px}#login #lgTitle{margin:0 0 18px;padding:0;font-size:20px;text-align:center}#login .lg-help{margin:-8px 8px 18px;text-align:center}
+#login .pw-box,#login .pw-box input{height:52px;min-height:52px;box-sizing:border-box;border-radius:12px}#login .pw-box input{font-size:1rem}
+#login .pw-go{height:50px;min-height:50px;margin:8px 6px 0;border-radius:12px;background:#3557c9;color:#fff;font-size:1rem;opacity:1}#login .pw-go:disabled{background:#b9c5ee;color:#24387f}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #login .pw-go:disabled{background:#2a4390;color:#dfe7ff}}:root[data-theme="dark"] #login .pw-go:disabled{background:#2a4390;color:#dfe7ff}
+.lg-u{display:inline-block;width:auto;min-height:44px;margin:0;padding:0 2px;border:0;border-radius:4px;background:none;box-shadow:none;color:color-mix(in srgb,var(--accent) 82%,var(--ink));font:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer}
+#login .lg-ol{display:flex;justify-content:flex-end;margin:-8px 6px -4px;font-size:var(--t-sm)}#login .lg-nt{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.9375rem}#login .lg-or{display:flex;align-items:center;gap:12px;margin:8px 6px 16px;color:var(--muted);font-size:var(--t-sm)}.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--line)}
+#login .lg-guest{display:flex;align-items:center;justify-content:center;gap:14px;width:auto;height:50px;min-height:50px;margin:0 6px;padding:0 10px;border:1px solid color-mix(in srgb,var(--ink) 24%,var(--bg));border-radius:12px;background:none;box-shadow:none;color:var(--ink);font:inherit;font-size:.96875rem;white-space:nowrap;cursor:pointer}.lg-guest b{font-weight:600}#login .lg-f[hidden]{display:none}
+.lg-ch{display:flex;flex:none}b+.lg-ch{transform:scaleX(-1)}.lg-ch svg{width:18px;height:18px;margin-left:-9px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.25;animation:lgch 1.5s ease-in-out infinite}.lg-ch svg:first-child{margin-left:0}.lg-ch svg+svg{animation-delay:.22s}@keyframes lgch{0%,70%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateX(4px)}}@media (prefers-reduced-motion:reduce){.lg-ch svg{animation:none;opacity:.8}}
 /* Botón editar en la miniatura del producto (arriba a la izquierda) */
 .phs .sh-ed{position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:rgba(0,0,0,.65);box-shadow:none;color:#fff;cursor:pointer}.phs .sh-ed .ic{width:14px;height:14px;stroke-width:2.2}
 /* Ajustar foto */
@@ -688,6 +696,7 @@ main[data-poe] .pub-kind{display:none}main[data-poe] .media-row{margin-top:20px}
       <div class="lg-f" data-m="up setup"><div class="pw-box"><input type="text" id="lgUser" maxlength="24" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Nombre de usuario" aria-label="Nombre de usuario"></div><p class="lg-hint" id="lgUserHint"></p></div>
       <div class="lg-f" data-m="in up reset"><div class="pw-box"><input type="email" id="lgMail" maxlength="80" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Correo electrónico" aria-label="Correo electrónico"></div></div>
       <div class="lg-f" data-m="in up"><div class="pw-box"><input type="password" id="lgPw" maxlength="64" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña"><button type="button" class="pw-eye" id="lgEye" aria-label="Mostrar contraseña"></button></div></div>
+      <div class="lg-ol lg-f" data-m="in"><button type="button" class="lg-u" data-gm="reset">¿Olvidaste tu contraseña?</button></div>
       <ul class="pw-list lg-f" data-m="up" id="lgPwList">
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Al menos 8 caracteres<small class="pw-why" id="lgPwWhy" hidden></small></span></li>
       </ul>
@@ -695,10 +704,11 @@ main[data-poe] .pub-kind{display:none}main[data-poe] .media-row{margin-top:20px}
       <p class="lg-ok" id="lgOk" role="status" hidden></p>
       <button type="submit" class="pw-go lg-f" data-m="in up reset setup" id="lgGo" disabled>Iniciar sesión</button>
     </form>
-    <button type="button" class="lg-link lg-f" data-m="in" data-gm="reset">¿Olvidaste tu contraseña?</button>
-    <button type="button" class="lg-link lg-f" data-m="in" data-gm="up">Crear una cuenta nueva</button>
-    <button type="button" class="lg-link lg-f" data-m="up reset" data-gm="in">Ya tengo cuenta: iniciar sesión</button>
-    <button type="button" class="lg-link lg-f lg-guest" data-m="in up" id="lgGuest">Ver la app sin cuenta</button>
+    <p class="lg-nt lg-f" data-m="in">¿No tienes cuenta? <button type="button" class="lg-u" data-gm="up">Crear cuenta</button></p>
+    <p class="lg-nt lg-f" data-m="up">¿Ya tienes cuenta? <button type="button" class="lg-u" data-gm="in">Iniciar sesión</button></p>
+    <p class="lg-nt lg-f" data-m="reset">¿Ya la recordaste? <button type="button" class="lg-u" data-gm="in">Iniciar sesión</button></p>
+    <div class="lg-or lg-f" data-m="in up" aria-hidden="true">o</div>
+    <button type="button" class="lg-guest lg-f" data-m="in up" id="lgGuest"><span class="lg-ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><b>Ver la app sin cuenta</b><span class="lg-ch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></button>
     <button type="button" class="lg-link lg-f" data-m="setup" id="lgOut">Salir</button>
     <button type="button" class="lg-link lg-f" data-m="net" id="lgRetry">Reintentar</button>
   </div>
@@ -3143,7 +3153,7 @@ var guest=false;
 function guestUI(on){var m=document.querySelector('main'),t=document.querySelector('#tabs [data-v="profile"]'),g=document.getElementById('lgGuest');
   if(on)m.setAttribute('data-guest','1');else m.removeAttribute('data-guest');
   if(t){t.querySelector('.tl').textContent=on?'Entrar':'Perfil';t.setAttribute('aria-label',on?'Entrar o crear cuenta':'Perfil');t.title=on?'Entrar o crear cuenta':'Perfil'}
-  if(g)g.textContent=on?'Seguir viendo sin cuenta':'Ver la app sin cuenta'}
+  if(g)g.querySelector('b').textContent=on?'Seguir viendo sin cuenta':'Ver la app sin cuenta'}
 function guestStart(){if(!F||!db)return;try{localStorage.setItem('chunvis-invitado','1')}catch(x){}
   closeOverlays();login.hidden=true;document.documentElement.classList.remove('logged-out');lgMsg('');
   if(guest)return;guest=true;appIn=true;guestUI(true);var q=F.query,c=F.collection;
