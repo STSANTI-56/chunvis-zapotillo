@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-27-23';</script>
+<script>var APP_VER='2026-12-28-1';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -453,9 +453,11 @@ button[aria-busy=true]{--bb:currentColor;background-image:linear-gradient(var(--
 #login.boot .lg-bar{display:block;position:relative;width:120px;height:3px;margin-top:32px;border-radius:3px;background:var(--line);overflow:hidden}
 .lg-bar::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;border-radius:3px;background:var(--accent);animation:lgbar 1.3s ease-in-out infinite}@keyframes lgbar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 @media (prefers-reduced-motion:reduce){.lg-bar::after{width:100%;animation:lgfade 1.6s ease-in-out infinite}@keyframes lgfade{50%{opacity:.35}}}
-#login .lg-f{margin-bottom:12px}#login .pw-list{margin:14px 12px 6px}#login .lg-help{margin:0 8px 20px}#login .pw-go{margin-top:16px}
+#login .lg-f{margin-bottom:12px}#login .lg-help{margin:0 8px 20px}#login .pw-go{margin-top:16px}
 .lg-at{flex:none;color:var(--accent);font-size:1rem}#login .lg-at+input{padding-left:0}#login .lg-at+input::placeholder{text-indent:3px}
-#login .lg-ck{display:flex;align-items:center;gap:10px;margin:0 8px 10px;color:var(--ink);font-size:.84375rem;font-weight:400;line-height:1.7;cursor:pointer}.lg-ck input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;min-height:0;margin:0;padding:0;border:2px solid var(--muted);border-radius:6px;background:none center/15px no-repeat;cursor:pointer}.lg-ck input:checked{border-color:#3557c9;background-color:#3557c9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}.lg-ck input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.lg-ck .lg-u{min-height:0;padding:0;line-height:1.35;vertical-align:baseline}
+#login .lg-mt{display:flex;align-items:center;height:18px;gap:9px;margin:10px 7px 10px;color:var(--muted);font-size:.72rem}#login .lg-mt[hidden]{display:none}.lg-mt span{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.lg-mt i{height:3px;border-radius:9px;background:color-mix(in srgb,var(--muted) 30%,transparent);transition:background .15s}.lg-mt .on{background:#e0a83c}.lg-mt b{min-width:33px;text-align:right}.lg-mt.ok .on{background:#2bb583}.lg-mt.ok b{color:#2bb583;font-size:.85rem;line-height:.8}
+#login .lg-ck{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;box-sizing:border-box;margin:0 6px 12px;padding:6px 11px;border:1.5px solid color-mix(in srgb,var(--muted) 30%,transparent);border-radius:11px;color:var(--ink);font-size:.73rem;font-weight:400;line-height:1.45;letter-spacing:-.1px;cursor:pointer;transition:background .15s,border-color .15s}#login .lg-ck[hidden]{display:none}#login .lg-ck:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.lg-ck input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:34px;height:20px;min-height:0;margin:0;padding:0;border:0;border-radius:99px;background:color-mix(in srgb,var(--muted) 50%,transparent);cursor:pointer;transition:background .15s}.lg-ck input::after{content:'';position:absolute;left:2.5px;top:2.5px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .15s}.lg-ck input:checked{background:var(--accent)}.lg-ck input:checked::after{transform:translateX(14px)}.lg-ck input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#login .lg-ck .lg-u{min-height:0;margin:-7px 0;padding:7px 0;font-size:inherit;line-height:1.35;vertical-align:baseline}@media (max-width:345px){#login .lg-ck{gap:5px;padding:6px 8px;font-size:.655rem}}
 .tc{position:fixed;inset:0;z-index:70;overflow-y:auto;background:var(--bg);color:var(--ink)}.tc[hidden]{display:none}.tc-in{max-width:600px;margin:0 auto;padding:0 0 calc(40px + env(safe-area-inset-bottom,0px))}.tc .cf-top{margin:0;position:sticky;top:0;z-index:1;background:var(--bg)}.tc-tx{padding:4px 20px 0}.tc-tx h1{margin:6px 0 2px;font-size:var(--t-xl);line-height:1.25}.tc-tx h3{margin:22px 0 4px;font-size:var(--t-md);line-height:1.3}.tc-tx p,.tc-tx li{margin:0;font-size:.96875rem;line-height:1.5;overflow-wrap:anywhere}.tc-tx ul{margin:4px 0 0;padding-left:19px}.tc-tx li{margin:5px 0}.tc-tx .tc-f{margin:0 0 16px;color:var(--muted);font-size:var(--t-sm)}.tc-tx a{color:var(--accent)}.tc-r{padding:13px 15px 10px;border-radius:12px;background:var(--surface)}
 .lg-ok{margin:10px 12px 0;color:var(--accent);font-size:var(--t-sm)}
 .pw-go[aria-busy=true],.row button[aria-busy=true]{opacity:.6;cursor:progress}
@@ -481,7 +483,6 @@ button[aria-busy=true]{--bb:currentColor;background-image:linear-gradient(var(--
 .ch-nm{flex:1;min-width:0}.ch-del{margin-left:auto;flex:none}.ch-del .ic{width:22px;height:22px}
 /* Modo invitado: sin botón Publicar ni botones de tu cuenta */
 main[data-guest] #tabs [data-v="pub"],main[data-guest] #pfMapBtn,main[data-guest] #pfMenuBtn,main[data-guest] #pfEditBtn,main[data-guest] #pfSaves{display:none!important}
-#login .pw-list{margin:12px 12px 14px}
 /* Entrar: todo centrado y compacto; las flechas del botón se encienden hacia el texto */
 #login .lg-in{display:flex;flex-direction:column;justify-content:center;min-height:100%;box-sizing:border-box}#login .lg-in>*{flex:none}#login .lg-brand{margin:0 0 20px}#login #lgTitle{margin:0 0 18px;padding:0;font-size:20px;text-align:center}#login .lg-help{margin:-8px 8px 18px;text-align:center}
 #login .pw-box,#login .pw-box input{height:52px;min-height:52px;box-sizing:border-box;border-radius:12px}#login .pw-box input{font-size:1rem}
@@ -750,12 +751,10 @@ main[data-poe] .pub-kind{display:none}main[data-poe] .media-row{margin-top:20px}
       <div class="lg-f" data-m="up setup"><div class="pw-box"><input type="text" id="lgName" maxlength="30" autocomplete="name" autocapitalize="words" placeholder="Tu nombre" aria-label="Tu nombre"></div></div>
       <div class="lg-f" data-m="up setup"><div class="pw-box"><span class="lg-at" aria-hidden="true">@</span><input type="text" id="lgUser" maxlength="24" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Nombre de usuario" aria-label="Nombre de usuario"></div></div>
       <div class="lg-f" data-m="in up reset"><div class="pw-box"><input type="email" id="lgMail" maxlength="80" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Correo electrónico" aria-label="Correo electrónico"></div></div>
-      <div class="lg-f" data-m="in up"><div class="pw-box"><input type="password" id="lgPw" maxlength="64" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña"><button type="button" class="pw-eye" id="lgEye" aria-label="Mostrar contraseña"></button></div></div>
+      <div class="lg-f" data-m="in up"><div class="pw-box"><input type="password" id="lgPw" maxlength="64" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña"><button type="button" class="pw-eye" id="lgEye" aria-label="Mostrar contraseña"></button></div></div>
       <div class="lg-ol lg-f" data-m="in"><button type="button" class="lg-u" data-gm="reset">¿Olvidaste tu contraseña?</button></div>
-      <ul class="pw-list lg-f" data-m="up" id="lgPwList">
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Al menos 8 caracteres<small class="pw-why" id="lgPwWhy" hidden></small></span></li>
-      </ul>
-      <label class="lg-ck lg-f" data-m="up setup"><input type="checkbox" id="lgTc"><span>Tengo 15 años o más y acepto los <button type="button" class="lg-u" data-tc>Términos y condiciones</button></span></label>
+      <div class="lg-mt lg-f" data-m="up" id="lgMt" role="img" aria-label="0 de 8 caracteres"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>0 de 8</b></div>
+      <label class="lg-ck lg-f" for="lgTc" data-m="up setup"><span>Tengo 15 años o más y acepto los <button type="button" class="lg-u" data-tc aria-label="Términos y condiciones">Términos</button></span><input type="checkbox" role="switch" id="lgTc"></label>
       <p class="lg-err" id="lgErr" role="alert" hidden></p>
       <p class="lg-ok" id="lgOk" role="status" hidden></p>
       <button type="submit" class="pw-go lg-f" data-m="in up reset setup" id="lgGo" disabled>Iniciar sesión</button>
@@ -3319,7 +3318,8 @@ var LG_T={boot:'Cargando…',net:'Sin conexión',cfg:'Falta configurar Firebase'
     reset:'Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.',setup:'Elige cómo te verán las demás personas en chunvis.'},
   LG_B={in:'Iniciar sesión',up:'Crear cuenta',reset:'Enviar enlace',setup:'Continuar'};
 function lgMsg(err,ok){var e=document.getElementById('lgErr'),o=document.getElementById('lgOk');e.textContent=err||'';e.hidden=!err;o.textContent=ok||'';o.hidden=!ok}
-function lgSet(m,err,ok){lgMode=m;login.classList.toggle('boot',m==='boot');document.getElementById('lgTitle').textContent=LG_T[m];var lgH=document.getElementById('lgHelp');lgH.textContent=LG_H[m];lgH.style.display=LG_H[m]?'':'none';
+var lgEy={in:false,up:true};
+function lgSet(m,err,ok){if(m==='up'&&lgMode==='in')lgPw.value='';lgMode=m;if(m in lgEy)lgEyeSet(lgEy[m]);login.classList.toggle('boot',m==='boot');document.getElementById('lgTitle').textContent=LG_T[m];var lgH=document.getElementById('lgHelp');lgH.textContent=LG_H[m];lgH.style.display=LG_H[m]?'':'none';
   Array.prototype.forEach.call(login.querySelectorAll('.lg-f'),function(el){el.hidden=(' '+el.getAttribute('data-m')+' ').indexOf(' '+m+' ')<0});
   lgGo.textContent=LG_B[m]||'';lgPw.setAttribute('autocomplete',m==='up'?'new-password':'current-password');lgBusyNow=false;lgGo.removeAttribute('aria-busy');
   lgMsg(err,ok);lgCheck();login.hidden=false;document.documentElement.classList.add('logged-out')}
@@ -3327,7 +3327,8 @@ function lgEyeSet(show){lgPw.type=show?'text':'password';lgEye.innerHTML=show?EY
 function mailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)}
 function lgCheck(){var m=lgMode,u=userClean(lgUser.value),ok=false,tc=document.getElementById('lgTc').checked;
   if(lgUser.value!==u)lgUser.value=u;
-  var pwOk=m!=='up'||pwMark(document.getElementById('lgPwList'),document.getElementById('lgPwWhy'),pwChecks(lgPw.value,lgName.value,u));
+  var pwOk=m!=='up'||pwChecks(lgPw.value)[0],mt=document.getElementById('lgMt'),pn=Math.min(8,lgPw.value.length);
+  mt.className='lg-mt lg-f'+(pn===8?' ok':'');mt.setAttribute('aria-label',pn===8?'Contraseña lista':pn+' de 8 caracteres');mt.lastChild.textContent=pn===8?'✓':pn+' de 8';Array.prototype.forEach.call(mt.firstChild.children,function(x,i){x.className=i<pn?'on':''});
   if(m==='in')ok=mailOk(lgMail.value.trim())&&!!lgPw.value;
   else if(m==='up')ok=!!lgName.value.trim()&&userOk(u)&&mailOk(lgMail.value.trim())&&pwOk&&tc;
   else if(m==='reset')ok=mailOk(lgMail.value.trim());
@@ -3335,7 +3336,7 @@ function lgCheck(){var m=lgMode,u=userClean(lgUser.value),ok=false,tc=document.g
   lgGo.disabled=!ok||lgBusyNow}
 [lgName,lgUser,lgMail,lgPw].forEach(function(el){el.addEventListener('input',function(){lgMsg('');lgCheck()})});
 document.getElementById('lgTc').addEventListener('change',function(){lgMsg('');lgCheck()});
-lgEye.addEventListener('click',function(){lgEyeSet(lgPw.type==='password');lgPw.focus()});lgEyeSet(false);
+lgEye.addEventListener('click',function(){var o=lgPw.type==='password';if(lgMode in lgEy)lgEy[lgMode]=o;lgEyeSet(o);lgPw.focus()});lgEyeSet(false);
 login.addEventListener('click',function(e){var b=e.target.closest('[data-gm]');if(b){lgSet(b.getAttribute('data-gm'));return}
   if(e.target.closest('#lgOut'))F.signOut(auth);if(e.target.closest('#lgRetry'))location.reload()});
 function createProfile(uid,name,user){var b=F.writeBatch(db);b.set(F.doc(db,'usernames',user),{uid:uid});
@@ -3425,7 +3426,7 @@ function enterApp(){appIn=true;signingUp=null;var uid=me.uid,q=F.query,c=F.colle
     for(var id in had){skCache[id]=null;skRefill(id)}if(!skPanel.hidden)skRender()},chErr));
   subs.push(F.onSnapshot(q(c(db,'chats'),F.where('a','==',uid)),function(s){chatsA=new Map();s.docs.forEach(function(d){chatsA.set(d.id,chatNorm(d))});onChats()},chErr));
   subs.push(F.onSnapshot(q(c(db,'chats'),F.where('b','==',uid)),function(s){chatsB=new Map();s.docs.forEach(function(d){chatsB.set(d.id,chatNorm(d))});onChats()},chErr));
-  login.hidden=true;document.documentElement.classList.remove('logged-out');lgPw.value='';
+  login.hidden=true;document.documentElement.classList.remove('logged-out');lgPw.value='';lgEy={in:false,up:true};
   lmSet('foto');setView('list');navH();render();renderProfile()}
 // Publicaciones guardadas que no están entre las más recientes
 function fetchSaved(){mySaves.forEach(function(at,id){if(getPost(id)||extraMap.has(id))return;extraMap.set(id,null);
