@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-28-3';</script>
+<script>var APP_VER='2026-12-28-5';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -174,7 +174,7 @@ main:not([data-view="list"]) .fo-cats,main[data-lm="tienda"] .fo-cats{display:no
 main[data-view="list"][data-fm="list"]:not([data-lm="tienda"]) .foto-list{display:block}
 main[data-view="list"][data-fm="list"] .top-tabs{background:var(--bg)}main[data-view="list"][data-fm="list"] .top-tabs button{color:var(--muted);text-shadow:none}main[data-view="list"][data-fm="list"] .top-tabs button[aria-selected=true]{color:var(--ink)}main[data-view="list"][data-fm="list"] .top-tabs button::after{background:var(--ink);box-shadow:none}
 main[data-home] .top-tabs{background:var(--bg)}main[data-home] .top-tabs button{color:var(--muted);text-shadow:none}main[data-home] .top-tabs button[aria-selected=true]{color:var(--ink)}main[data-home] .top-tabs button::after{background:var(--ink);box-shadow:none}main[data-home] .top-tabs{border-bottom:1px solid var(--line);padding-bottom:4px}main[data-home] #pfPosts .pp-top{display:none!important}main[data-home] #ppList{padding-top:calc(42px + env(safe-area-inset-top,0px))}main[data-home] #ppList .post{scroll-margin-top:calc(62px + env(safe-area-inset-top,0px))}
-main[data-home] #ppList .empty{padding:60px 28px}main[data-clip] #locBox,main[data-clip] #composer .pub-kind{display:none!important}.cl-no{margin:4px 0 22px;color:var(--muted);font-size:var(--t-sm);line-height:1.45;text-align:center}
+main[data-home] #ppList .empty{padding:60px 28px}main[data-clip] [data-odh="thumbs"]{display:none}main[data-clip] #locBox,main[data-clip] #composer .pub-kind{display:none!important}.cl-no{margin:4px 0 22px;color:var(--muted);font-size:var(--t-sm);line-height:1.45;text-align:center}
 .cl-lg .ddbtn:not(.blank){height:74px;padding-top:12px;display:flex;align-items:center;gap:12px;text-align:left}.cl-lg .ddbtn>svg{flex:none;width:26px;height:33px}.cl-lg .ddbtn>span{min-width:0;padding-right:44px}.cl-lg .ddbtn b,.cl-lg .ddbtn small{display:block;font-weight:400;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cl-lg .ddbtn b{font-size:17px;line-height:1.25}.cl-lg .ddbtn small{margin-top:1px;color:var(--muted);font-size:13px;line-height:1.3}
 #pfFilter[hidden]{display:none!important}.cr-r{display:flex;align-items:center;gap:15px;padding:13px 18px;border-bottom:1px solid var(--line);cursor:pointer}.cr-q{position:relative;flex:none;width:86px;height:86px}.cr-q img{display:block;box-sizing:border-box;width:86px;height:86px;border:3px solid var(--bg);border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px var(--accent)}.cr-q svg{position:absolute;right:-7px;bottom:-5px;width:30px;height:38px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 .cr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.cr-t b{font-size:15px;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}.cr-l,.cr-d{display:flex;align-items:center;gap:7px;min-width:0}.cr-l{font-size:13.5px;font-weight:600}.cr-l i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#3557c9;color:#fff}.cr-l i svg{width:16px;height:16px}.cr-l>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr-d{color:var(--muted);font-size:13px}.cr-d .ic{flex:none;width:16px;height:16px;margin:0 3px;color:var(--accent)}
@@ -589,7 +589,7 @@ main[data-poe] .pub-kind{display:none}main[data-poe] .media-row{margin-top:20px}
   <section class="composer on phs" id="composer">
     <div class="pub-kind" role="radiogroup" aria-label="Tipo de publicación"><button type="button" role="radio" data-pk="foto">Panorama</button><button type="button" role="radio" data-pk="fauna">Fauna</button><button type="button" role="radio" data-pk="flora">Flora</button></div>
     <div class="media-row"><div class="thumbs" id="thumbs"></div>
-    <label class="drop" id="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span id="drT">Elegir fotos o videos</span><small id="drS">Hasta 12 · máximo 4 videos</small><input type="file" id="file" accept="image/*,video/*" multiple></label></div>
+    <label class="drop" id="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span id="drT">Elegir fotos o videos</span><small id="drS">Hasta 4 en total</small><input type="file" id="file" accept="image/*,video/*" multiple></label></div>
       <p class="od-h" data-odh="thumbs" hidden>Mantén presionada una foto para moverla</p>
     <input type="hidden" id="place" value="">
     <div class="loc-opts lgf" hidden></div>
@@ -926,7 +926,7 @@ function edMap(){if(!edSeen){try{edSeen=JSON.parse(localStorage.getItem('chunvis
 function edOld(m){var ed=edMem[m.replace(/_\d+$/,'')];return !!ed&&edMap()[m]!==ed}
 function edOk(m){var ed=edMem[m.replace(/_\d+$/,'')],M=edMap(),K;if(!ed)return;delete M[m];M[m]=ed;K=Object.keys(M);while(K.length>400)delete M[K.shift()];try{localStorage.setItem('chunvis-ed',JSON.stringify(M))}catch(e){}}
 // Convierte un documento de Firestore en el objeto que usa la app
-function norm(d){var x=d.data({serverTimestamps:'estimate'})||{},p={id:d.id,uid:x.uid||'',th:x.th||'',fmt:+x.fmt||0,n:Math.min(12,Math.max(1,Math.floor(+x.n)||1)),t:tms(x.createdAt),aN:+x.aN||0,audioDur:+x.aDur||0,aType:x.aType||'',ed:+x.ed||0,pin:x.pin||''};edCheck(p.id,p.ed);
+function norm(d){var x=d.data({serverTimestamps:'estimate'})||{},p={id:d.id,uid:x.uid||'',th:x.th||'',fmt:+x.fmt||0,n:Math.min(15,Math.max(1,Math.floor(+x.n)||1)),t:tms(x.createdAt),aN:+x.aN||0,audioDur:+x.aDur||0,aType:x.aType||'',ed:+x.ed||0,pin:x.pin||''};edCheck(p.id,p.ed);
   p.audio=p.aN>0;p.img=mediaDone[p.id]||'';p.mus=x.kind==='foto'||x.kind==='clip'?musOf(x):null;
   if(x.kind==='foto'||x.kind==='clip'){p.caption=x.caption||'';p.place=x.place||'';if(x.kind==='clip')p.clip=true}
   else{p.bio=true;p.type=x.kind==='fauna'?'fauna':'flora';p.name=x.name||'';p.sci=x.sci||'';p.tags=x.tags||[];p.hab=x.hab||'';p.pel=x.pel||[]}
@@ -1192,7 +1192,7 @@ function cropPhoto(src,f,px,py){return new Promise(function(res){if(!f){res(null
 function bestFmt(src,only){return new Promise(function(res){var im=new Image();im.onload=function(){var r=im.naturalWidth/im.naturalHeight,o=r>1?'h':'v',L=only||FM[o],b=L[0];L.forEach(function(f){if(Math.abs(Math.log(r/f[0]))<Math.abs(Math.log(r/b[0])))b=f});res([o,b[0]])};im.onerror=function(){res(only?['h',only[0][0]]:['v',3/4])};im.src=src})}
 /* ===== Fotos de la publicación: Panorama hasta 12, Fauna y Flora hasta 4 =====
    Cada foto: img/th (como se ve ahora), src/th0 (sin recortar), f (archivo), ed (ajuste) y fm (tamaño del recorte). */
-function phMax(m){return (m||document.querySelector('main').getAttribute('data-pm'))==='foto'?cm?4:12:4}
+function phMax(m){return (m||document.querySelector('main').getAttribute('data-pm'))==='foto'&&cm?15:4}
 var phL=[],phTok=0,phBusy=0,phRepI=-1,phRep=document.getElementById('phRep');
 function phFmt(){return document.querySelector('main').getAttribute('data-pm')==='foto'?(fmtV||4/3):4/3}
 function phNew(f){return shrink(f).then(function(r){return {img:r[0],th:r[1],src:r[0],th0:r[1],f:f}})}
@@ -1213,7 +1213,7 @@ function isVid(f){return f.type.indexOf('video/')===0}
 async function phAdd(list){var all=Array.prototype.slice.call(list),vids=phPano()?all.filter(isVid):[],arr=all.filter(function(f){return f.type.indexOf('image/')===0}),tok=phTok;
   if(!arr.length&&!vids.length){toast(phPano()?'Elige una foto o un video.':'Elige un archivo de imagen.');return}
   var vr=CL_MAX-phVids();if(vids.length>vr){toast('Máximo '+CL_MAX+' videos por publicación.');vids=vids.slice(0,Math.max(0,vr))}arr=arr.concat(vids);if(!arr.length)return;var max=phMax(),room=max-phL.length;
-  if(arr.length>room){toast(cm?'Máximo 4 fotos o videos en cada clip.':'Máximo '+max+' fotos en '+({foto:'Panorama',fauna:'Fauna',flora:'Flora'}[document.querySelector('main').getAttribute('data-pm')]||'esta publicación')+'.');arr=arr.slice(0,Math.max(0,room))}
+  if(arr.length>room){toast(cm?'Máximo 15 fotos o videos en cada clip.':'Máximo '+max+(phPano()?' fotos o videos en ':' fotos en ')+({foto:'Panorama',fauna:'Fauna',flora:'Flora'}[document.querySelector('main').getAttribute('data-pm')]||'esta publicación')+'.');arr=arr.slice(0,Math.max(0,room))}
   var vq=arr.filter(isVid).length,vn=0;phBusy++;try{for(var i=0;i<arr.length;i++){var x=null;if(isVid(arr[i])){await phAuto();x=await clOpen(arr[i],{nt:vq>1?'Video '+(++vn)+' de '+vq:''});if(tok!==phTok)return;if(!x)continue;if(cm&&!x.clip){toast('Este teléfono no pudo preparar el clip. Prueba con otro video.');continue}}
     else try{x=await phNew(arr[i])}catch(e){}
     if(tok!==phTok)return;if(!x){toast('No se pudo leer una foto.');continue}if(phL.length<max){phL.push(x);phDraw()}}
@@ -1974,7 +1974,7 @@ var pubLastK='foto';
 // cm: el formulario de Panorama está en modo Clips (solo videos, hasta 4, y el lugar del mapa es obligatorio)
 var cm=false;
 function pmSet(m){var c=m==='clip',ch=cm!==c;cm=c;if(c)m='foto';document.querySelector('main').toggleAttribute('data-clip',c);
-  if(ch){document.getElementById('drS').textContent=c?'Hasta 4 en total, mezclados':'Hasta 12 · máximo 4 videos';lgfDraw();if(typeof phL!=='undefined')phDraw()}
+  if(ch){document.getElementById('drS').textContent=c?'Hasta 15 · máximo 4 videos':'Hasta 4 en total';lgfDraw();if(typeof phL!=='undefined')phDraw()}
   document.querySelector('main').setAttribute('data-pm',m);if(m!=='tienda'&&!c)pubLastK=m;Array.prototype.forEach.call(document.querySelectorAll('.pub-kind [data-pk]'),function(b){b.setAttribute('aria-checked',b.getAttribute('data-pk')===m)});document.getElementById('pubTitle').textContent=m==='fauna'?'Publicar fauna':m==='flora'?'Publicar flora':m==='tienda'?'Publicar producto':c?'Publicar clip':'Publicar foto';}
 function bioOpen(t){if(bioT!==t){bioT=t;bioG='';bioU=[];bioH='';bioP=[];bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');}
   bioForm.hidden=false;bioDraw();pmSet(t)}
