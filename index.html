@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-28-2';</script>
+<script>var APP_VER='2026-12-28-3';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -1211,10 +1211,9 @@ var CL_MAX=4;
 function phVids(no){return phL.filter(function(x){return x.clip&&x!==no}).length}
 function isVid(f){return f.type.indexOf('video/')===0}
 async function phAdd(list){var all=Array.prototype.slice.call(list),vids=phPano()?all.filter(isVid):[],arr=all.filter(function(f){return f.type.indexOf('image/')===0}),tok=phTok;
-  if(cm){if(arr.length)toast('En Clips solo van videos.');arr=[];if(!vids.length){if(!all.some(function(f){return f.type.indexOf('image/')===0}))toast('Elige un video.');return}}
   if(!arr.length&&!vids.length){toast(phPano()?'Elige una foto o un video.':'Elige un archivo de imagen.');return}
   var vr=CL_MAX-phVids();if(vids.length>vr){toast('Máximo '+CL_MAX+' videos por publicación.');vids=vids.slice(0,Math.max(0,vr))}arr=arr.concat(vids);if(!arr.length)return;var max=phMax(),room=max-phL.length;
-  if(arr.length>room){toast('Máximo '+max+' fotos en '+({foto:'Panorama',fauna:'Fauna',flora:'Flora'}[document.querySelector('main').getAttribute('data-pm')]||'esta publicación')+'.');arr=arr.slice(0,Math.max(0,room))}
+  if(arr.length>room){toast(cm?'Máximo 4 fotos o videos en cada clip.':'Máximo '+max+' fotos en '+({foto:'Panorama',fauna:'Fauna',flora:'Flora'}[document.querySelector('main').getAttribute('data-pm')]||'esta publicación')+'.');arr=arr.slice(0,Math.max(0,room))}
   var vq=arr.filter(isVid).length,vn=0;phBusy++;try{for(var i=0;i<arr.length;i++){var x=null;if(isVid(arr[i])){await phAuto();x=await clOpen(arr[i],{nt:vq>1?'Video '+(++vn)+' de '+vq:''});if(tok!==phTok)return;if(!x)continue;if(cm&&!x.clip){toast('Este teléfono no pudo preparar el clip. Prueba con otro video.');continue}}
     else try{x=await phNew(arr[i])}catch(e){}
     if(tok!==phTok)return;if(!x){toast('No se pudo leer una foto.');continue}if(phL.length<max){phL.push(x);phDraw()}}
@@ -1223,9 +1222,9 @@ function phClear(){if(pvP)pvClose();if(typeof clClose==='function'&&CL)clClose()
 // Fotos listas para publicar: las que no se ajustaron se recortan al centro
 async function phReady(f){var o=[];for(var i=0;i<phL.length;i++){var x=phL[i];if(x.clip){o.push([x.img,x.th0]);continue}if(x.fm&&Math.abs(x.fm-f)<.001){o.push([x.img,x.th]);continue}
     var c=await cropPhoto(x.src,f,.5,.5)||[x.src,x.th0];if(x.tx)c=await txBake(c,x.tx);o.push(c)}return o}
-phRep.addEventListener('change',async function(){var f=phRep.files[0],a=phL[phRepI];phRep.value='';if(!f||!a)return;var vd=phPano()&&isVid(f);if(cm&&!vd){toast('En Clips solo van videos.');return}if(!vd&&f.type.indexOf('image/')!==0){toast('Elige un archivo de imagen.');return}
+phRep.addEventListener('change',async function(){var f=phRep.files[0],a=phL[phRepI];phRep.value='';if(!f||!a)return;var vd=phPano()&&isVid(f);if(!vd&&f.type.indexOf('image/')!==0){toast('Elige un archivo de imagen.');return}
   if(vd&&phVids(a)>=CL_MAX){toast('Máximo '+CL_MAX+' videos por publicación.');return}
-  var x;phBusy++;try{x=await (vd?clOpen(f,{self:a}):phNew(f));if(!x)return;if(cm&&!x.clip){toast('Este teléfono no pudo preparar el clip. Prueba con otro video.');return}}catch(e){toast('No se pudo leer la foto.');return}finally{phBusy--}var i=phL.indexOf(a);if(i<0)return;phL[i]=x;phDraw();phAuto()});
+  var x;phBusy++;try{x=await (vd?clOpen(f,{self:a}):phNew(f));if(!x)return;if(cm&&vd&&!x.clip){toast('Este teléfono no pudo preparar el clip. Prueba con otro video.');return}}catch(e){toast('No se pudo leer la foto.');return}finally{phBusy--}var i=phL.indexOf(a);if(i<0)return;phL[i]=x;phDraw();phAuto()});
 var CR_POST={get:function(){return phL},ratio:phFmt,ratios:function(){return document.querySelector('main').getAttribute('data-pm')==='foto'?FM[fmtO]:null},
   done:function(i,x,f){x.fm=f;x.th0=phL[i].th0;phL[i]=x;if(document.querySelector('main').getAttribute('data-pm')==='foto'&&Math.abs(f-fmtV)>.001){fmtV=f;fmtU=true;phL.forEach(function(o){if(o.fm&&Math.abs(o.fm-f)>.001)phUncut(o)})}phDraw()}};
 [thumbs,document.getElementById('bioThumbs')].forEach(function(el){el.addEventListener('click',function(e){var b;
@@ -1505,7 +1504,7 @@ file.addEventListener('change',function(){phAdd(file.files);file.value=''});
 drop.addEventListener('drop',function(ev){phAdd(ev.dataTransfer.files)});
 document.getElementById('cancel').onclick=function(){if(poE){poBack();return}reset();if(lgBack('f'))return;lmSet(cm?'clip':'foto');setView('list');window.scrollTo(0,0)};
 document.getElementById('publish').onclick=function(){if(poE?banStop():tpStop(cm?'clip':'foto'))return;
-  if(!pending.length){toast(cm?'Primero elige un video.':'Primero elige una foto o un video.');file.click();return}
+  if(!pending.length){toast('Primero elige una foto o un video.');file.click();return}
   if(phBusy){toast('Espera un momento, se están preparando las fotos.');return}
   var parish=parishVal,choice=barrioVal,nb=choice==='__other__'?otherNeighborhood.value.trim():choice;
   if(cm){if(!pinM.has(pinSel)){toast('Escoge el lugar del mapa.');var lf=document.querySelector('#composer .lgf');if(lf)lf.scrollIntoView({block:'center'});return}parish=choice=nb=cmPl()}
@@ -1975,7 +1974,7 @@ var pubLastK='foto';
 // cm: el formulario de Panorama está en modo Clips (solo videos, hasta 4, y el lugar del mapa es obligatorio)
 var cm=false;
 function pmSet(m){var c=m==='clip',ch=cm!==c;cm=c;if(c)m='foto';document.querySelector('main').toggleAttribute('data-clip',c);
-  if(ch){document.getElementById('drT').textContent=c?'Elegir videos':'Elegir fotos o videos';document.getElementById('drS').textContent=c?'Hasta 4 clips de 3 segundos':'Hasta 12 · máximo 4 videos';file.accept=c?'video/*':'image/*,video/*';phRep.accept=c?'video/*':'image/*';document.querySelector('[data-odh="thumbs"]').textContent=c?'Mantén presionado un clip para moverlo':'Mantén presionada una foto para moverla';lgfDraw();if(typeof phL!=='undefined')phDraw()}
+  if(ch){document.getElementById('drS').textContent=c?'Hasta 4 en total, mezclados':'Hasta 12 · máximo 4 videos';lgfDraw();if(typeof phL!=='undefined')phDraw()}
   document.querySelector('main').setAttribute('data-pm',m);if(m!=='tienda'&&!c)pubLastK=m;Array.prototype.forEach.call(document.querySelectorAll('.pub-kind [data-pk]'),function(b){b.setAttribute('aria-checked',b.getAttribute('data-pk')===m)});document.getElementById('pubTitle').textContent=m==='fauna'?'Publicar fauna':m==='flora'?'Publicar flora':m==='tienda'?'Publicar producto':c?'Publicar clip':'Publicar foto';}
 function bioOpen(t){if(bioT!==t){bioT=t;bioG='';bioU=[];bioH='';bioP=[];bioName.value='';bioSci.value='';bioNameLbl.classList.add('req');bioSciLbl.classList.add('req');}
   bioForm.hidden=false;bioDraw();pmSet(t)}
