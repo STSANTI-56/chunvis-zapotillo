@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>chunvis</title>
 <!-- Cambia esta fecha cada vez que subas una versión: así la app avisa que hay una nueva. Debe quedar aquí arriba -->
-<script>var APP_VER='2026-12-28-6';</script>
+<script>var APP_VER='2026-12-29-2';</script>
 <!-- Optimización: conexiones y archivos de Firebase pedidos desde el inicio (la versión debe ser la misma que FBV) -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -580,6 +580,40 @@ main[data-poe] .pub-kind{display:none}main[data-poe] .media-row{margin-top:20px}
 #shopForm .sh-wait{margin:0;padding:26px 0;color:var(--muted);font-size:var(--t-sm)}
 #shopForm .sh-cat-lbl{margin:4px 0 -4px;color:var(--muted);font-size:var(--t-sm);font-weight:600}#shopForm .sh-cat-lbl.req{color:var(--danger)}
 #shDrop.dis{opacity:.5;cursor:default;border-color:var(--muted)}#shDrop.dis input{pointer-events:none}#shDrop.dis .ic{color:var(--muted)}
+/* Pestañas Fotos · Productos · Clips: todas con rayita; la abierta, blanca y más gruesa */
+main[data-view="list"] .top-tabs{padding-bottom:4px}
+main .top-tabs button::after,.lg-tb [aria-selected=true]::after{content:none}
+/* Rayita centrada bajo la palabra (.fw), un poco más corta que ella */
+.fw{position:relative;display:inline-block;font-style:normal}
+.fw::after{content:"";position:absolute;left:12%;right:12%;bottom:-7px;height:2px;border-radius:9px;background:color-mix(in srgb,var(--accent) 38%,transparent)}
+[aria-checked=true]>.fw::after{height:4px;bottom:-8px;background:var(--accent)}
+.top-tabs .fw::after,.lg-tb .fw::after{bottom:-6px;height:3px;background:color-mix(in srgb,var(--muted) 55%,transparent)}
+.top-tabs [aria-selected=true]>.fw::after,.lg-tb [aria-selected=true]>.fw::after{bottom:-8px;height:5px;background:var(--ink)}
+main .top-tabs,.lg-tb{gap:20px}.lg-tb button{display:flex;align-items:center;gap:6px}.lg-tb .ic{flex:none;width:18px;height:18px;fill:none;stroke-width:2.2}main .top-tabs button{display:flex;align-items:center;gap:6px}main .top-tabs .ic{flex:none;width:18px;height:18px;fill:none;stroke-width:2.2}
+@media(max-width:345px){main .top-tabs,.lg-tb{gap:12px}main .top-tabs button,.lg-tb button{font-size:16px;gap:4px}main .top-tabs .ic,.lg-tb .ic{width:16px;height:16px}}
+/* Fila de filtros: una franja más clara entre dos rayas */
+.sh-cats,.lg-st .sh-cats,.fo-cats,#pfFilter.pf-chips.pf-chips{display:flex;align-items:stretch;gap:0;height:39px;box-sizing:border-box;padding:0 8px;border:solid var(--line);border-width:1px 0;background:color-mix(in srgb,var(--ink) 5%,var(--bg));overflow-x:auto;scrollbar-width:none}
+.fo-cats::-webkit-scrollbar{display:none}
+#pfFilter.pf-chips.pf-chips{margin:0 -16px;justify-content:normal}#pfFilter.pf-chips[hidden]{display:none}
+.sh-cats button,.fo-cats button,#pfFilter.pf-chips.pf-chips button{position:relative;flex:1 0 auto;display:flex;align-items:flex-end;justify-content:center;gap:5px;min-height:0;margin:0;padding:0 8px 13px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--muted);font:inherit;font-size:13px;font-weight:400;line-height:16px;white-space:nowrap}
+.fo-cats button{flex:none;padding:0 14px 13px}
+.sh-cats button{padding-left:5px;padding-right:5px}
+.sh-cats button[aria-checked=true],.fo-cats button[aria-checked=true],#pfFilter.pf-chips.pf-chips button[aria-checked=true]{background:none;border:0;color:color-mix(in srgb,var(--accent) 72%,var(--ink));font-weight:600}
+#pfFilter.pf-chips.pf-chips:not(.sv){padding:0 2px}#pfFilter.pf-chips.pf-chips:not(.sv) button{flex:none;padding:0 14px 13px}
+#pfFilter.pf-chips.pf-chips.sv{background:none;border-color:transparent}
+#pfFilter.pf-chips.pf-chips .ic{width:16px;height:16px;fill:none;stroke-width:2}
+.sh-cats[hidden]{display:none!important}
+/* El mapa llega a los dos bordes de la pantalla */
+#places .mapwrap{margin:0 -16px}
+/* «Ver todo» del mapa, igual que los botones + y − */
+.mapwrap .back{display:flex;align-items:center;justify-content:center;width:42px;height:42px;min-height:0;margin:0;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:rgba(15,26,32,.82);box-shadow:none;color:#fff}.mapwrap .back .ic{width:21px;height:21px;stroke-width:2.2}
+/* Nota del mapa: Fotos, Productos y Clips en una sola fila */
+.gl-b button{flex:1 1 auto;gap:4px;height:24px;border-radius:6px;font-size:11px;font-weight:400}.gl-b .ic{width:12px;height:12px}
+.shop-list{top:calc(62px + env(safe-area-inset-top,0px))}.foto-list{top:calc(101px + env(safe-area-inset-top,0px))}
+#profile #caS.pf-chips.pf-chips{display:flex;align-items:stretch;gap:0;height:39px;box-sizing:border-box;padding:0 8px;border:0}
+#profile #caS.pf-chips.pf-chips button{flex:1 0 auto;display:flex;align-items:flex-end;justify-content:center;gap:6px;min-height:0;margin:0;padding:0 8px 13px;border:0;background:none;color:var(--muted);font-size:13px;font-weight:400;line-height:16px}
+#profile #caS.pf-chips.pf-chips button[aria-checked=true]{color:color-mix(in srgb,var(--accent) 72%,var(--ink));font-weight:600}
+#profile #caS.pf-chips.pf-chips .ic{width:16px;height:16px;fill:none;stroke-width:2}#profile #caS span{display:inline-flex}#profile #caS span .ic:first-child{display:none}
 </style>
 </head>
 <body>
@@ -666,7 +700,7 @@ main[data-poe] .pub-kind{display:none}main[data-poe] .media-row{margin-top:20px}
   <div class="shop-list foto-list" id="fotoList" aria-label="Fotos"></div>
   <section id="pfPosts" aria-labelledby="ppTitle">
     <div class="lg-top"><span class="lg-bg" id="lgBg" aria-hidden="true"></span><button type="button" class="pp-back" id="lgBk" aria-label="Volver al mapa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><span id="lgIc"></span><div class="tx"><h2 id="lgT"></h2><small id="lgS"></small></div><button type="button" class="lg-add" id="lgAdd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button></div>
-    <div class="lg-st"><div class="lg-tb" role="tablist"><button type="button" role="tab" data-lgt="f">Fotos</button><button type="button" role="tab" data-lgt="p">Productos</button></div><div class="sh-cats" id="lgC" role="radiogroup" aria-label="Etiquetas"></div></div>
+    <div class="lg-st"><div class="lg-tb" role="tablist"><button type="button" role="tab" data-lgt="f">Fotos</button><button type="button" role="tab" data-lgt="p">Productos</button><button type="button" role="tab" data-lgt="c">Clips</button></div><div class="sh-cats" id="lgC" role="radiogroup" aria-label="Etiquetas"></div></div>
     <div class="pp-top"><button type="button" class="pp-back" id="ppBack" aria-label="Volver al perfil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 class="pub-title" id="ppTitle">Mis fotos</h2></div>
     <div class="feed pp-list" id="ppList"></div>
   </section>
@@ -1502,7 +1536,7 @@ file.addEventListener('change',function(){phAdd(file.files);file.value=''});
 ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
 ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
 drop.addEventListener('drop',function(ev){phAdd(ev.dataTransfer.files)});
-document.getElementById('cancel').onclick=function(){if(poE){poBack();return}reset();if(lgBack('f'))return;lmSet(cm?'clip':'foto');setView('list');window.scrollTo(0,0)};
+document.getElementById('cancel').onclick=function(){if(poE){poBack();return}reset();if(lgBack(cm?'c':'f'))return;lmSet(cm?'clip':'foto');setView('list');window.scrollTo(0,0)};
 document.getElementById('publish').onclick=function(){if(poE?banStop():tpStop(cm?'clip':'foto'))return;
   if(!pending.length){toast('Primero elige una foto o un video.');file.click();return}
   if(phBusy){toast('Espera un momento, se están preparando las fotos.');return}
@@ -1516,7 +1550,7 @@ document.getElementById('publish').onclick=function(){if(poE?banStop():tpStop(cm
   var btn=this;if(btn.getAttribute('aria-busy'))return;busy(btn,true,poE?'Guardando…':'Publicando…');
   var m0={kind:cm?'clip':'foto',th:'',fmt:phFmt(),caption:capEl.value.trim(),place:placeEl.value.trim(),parish:parish,barrio:cm?'':nb},cq=cm;if(pinSel)m0.pin=pinSel;musPut(m0);if(poE){poSave(m0,btn);return}
   phReady(m0.fmt).then(function(L){m0.th=L[0][1];return savePost(m0,L.map(function(x){return x[0]}))}).then(function(){
-    busy(btn,false);toast(cq?'Clip publicado':pending.some(function(x){return x.clip})?'Publicado':m0.n>1?'Fotos publicadas':'Foto publicada');reset();if(lgBack('f'))return;lmSet(cq?'clip':'foto');setView('list');window.scrollTo(0,0)
+    busy(btn,false);toast(cq?'Clip publicado':pending.some(function(x){return x.clip})?'Publicado':m0.n>1?'Fotos publicadas':'Foto publicada');reset();if(lgBack(cq?'c':'f'))return;lmSet(cq?'clip':'foto');setView('list');window.scrollTo(0,0)
   }).catch(function(e){busy(btn,false);pubState();fsErr(e)})};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!txIn.hidden){txInEnd();return}if(!poMn.hidden){poMnHide(true);return}if(pvP){pvClose();return}if(!clEd.hidden){clClose();return}if(!mzEd.hidden){mzClose();return}if(typeof asClose==='function')asClose();if(typeof edClose==='function'&&!document.getElementById('pfEditor').hidden)edClose();locClose();if(typeof closeDD==='function')closeDD()}});
 
@@ -1780,7 +1814,7 @@ function glOff(){clearTimeout(glXt);glX=null;if(!glP){glEl.hidden=true;pnPut(vbC
 function glOpen(id){var p=pinM.get(id);if(!p)return;if(lgPk){lgPkSel(id);return}clearTimeout(glXt);glX=null;glP={id:id,menu:false};pnPut(vbCur[2]/760);
   glEl.innerHTML='';mpPaint();glEl.classList.remove('on');glEl.style.setProperty('--c',(PN_L[p.ic]||PN_I[p.ic])[1]);
   glEl.innerHTML='<div class="gl-c"><div class="gl-k"><svg viewBox="5 4.5 30 30" aria-hidden="true">'+pnG(p.ic,1)+'</svg></div><div class="gl-in"><div class="gl-h"><button type="button" data-glx aria-label="Cerrar la nota"><i>'+glIc('M20 12H5M11 5.5L4.5 12l6.5 6.5')+'</i></button><div class="gl-t"><b>'+esc(p.name)+'</b>'+(p.desc?'<p>'+esc(p.desc)+'</p>':'')+'</div><button type="button" data-glm aria-haspopup="menu" aria-expanded="false" aria-label="Más opciones">'+IC_DOTS+'</button></div>'+
-    '<div class="gl-b"><button type="button" data-glo="f">'+glIc('M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9h.1')+'Fotos</button><button type="button" data-glo="p">'+glIc('M5 8h14l1 12H4zM8.5 8V7a3.5 3.5 0 0 1 7 0v1')+'Productos</button></div></div></div><svg class="gl-p" viewBox="0 0 11 9.5" aria-hidden="true"><path d="M1.7 .7h7.6L5.5 8.6z"/><path class="e" d="M1.9 1.5L5.5 8.6l3.6-7.1"/></svg>';
+    '<div class="gl-b"><button type="button" data-glo="f">'+glIc('M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9h.1')+'Fotos</button><button type="button" data-glo="p">'+glIc('M5 8h14l1 12H4zM8.5 8V7a3.5 3.5 0 0 1 7 0v1')+'Productos</button><button type="button" data-glo="c">'+IC_CLIP+'Clips</button></div></div></div><svg class="gl-p" viewBox="0 0 11 9.5" aria-hidden="true"><path d="M1.7 .7h7.6L5.5 8.6z"/><path class="e" d="M1.9 1.5L5.5 8.6l3.6-7.1"/></svg>';
   mpPaint();void glEl.offsetWidth;glEl.classList.add('on');navLater();if(p.uid&&!userCache[p.uid])fetchUser(p.uid).then(function(){if(glP&&glP.id===id&&glP.menu)glMenu(true)})}
 function glIc(d){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
 function glMenu(on){if(!glP)return;var p=pinM.get(glP.id);if(!p)return glClose();glP.menu=on;glEl.querySelector('[data-glm]').setAttribute('aria-expanded',on);if(!on){glM.hidden=true;navLater();return}
@@ -1821,7 +1855,7 @@ function renderPlaces(){if(curView()!=='places'){drawP.places=1;return}drawP.pla
     if(zoom||mvL&&mvL.r===r&&mvL.chip)return;
     var w=r.n.length*13+46,x=-w/2,y=-17;
     lb2+='<g class="chip" transform="translate('+r.lx+','+r.ly+') scale('+u.toFixed(4)+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="34" rx="8"/><circle cx="'+(x+19)+'" cy="0" r="7" fill="'+r.dc+'"/><text x="'+(x+34)+'" y="8">'+r.n+'</text></g>'});
-  placesEl.innerHTML='<div class="atlas"><div class="mapwrap'+(vb[2]<750?' zm':'')+'">'+(((sel&&sel!=='otros')||vbUser)&&!mvL?'<button class="back" data-back><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Ver todo</button>':'')+'<svg class="map'+(sel?' sel':'')+'" viewBox="'+vbCur.join(' ')+'" style="--u:'+u.toFixed(4)+'" role="group" aria-label="Mapa de las parroquias de Zapotillo">'+rg+locSvg(u,vb)+lb2+'<g class="pns">'+pinsSvg(u)+'</g>'+(plPin?'<g class="upin" transform="translate('+plPin[0]+','+plPin[1]+') scale('+u.toFixed(5)+')"><path d="M0 0C-14-24-44-44-44-76a44 44 0 0 1 88 0C44-44 14-24 0 0z"/><circle cy="-76" r="16"/></g>':'')+'</svg><div class="mapzb"><button type="button" data-mz="in" aria-label="Acercar"'+(vb[2]<=MZ_MIN+.01?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-mz="out" aria-label="Alejar"'+(vb[2]>=750?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div><a class="mapcr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><div class="mapms" role="status" hidden></div>'+(mvL?'<div class="mv-x"><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M38 2v22M38 52v22M2 38h22M52 38h22" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M38 2v22M38 52v22M2 38h22M52 38h22" stroke="#d3303f" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="38" r="7" fill="#3557c9" stroke="#fff" stroke-width="2.5"/></svg><b>'+esc(mvL.name)+'</b></div>':'')+'</div>'+(canPin()&&!mvL?'<p class="pn-h">'+IC_PIN+'Para agregar un punto, acércate y deja el dedo un segundo en el lugar. Para mover un barrio, toca su nombre.</p>':'')+(sel&&sel!=='otros'?'<div class="pl-pp" id="plPP"></div>':'')+'</div>';
+  placesEl.innerHTML='<div class="atlas"><div class="mapwrap'+(vb[2]<750?' zm':'')+'">'+(((sel&&sel!=='otros')||vbUser)&&!mvL?'<button class="back" data-back aria-label="Ver todo el mapa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>':'')+'<svg class="map'+(sel?' sel':'')+'" viewBox="'+vbCur.join(' ')+'" style="--u:'+u.toFixed(4)+'" role="group" aria-label="Mapa de las parroquias de Zapotillo">'+rg+locSvg(u,vb)+lb2+'<g class="pns">'+pinsSvg(u)+'</g>'+(plPin?'<g class="upin" transform="translate('+plPin[0]+','+plPin[1]+') scale('+u.toFixed(5)+')"><path d="M0 0C-14-24-44-44-44-76a44 44 0 0 1 88 0C44-44 14-24 0 0z"/><circle cy="-76" r="16"/></g>':'')+'</svg><div class="mapzb"><button type="button" data-mz="in" aria-label="Acercar"'+(vb[2]<=MZ_MIN+.01?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-mz="out" aria-label="Alejar"'+(vb[2]>=750?' disabled':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div><a class="mapcr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><div class="mapms" role="status" hidden></div>'+(mvL?'<div class="mv-x"><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M38 2v22M38 52v22M2 38h22M52 38h22" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M38 2v22M38 52v22M2 38h22M52 38h22" stroke="#d3303f" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="38" r="7" fill="#3557c9" stroke="#fff" stroke-width="2.5"/></svg><b>'+esc(mvL.name)+'</b></div>':'')+'</div>'+(canPin()&&!mvL?'<p class="pn-h">'+IC_PIN+'Para agregar un punto, acércate y deja el dedo un segundo en el lugar. Para mover un barrio, toca su nombre.</p>':'')+(sel&&sel!=='otros'?'<div class="pl-pp" id="plPP"></div>':'')+'</div>';
   // Cada cuadrito se ajusta al ancho real de su nombre
   Array.prototype.forEach.call(placesEl.querySelectorAll('.chip'),function(c){var t=c.querySelector('text'),q=0;try{q=t.getBBox().width}catch(e){}if(!q)return;var w=q+44,b=c.querySelector('rect');b.setAttribute('width',w);b.setAttribute('x',-w/2);c.querySelector('circle').setAttribute('cx',-w/2+17);t.setAttribute('x',-w/2+31)});
   mpTexts(u);animVB(placesEl.querySelector('svg.map'),vb);mpPaint();plShow();pinLoad();lcLoad()}
@@ -2091,7 +2125,7 @@ function shopSub(cat){if(!F||(!me&&!guest))return;if(shopUnsub&&shopSubCat===cat
     if(shopCat===cat)shopRender()},function(e){netEnd(cat);if(!shopCache[cat])shopCache[cat]=[];if(shopCat===cat)shopRender();fsErr(e)})}
 function shopShow(){shopRender();shopSub(shopCat)}
 function shopRow(p){return '<div class="sh-row fo-row fo-p fo-b" data-prod="'+esc(p.id)+'">'+foImg(p)+'<span class="tx"><span class="fo-t">'+esc(p.name)+'</span><span class="fo-e">'+fmtPrice(p.price)+'</span>'+foPl(p)+foWho(p)+'</span></div>'}
-function shopRender(){var L=shopCache[shopCat],h='<div class="sh-cats" role="radiogroup" aria-label="Categoría">'+SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(c===shopCat)+'" data-cat="'+esc(c)+'">'+esc(catName(c))+'</button>'}).join('')+'</div>';
+function shopRender(){var L=shopCache[shopCat],h='<div class="sh-cats" role="radiogroup" aria-label="Categoría">'+SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(c===shopCat)+'" data-cat="'+esc(c)+'"><em class="fw">'+esc(catName(c))+'</em></button>'}).join('')+'</div>';
   var nw=netWait(shopCat);
   if(L===undefined||(!L.length&&nw))h+=skl(3);
   else if(!L.length)h+='<div class="sh-e">Todavía no hay productos en '+esc(catName(shopCat))+'.</div>';
@@ -2394,9 +2428,11 @@ function pfRow(p,showUser){if(p.clip&&!showUser)return clRow(p);if(showUser)retu
   // En un perfil no se repite el nombre: todo empieza desde arriba con la descripción, la especie o el producto
   var t=p.prod||p.bio?p.name:(p.caption||'').replace(/\s+/g,' ').trim();
   return '<div class="sh-row fo-row fo-p fo-b" '+(p.prod?'data-prod':'data-pid')+'="'+esc(p.id)+'">'+foImg(p)+'<span class="tx">'+(t?'<span class="fo-2">'+esc(t)+'</span>':'')+(p.prod?'<span class="fo-e">'+fmtPrice(p.price)+'</span>':p.bio&&p.sci?'<span class="sci">'+esc(p.sci)+'</span>':'')+foPl(p)+'</span></div>'}
+document.querySelectorAll('#listFilter button,#fotoCats button,.lg-tb button,#caS button').forEach(function(b){var n=b.lastChild,e=document.createElement('em');e.className='fw';e.textContent=n.textContent;b.replaceChild(e,n)});
+['#listFilter','.lg-tb'].forEach(function(q){document.querySelectorAll(q+' button').forEach(function(b,i){b.insertAdjacentHTML('afterbegin',[PF_IMG,PF_BAG,PF_CLIP][i])})});
 function pfChips(tab,f,cat,cnt){
-  if(tab==='tienda')return SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(cat===c)+'" data-pc="'+esc(c)+'">'+PF_BAG+esc(catName(c))+' '+cnt(c)+'</button>'}).join('');
-  return (tab==='saved'?[['fotos','Fotos'],['tienda','Productos'],['clip','Clips']]:[['foto','Panorama'],['fauna','Fauna'],['flora','Flora']]).map(function(x){return '<button type="button" role="radio" aria-checked="'+(f===x[0])+'" data-pf="'+x[0]+'">'+(tab==='saved'?'<span class="pf-2ic">'+IC.mark+(x[0]==='tienda'?PF_BAG:x[0]==='clip'?PF_CLIP:PF_IMG)+'</span>':PF_IMG)+x[1]+(tab==='saved'?'':' '+cnt(x[0]))+'</button>'}).join('')}
+  if(tab==='tienda')return SHOP_CATS.map(function(c){return '<button type="button" role="radio" aria-checked="'+(cat===c)+'" data-pc="'+esc(c)+'"><em class="fw">'+esc(catName(c))+'</em></button>'}).join('');
+  return (tab==='saved'?[['fotos','Fotos'],['tienda','Productos'],['clip','Clips']]:[['foto','Panorama'],['fauna','Fauna'],['flora','Flora']]).map(function(x){return '<button type="button" role="radio" aria-checked="'+(f===x[0])+'" data-pf="'+x[0]+'">'+(tab==='saved'?x[0]==='tienda'?PF_BAG:x[0]==='clip'?PF_CLIP:PF_IMG:'')+'<em class="fw">'+x[1]+'</em>'+'</button>'}).join('')}
 // Al entrar a Productos, si la categoría elegida está vacía, se marca la primera que tenga productos
 function pfCatFirst(list,cur){var has=function(c){return list.some(function(x){return x.cat===c})};if(has(cur))return cur;var f=SHOP_CATS.filter(has)[0];return f||cur}
 function pfWord(f){return f==='foto'?'fotos':f==='tienda'?'productos':f==='clip'?'clips':f}
@@ -2615,7 +2651,7 @@ function ppOpen(id,src){var q0=getPost(id);ppK=q0?pfType(q0):'';ppSrc=src||null;
 function ppClose(){if(ppSrc&&ppSrc.home)return;if(ppSrc&&ppSrc.pin){var pi=ppSrc.pin;ppSrc=null;auStop();setView('places');window.scrollTo(0,ppY);glOpen(pi);return}if(ppSrc&&ppSrc.pub){ppSrc=null;setView('list');window.scrollTo(0,ppY);return}if(ppSrc&&ppSrc.cal){pfU=null;ppSrc=null;setView('profile');renderProfile();window.scrollTo(0,ppY);return}if(ppSrc){pfU=ppSrc.uid;ppSrc=null;setView('profile');renderProfile();window.scrollTo(0,ppY);return}setView('profile');renderProfile();window.scrollTo(0,ppY)}
 /* ===== Página de un lugar: sus fotos y productos =====
    Es la misma vista de publicaciones, con ppSrc.pin = el punto del mapa. Cada foto o producto guarda en «pin» su lugar (opcional). */
-var lgMap=new Map(),pinSel='',pubRet='',LG_K=[['foto','Panorama'],['fauna','Fauna'],['flora','Flora'],['clip','Clips']];
+var lgMap=new Map(),pinSel='',pubRet='',LG_K=[['foto','Panorama'],['fauna','Fauna'],['flora','Flora']];
 // Parroquia donde está un punto
 function lgReg(p){if(!mpL)mpInit();mpG.setTransform(1,0,0,1,0,0);var r=RG.filter(function(q){return mpG.isPointInPath(q.p,p.x,p.y)})[0];return r?r.n:''}
 function lgOpen(id,tab){if(!pinM.has(id))return;ppY=window.scrollY;ppSrc={pin:id,tab:tab||'f',fc:'',pc:'',posts:null,prods:null};ppKey='';setView('pfposts');ppRender();window.scrollTo(0,0);lgLoad(ppSrc)}
@@ -2637,19 +2673,19 @@ function lgBgDraw(p){var el=document.getElementById('lgBg'),W=el.clientWidth,H=e
 window.addEventListener('resize',function(){if(ppSrc&&ppSrc.pin&&curView()==='pfposts'){var p=pinM.get(ppSrc.pin);if(p)lgBgDraw(p)}});
 // Tocar el encabezado abre el mapa en ese lugar
 document.querySelector('.lg-top').addEventListener('click',function(e){if(e.target.closest('button')||!ppSrc||!ppSrc.pin)return;var p=pinM.get(ppSrc.pin);ppClose();if(!p||curView()!=='places')return;vbUser=mapClamp(p.x-9,p.y-11,18);renderPlaces();window.scrollTo(0,0);glOpen(p.id);navLater()});
-function lgRender(){var S=ppSrc,p=pinM.get(S.pin)||{ic:'duda',name:'Lugar'},pr=S.tab==='p',A=pr?S.prods:S.posts,on=pr?S.pc:S.fc,ty=function(x){return pr?x.cat:pfType(x)};
-  if(A)A=A.filter(function(x){return x.pin===S.pin});
+function lgRender(){var S=ppSrc,p=pinM.get(S.pin)||{ic:'duda',name:'Lugar'},pr=S.tab==='p',cl=S.tab==='c',A=pr?S.prods:S.posts,on=pr?S.pc:cl?'':S.fc,ty=function(x){return pr?x.cat:pfType(x)};
+  if(A)A=A.filter(function(x){return x.pin===S.pin&&(pr||!x.clip===!cl)});document.getElementById('lgC').hidden=cl;
   document.getElementById('lgIc').innerHTML=pnSvg(p.ic);document.getElementById('lgT').textContent=p.name;document.getElementById('lgS').textContent=p.x?lgReg(p):'';lgBgDraw(p);
-  var ad=document.getElementById('lgAdd');ad.hidden=!me;ad.setAttribute('aria-label',pr?'Agregar un producto aquí':'Agregar una foto aquí');
+  var ad=document.getElementById('lgAdd');ad.hidden=!me;ad.setAttribute('aria-label',pr?'Agregar un producto aquí':cl?'Agregar un clip aquí':'Agregar una foto aquí');
   Array.prototype.forEach.call(document.querySelectorAll('[data-lgt]'),function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-lgt')===S.tab))});
   // Salen siempre todas las etiquetas, tengan algo o no
   var K=(pr?SHOP_CATS.map(function(c){return [c,catName(c)]}):LG_K);
-  document.getElementById('lgC').innerHTML=[['',pr?'Todos':'Todas']].concat(K).map(function(k){return '<button type="button" role="radio" data-lgc="'+esc(k[0])+'" aria-checked="'+(k[0]===on)+'">'+esc(k[1])+'</button>'}).join('');
+  document.getElementById('lgC').innerHTML=[['',pr?'Todos':'Todas']].concat(K).map(function(k){return '<button type="button" role="radio" data-lgc="'+esc(k[0])+'" aria-checked="'+(k[0]===on)+'"><em class="fw">'+esc(k[1])+'</em></button>'}).join('');
   var L=(A||[]).filter(function(x){return !on||ty(x)===on});
   ppList.className='feed pp-list';
   var key=JSON.stringify(['lg',S.pin,S.tab,on,!A,me?me.uid:'',isAdmin,L.map(function(p){return [p.id,p.uid,p.t,p.ed,p.fmt,p.n,p.aN,p.mus,(p.th||'').length,p.caption,p.place,p.name,p.sci,p.tags,p.hab,p.pel,p.desc,p.price,p.cat,pr&&myPSaves.has(p.id)]})]);
   if(key!==ppKey||!ppList.firstChild){ppKey=key;var gx={};Array.prototype.forEach.call(ppList.querySelectorAll('.mg-trk,.pr-trk'),function(t){if(t.scrollLeft)gx[t.children[0].getAttribute('data-id')]=t.scrollLeft});
-    ppList.innerHTML=!A?'<p class="empty">'+LDB+'</p>':L.length?L.map(function(x){return pr?'<article class="pcard" data-pc="'+esc(x.id)+'">'+prodHTML(x)+'</article>':x.bio?bioCard(x):postCard(x)}).join(''):'<div class="empty lg-em"><p>Todavía no hay '+(pr?'productos'+(on?' de '+esc(catName(on)):''):{foto:'fotos de Panorama',fauna:'fauna',flora:'flora',clip:'clips'}[on]||'fotos')+' en este lugar.</p>'+'</div>';
+    ppList.innerHTML=!A?'<p class="empty">'+LDB+'</p>':L.length?L.map(function(x){return pr?'<article class="pcard" data-pc="'+esc(x.id)+'">'+prodHTML(x)+'</article>':x.bio?bioCard(x):postCard(x)}).join(''):'<div class="empty lg-em"><p>Todavía no hay '+(pr?'productos'+(on?' de '+esc(catName(on)):''):{foto:'fotos de Panorama',fauna:'fauna',flora:'flora'}[on]||(cl?'clips':'fotos'))+' en este lugar.</p>'+'</div>';
     Array.prototype.forEach.call(ppList.querySelectorAll('.mg-trk,.pr-trk'),function(t){var x=gx[t.children[0].getAttribute('data-id')];if(x)t.scrollLeft=x;if(t.classList.contains('pr-trk'))prCount(t);else galCnt(t)});clScan()}
   musFit();lzScan(ppList);fillAuthors();sdFill();if(!pr)musSoon()}
 document.getElementById('lgBk').addEventListener('click',function(){ppClose()});
@@ -2657,7 +2693,7 @@ document.querySelector('.lg-st').addEventListener('click',function(e){var b=e.ta
   if(b.hasAttribute('data-lgt'))S.tab=b.getAttribute('data-lgt');else S[S.tab==='p'?'pc':'fc']=b.getAttribute('data-lgc');ppRender();
   var st=this,y=document.querySelector('.lg-top').getBoundingClientRect().bottom+window.scrollY;if(window.scrollY>y)window.scrollTo(0,y);var c=st.querySelector('.sh-cats [aria-checked=true]');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'})});
 // Agregar algo en este lugar: abre Publicar con el lugar ya puesto y al terminar vuelve aquí
-document.getElementById('lgAdd').addEventListener('click',function(){var S=ppSrc,k=S&&S.pin&&(S.tab==='p'?'tienda':tpKind()==='clip'?'clip':S.fc&&S.fc!=='clip'?S.fc:'foto');if(!k||banStop()||tpStop(k==='tienda'||k==='clip'?k:'foto'))return;
+document.getElementById('lgAdd').addEventListener('click',function(){var S=ppSrc,k=S&&S.pin&&(S.tab==='p'?'tienda':S.tab==='c'||tpKind()==='clip'?'clip':S.fc||'foto');if(!k||banStop()||tpStop(k==='tienda'||k==='clip'?k:'foto'))return;
   auStop();if(k!=='tienda'&&k!=='clip')pubLastK=k;pubOpen(k);pubRet=S.pin;pinPick(S.pin)});
 function lgBack(tab){var id=pubRet;pubRet='';if(!id||!pinM.has(id))return false;pinM.get(id).nT=0;var y=ppY;lgOpen(id,tab);ppY=y;return true}
 /* Campo «Lugar del mapa» de los tres formularios */
@@ -3079,7 +3115,7 @@ function appBack(){var L=navWant(),t=L[L.length-1];if(!t)return;
   if(t==='dd'){locClose();if(typeof closeDD==='function')closeDD();lgfClose();if(typeof rgClose==='function')rgClose();if(typeof shClose==='function')shClose();return}
   if(t==='shedit')return shEditCancel();
   if(t==='poedit')return poBack();
-  if(t==='pubadd'){var pk=document.querySelector('main').getAttribute('data-pm');pinSet('');lgBack(pk==='tienda'?'p':'f');return}
+  if(t==='pubadd'){var pk=document.querySelector('main').getAttribute('data-pm');pinSet('');lgBack(pk==='tienda'?'p':pk==='clip'?'c':'f');return}
   if(t==='pomenu')return poMnHide();
   if(t==='txin')return txInEnd();
   if(t==='prod')return prodClose();
